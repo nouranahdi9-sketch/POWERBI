@@ -433,6 +433,30 @@ table Translation
 			COALESCE ( TitleTranslated, TitleDefault, "Select a measure to display the indicators" )
 		lineageTag: 8a6c03cc-1514-436d-9771-e8fb05c749f3
 
+	measure TEXTE_NOTES =
+			
+			VAR CurrentCulture = USERCULTURE()
+			
+			VAR TitleTranslated =
+			    CALCULATE (
+			        SELECTEDVALUE ( Translation[TranslationText] ),
+			        Translation[ReportCode] = "ProcessTimeAnalyses",
+			        Translation[TranslationKey] = "TEXTE_NOTES",
+			        Translation[LanguageCode] = CurrentCulture
+			    )
+			
+			VAR TitleDefault =
+			    CALCULATE (
+			        SELECTEDVALUE ( Translation[TranslationText] ),
+			        Translation[ReportCode] = "ProcessTimeAnalyses",
+			        Translation[TranslationKey] = "TEXTE_NOTES",
+			        Translation[LanguageCode] = "en-US"
+			    )
+			
+			RETURN
+			COALESCE ( TitleTranslated, TitleDefault, "notes" )
+		lineageTag: 8381ad4c-bbfc-4de9-af4a-16fed8972bfb
+
 	measure TITLE1_MEASURES_ALL =
 			
 			VAR CurrentCulture = USERCULTURE()

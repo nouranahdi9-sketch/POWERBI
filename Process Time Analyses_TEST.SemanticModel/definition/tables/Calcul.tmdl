@@ -693,6 +693,20 @@ table Calcul
 		displayFolder: Mesures\Synthese
 		lineageTag: 66ca46b0-a20d-4a18-82e3-8623914f6a70
 
+	/// Étiquette des barres du Top 10 de Synthèse macro, comme la maquette : « 7 notes · 22h30 ».
+	measure 'Etiquette Top 10' =
+			
+			VAR _heures = [Temps perdu (h) - Top 10]
+			VAR _minutes = ROUND ( _heures * 60, 0 )
+			VAR _notes = [Synthese_Nb_notes_temps_perdu]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _heures ),
+			        _notes & " " & [TEXTE_NOTES] & " · " & QUOTIENT ( _minutes, 60 ) & "h" & FORMAT ( MOD ( _minutes, 60 ), "00" )
+			    )
+		displayFolder: Mesures\Synthese
+		lineageTag: 22553d33-e20a-4346-9526-8479f7342346
+
 	measure Synthese_Duree_h =
 			
 			IF (

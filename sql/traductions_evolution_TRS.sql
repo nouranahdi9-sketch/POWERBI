@@ -35,7 +35,11 @@ USING (
     ('ProcessTimeAnalyses', 'TEXTE_CHOISIR_MESURE',  'fr-FR', 'Choisir une mesure pour afficher les indicateurs'),
     ('ProcessTimeAnalyses', 'TEXTE_CHOISIR_MESURE',  'en-US', 'Select a measure to display the indicators'),
     ('ProcessTimeAnalyses', 'TEXTE_CHOISIR_MESURE',  'ro-RO', 'Alegeți o măsură pentru a afișa indicatorii'),
-    ('ProcessTimeAnalyses', 'TEXTE_CHOISIR_MESURE',  'cs-CZ', 'Vyberte měření pro zobrazení ukazatelů')
+    ('ProcessTimeAnalyses', 'TEXTE_CHOISIR_MESURE',  'cs-CZ', 'Vyberte měření pro zobrazení ukazatelů'),
+    ('ProcessTimeAnalyses', 'TEXTE_NOTES',           'fr-FR', 'notes'),
+    ('ProcessTimeAnalyses', 'TEXTE_NOTES',           'en-US', 'notes'),
+    ('ProcessTimeAnalyses', 'TEXTE_NOTES',           'ro-RO', 'note'),
+    ('ProcessTimeAnalyses', 'TEXTE_NOTES',           'cs-CZ', 'pozn.')
   AS s(ReportCode, TranslationKey, LanguageCode, TranslationText)
 ) AS s
 ON  t.ReportCode = s.ReportCode
@@ -45,10 +49,10 @@ WHEN MATCHED THEN UPDATE SET t.TranslationText = s.TranslationText
 WHEN NOT MATCHED THEN INSERT (ReportCode, TranslationKey, LanguageCode, TranslationText)
   VALUES (s.ReportCode, s.TranslationKey, s.LanguageCode, s.TranslationText);
 
--- 3. Contrôle après : 5 clés x 4 langues = 20 lignes attendues
+-- 3. Contrôle après : 6 clés x 4 langues = 24 lignes attendues
 SELECT TranslationKey, LanguageCode, TranslationText
 FROM mal_maite_bi_preprd.common.translation
 WHERE ReportCode = 'ProcessTimeAnalyses'
   AND TranslationKey IN ('TITLE_SYNTHESE', 'TITLE_SYNTHESE_MACRO', 'TITLE1_SYNTHESE_MACRO',
-                         'TITLE2_SYNTHESE_MACRO', 'TEXTE_CHOISIR_MESURE')
+                         'TITLE2_SYNTHESE_MACRO', 'TEXTE_CHOISIR_MESURE', 'TEXTE_NOTES')
 ORDER BY TranslationKey, LanguageCode;
