@@ -86,3 +86,9 @@ Clés de l'onglet Synthèse macro (même table, même ReportCode), textes propos
 | 6. Tableau des temps de cycle | OK (trempe 25:20, germination 25:51, touraille 26:28, dans les 4 langues) |
 
 Vérifications visuelles faites ; onglets masqués supprimés. Prochaine étape : mise en production (check-list `Checklist_MEP_evolution_TRS.docx`).
+
+## Notes sans auteur connu
+
+| # | Quoi | Statut |
+|---|---|---|
+| 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Fait dans `notebooks_TRAD/` ; à déployer en preprod puis en PROD, puis relancer le flux |
