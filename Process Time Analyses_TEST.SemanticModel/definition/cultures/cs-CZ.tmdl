@@ -116,9 +116,6 @@ cultureInfo cs-CZ
 			table Periode
 				column Label
 					caption: Poslední hodiny
-			table Semaines
-				column Semaine
-					caption: Týden
 			table Calcul
 				measure BatchNumber_MaxMesureValue
 					caption: Hromada s nejdelší dobou trvání
@@ -156,8 +153,6 @@ cultureInfo cs-CZ
 					caption: Dopad
 				measure 'Temps total perdu (h)'
 					caption: Celkový ztracený čas (h)
-				measure Synthese_Duree_h
-					caption: Doba trvání (h)
 				measure 'Durée moyenne du cycle (h)'
 					caption: Průměrná doba cyklu (h)
 				measure 'Objectif métier 12 semaines (h)'
@@ -166,6 +161,8 @@ cultureInfo cs-CZ
 					caption: Celkový ztracený čas (h)
 				measure 'Batch avec note de temps perdu'
 					caption: Hromada s poznámkou o ztraceném čase
+				measure Synthese_Duree_h
+					caption: Doba trvání (h)
 				measure Synthese_Objectif_metier_h
 					caption: Obchodní cíl (h)
 				measure Synthese_Temps_perdu_hhmm
@@ -182,6 +179,9 @@ cultureInfo cs-CZ
 					caption: Hromada s nejkratší dobou trvání
 				measure 'Carte Batch max'
 					caption: Hromada s nejdelší dobou trvání
+			table Semaines
+				column Semaine
+					caption: Týden
 			table dim_trad_variety
 				column label
 					caption: Odrůda

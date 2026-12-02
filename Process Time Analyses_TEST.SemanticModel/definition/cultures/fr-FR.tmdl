@@ -116,9 +116,6 @@ cultureInfo fr-FR
 			table Periode
 				column Label
 					caption: Dernières heures
-			table Semaines
-				column Semaine
-					caption: Semaine
 			table Calcul
 				measure BatchNumber_MaxMesureValue
 					caption: Batch de durée max
@@ -156,8 +153,6 @@ cultureInfo fr-FR
 					caption: Impact
 				measure 'Temps total perdu (h)'
 					caption: Temps total perdu (h)
-				measure Synthese_Duree_h
-					caption: Durée (h)
 				measure 'Durée moyenne du cycle (h)'
 					caption: Durée moyenne du cycle (h)
 				measure 'Objectif métier 12 semaines (h)'
@@ -166,6 +161,8 @@ cultureInfo fr-FR
 					caption: Temps total perdu (h)
 				measure 'Batch avec note de temps perdu'
 					caption: Batch avec note de temps perdu
+				measure Synthese_Duree_h
+					caption: Durée (h)
 				measure Synthese_Objectif_metier_h
 					caption: Objectif métier (h)
 				measure Synthese_Temps_perdu_hhmm
@@ -182,6 +179,9 @@ cultureInfo fr-FR
 					caption: Batch de durée min
 				measure 'Carte Batch max'
 					caption: Batch de durée max
+			table Semaines
+				column Semaine
+					caption: Semaine
 			table dim_trad_variety
 				column label
 					caption: Variété
