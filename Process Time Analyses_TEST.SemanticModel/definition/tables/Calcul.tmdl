@@ -773,6 +773,11 @@ table Calcul
 		displayFolder: Mesures\Synthese
 		lineageTag: 51e61367-c854-4b8e-bbfe-f8aa2d73abf5
 
+	/// Message des graphes de Synthèse : affiché tant qu'une seule mesure n'est pas choisie dans la liste.
+	measure Synthese_Message = IF ( HASONEVALUE ( dim_trs_measure[key] ), "", [TEXTE_CHOISIR_MESURE] )
+		displayFolder: Mesures\Synthese
+		lineageTag: 4682ac83-c1d5-4e93-a057-05864d6d5fc6
+
 	column Valeur
 		isHidden
 		formatString: 0
