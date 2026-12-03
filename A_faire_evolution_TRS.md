@@ -46,7 +46,7 @@ Clés de l'onglet Synthèse macro (même table, même ReportCode), textes propos
 
 | # | Quoi | Statut |
 |---|---|---|
-| 1 | Notebooks : la preprod (version traduite) n'a peut-être pas le correctif PROD du 14/10/2026 dans `transform_data` (`manual_entries_dedup` : une seule saisie de poids par batch). À fusionner avant la MEP, sans perdre `measure_key` ni les codes en anglais de la preprod | À faire à la MEP |
+| 1 | Notebooks : comparaison PROD actuelle (`notebooks_PROD_ACTUEL/`) / `notebooks_TRAD/` le 03/12 : identiques (correctif `manual_entries_dedup` et `measure_key` déjà présents des deux côtés), sauf `fact_batch_note` (multi-impact, jointure left) et le chemin `%run ../delta_function` de `main_process_time_analyses` (garder celui de la PROD). Seul `fact_batch_note` est à déployer en PROD | Vérifié ; `fact_batch_note` à déployer |
 | 2 | Correctif `manual_entries_dedup` : il trie sur `id_manual_entry`. Si c'est un UUID, le plus grand n'est pas forcément le plus récent ; trier plutôt sur une date de saisie (`created_at`) si elle existe | À vérifier |
 | 3 | Preprod : supprimer la ligne en double du batch 3298 dans `dim_batches_specifications` (`batch_id = 'bbbd9bb3-2ea5-4822-97e3-ca583296351b'`, ligne avec `updated_at` vide), sinon l'actualisation Power BI échoue | Fait (flux relancé en mode full le 26/11) |
 
