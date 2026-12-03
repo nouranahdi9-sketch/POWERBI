@@ -58,7 +58,7 @@ Clés de l'onglet Synthèse macro (même table, même ReportCode), textes propos
 | 2 | Power BI : multi-impact basé uniquement sur `key_impacts` (table de liaison `fact_batch_note_impact`) ; colonnes `impact` et `key_impact` retirées du modèle | Fait et testé (tests DAX 3 et 4) |
 | 3 | Décommissionnement de la colonne `impact` à la source : retirer `"impact"` et la ligne `key_impact` du notebook `fact_batch_note`, sinon il plantera | Le jour du décommissionnement |
 | 4 | Les notes sans `impacts` (si l'ancienne colonne n'a pas été reprise) n'ont plus d'impact dans le rapport. Vérifier : `SELECT COUNT(*) FROM ext_mal_psql_maite_vision_board_test.public.batches_notes WHERE deleted = false AND impact IS NOT NULL AND (impacts IS NULL OR impacts = '')` | À vérifier |
-| 5 | MEP : `ALTER TABLE ... ADD COLUMNS (impacts STRING, key_impacts STRING)` sur `mal_maite_bi_prd.process_time_analyses.fact_batch_note` avant le premier lancement du notebook | À faire à la MEP |
+| 5 | MEP : `ALTER TABLE ... ADD COLUMNS (impacts STRING, key_impacts STRING)` sur `mal_maite_bi_prd.process_time_analyses.fact_batch_note` avant le premier lancement du notebook | Fait en PROD le 03/12 |
 
 ## Clés de traduction (table common.translation)
 
