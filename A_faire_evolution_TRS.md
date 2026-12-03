@@ -91,4 +91,4 @@ Vérifications visuelles faites ; onglets masqués supprimés. Prochaine étape 
 
 | # | Quoi | Statut |
 |---|---|---|
-| 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Fait dans `notebooks_TRAD/` ; à déployer en preprod puis en PROD, puis relancer le flux |
+| 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Validé en preprod le 03/12 (3 837 notes, dont 1 039 sans auteur ; temps perdu 2 074 notes / 6 319,3 h = source). Reste : déployer en PROD |
