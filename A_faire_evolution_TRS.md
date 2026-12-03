@@ -92,3 +92,4 @@ Vérifications visuelles faites ; onglets masqués supprimés. Prochaine étape 
 | # | Quoi | Statut |
 |---|---|---|
 | 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Validé en preprod le 03/12 (3 837 notes, dont 1 039 sans auteur ; temps perdu 2 074 notes / 6 319,3 h = source). Déployé en PROD le 03/12 (flux full : 3 836 notes, temps perdu 2 075 notes / 6 319,5 h = source ; key_impacts rempli pour 2 854 notes ; aucun doublon) |
+| 2 | 8 notes PROD ont un temps perdu négatif (-0,47 h au total) : Power BI les additionne (6 319,08 h), une requête avec `gap_minutes > 0` donne 6 319,5 h. Calcul inchangé par l'évolution. Question au métier : faut-il compter les temps négatifs ? | À demander |
