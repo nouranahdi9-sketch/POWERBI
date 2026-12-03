@@ -72,7 +72,7 @@ Clés de l'onglet Synthèse macro (même table, même ReportCode), textes propos
 | # | Quoi | Statut |
 |---|---|---|
 | 1 | Les temps de cycle ont changé de clé dans les données : `duree_temps_cycle_trempe/germination/touraille` → `steep_cycle_duration`, `germ_cycle_duration`, `kiln_cycle_duration`. Tant que le job des traductions n'est pas relancé, ils n'ont plus de libellé et les visuels par mesure sont vides (tableau et liste des cycles de Synthèse macro, Cycle time) | Corrigé en preprod le 26/11 (job `main_translations` relancé) |
-| 2 | MEP : relancer le job `main_translations` en PROD après la mise à jour du registre `trs_nomenclature` / `trs_translation`, avant d'actualiser le rapport | À faire à la MEP |
+| 2 | MEP : relancer le job `main_translations` en PROD après la mise à jour du registre `trs_nomenclature` / `trs_translation`, avant d'actualiser le rapport | Fait en PROD le 03/12 (3 clés de cycle x 4 langues, aucune mesure sans libellé) |
 
 ## Tests de non-régression DAX (`dax/tests_non_regression.dax`), le 27/11 en preprod
 
@@ -91,4 +91,4 @@ Vérifications visuelles faites ; onglets masqués supprimés. Prochaine étape 
 
 | # | Quoi | Statut |
 |---|---|---|
-| 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Validé en preprod le 03/12 (3 837 notes, dont 1 039 sans auteur ; temps perdu 2 074 notes / 6 319,3 h = source). Reste : déployer en PROD |
+| 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Validé en preprod le 03/12 (3 837 notes, dont 1 039 sans auteur ; temps perdu 2 074 notes / 6 319,3 h = source). Déployé en PROD le 03/12 (flux full : 3 836 notes, temps perdu 2 075 notes / 6 319,5 h = source ; key_impacts rempli pour 2 854 notes ; aucun doublon) |
