@@ -64,8 +64,8 @@ Clés de l'onglet Synthèse macro (même table, même ReportCode), textes propos
 
 | # | Quoi | Statut |
 |---|---|---|
-| 1 | Script `sql/traductions_evolution_TRS.sql` : TITLE_SYNTHESE, TITLE_SYNTHESE_MACRO, TITLE1_SYNTHESE_MACRO, TITLE2_SYNTHESE_MACRO, TEXTE_CHOISIR_MESURE (4 langues) | Fait en preprod (20 lignes, le 26/11) |
-| 2 | Même script en PROD (`mal_maite_bi_prd`) | À faire à la MEP |
+| 1 | Script `sql/traductions_evolution_TRS.sql` : TITLE_SYNTHESE, TITLE_SYNTHESE_MACRO, TITLE1_SYNTHESE_MACRO, TITLE2_SYNTHESE_MACRO, TEXTE_CHOISIR_MESURE, TEXTE_NOTES (4 langues) | Fait en preprod (24 lignes, vérifié le 03/12) |
+| 2 | Même script en PROD : `sql/traductions_evolution_TRS_PROD.sql` (catalogue `mal_maite_bi_prd`, 24 lignes attendues) | À faire à la MEP |
 
 ## Clés des temps de cycle (registre trs_metadata)
 
