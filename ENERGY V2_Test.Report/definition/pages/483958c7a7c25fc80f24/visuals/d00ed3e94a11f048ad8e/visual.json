@@ -48,8 +48,7 @@
               },
               "queryRef": "dim_batch.batch_number",
               "nativeQueryRef": "batch_number",
-              "active": true,
-              "displayName": "Batch"
+              "active": true
             },
             {
               "field": {
@@ -64,8 +63,7 @@
               },
               "queryRef": "dim_batch.max_end_date_kiln_unload",
               "nativeQueryRef": "max_end_date_kiln_unload",
-              "active": true,
-              "displayName": "Date de fin de déchargement touraille"
+              "active": true
             },
             {
               "field": {
@@ -80,8 +78,7 @@
               },
               "queryRef": "dim_batch.specification_name",
               "nativeQueryRef": "specification_name",
-              "active": true,
-              "displayName": "Spécifications"
+              "active": true
             },
             {
               "field": {
@@ -96,8 +93,7 @@
               },
               "queryRef": "dim_batch.variety_code",
               "nativeQueryRef": "variety_code",
-              "active": true,
-              "displayName": "Variété"
+              "active": true
             }
           ]
         },

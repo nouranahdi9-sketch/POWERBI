@@ -28,8 +28,7 @@
               },
               "queryRef": "dim_report_parameter_site.etape",
               "nativeQueryRef": "etape",
-              "active": true,
-              "displayName": "Étape"
+              "active": true
             }
           ]
         }

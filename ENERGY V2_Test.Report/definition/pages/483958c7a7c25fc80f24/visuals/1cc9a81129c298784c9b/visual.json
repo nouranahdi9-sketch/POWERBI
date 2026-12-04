@@ -28,8 +28,7 @@
               },
               "queryRef": "dim_site.plant",
               "nativeQueryRef": "plant",
-              "active": true,
-              "displayName": "Ligne de production"
+              "active": true
             }
           ]
         }

@@ -20,4 +20,10 @@ cultureInfo en-US
 			table dim_report_parameter_mapping
 				column column_label
 					caption: Colonnes à afficher
-
+			table dim_report_parameter_site
+				column column_label
+					caption: Colonnes à afficher
+				column etape
+					caption: Étape
+				column type_valeur
+					caption: Affichage

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "be78d730c8bc267e7271",
   "position": {
-    "x": 968,
-    "y": 100,
+    "x": 863.0268171687396,
+    "y": 99.38888489467251,
     "z": 14000,
-    "height": 54,
-    "width": 299,
+    "height": 54.66388669206988,
+    "width": 404.18146523833485,
     "tabOrder": 14000
   },
   "visual": {
@@ -28,8 +28,7 @@
               },
               "queryRef": "dim_report_parameter_site.type_valeur",
               "nativeQueryRef": "type_valeur",
-              "active": true,
-              "displayName": "Affichage"
+              "active": true
             }
           ]
         }
@@ -114,6 +113,18 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }

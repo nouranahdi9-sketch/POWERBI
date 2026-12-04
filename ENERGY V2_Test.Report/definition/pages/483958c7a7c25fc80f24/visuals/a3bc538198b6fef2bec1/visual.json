@@ -28,8 +28,7 @@
               },
               "queryRef": "dim_report_parameter_site.column_label",
               "nativeQueryRef": "column_label",
-              "active": true,
-              "displayName": "Colonnes à afficher"
+              "active": true
             }
           ]
         }

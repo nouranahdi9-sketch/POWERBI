@@ -1,7 +1,16 @@
 table info_actualisation
 	lineageTag: 690d4209-32f9-442e-b90c-ad28e73caea4
 
-	measure 'Texte actualisation' = "Données au " & FORMAT(MAX(info_actualisation[date_actualisation]), "dd/mm/yyyy hh:nn")
+	measure 'Texte actualisation' =
+			VAR d = FORMAT(MAX(info_actualisation[date_actualisation]), "dd/mm/yyyy hh:nn")
+			RETURN
+			    SWITCH(
+			        LEFT(USERCULTURE(), 2),
+			        "en", "Data as of " & d,
+			        "ro", "Date la " & d,
+			        "cs", "Data k " & d,
+			        "Données au " & d
+			    )
 		lineageTag: 02c8747a-59a3-4a3c-b2c0-30580316e975
 
 	column date_actualisation

@@ -28,8 +28,7 @@
               },
               "queryRef": "dim_batch.specification_name",
               "nativeQueryRef": "specification_name",
-              "active": true,
-              "displayName": "Spécifications"
+              "active": true
             }
           ]
         }

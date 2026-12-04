@@ -28,8 +28,7 @@
               },
               "queryRef": "dim_batch.variety_code",
               "nativeQueryRef": "variety_code",
-              "active": true,
-              "displayName": "Variété"
+              "active": true
             }
           ]
         }
