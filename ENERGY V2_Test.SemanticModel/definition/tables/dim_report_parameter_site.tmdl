@@ -135,3 +135,4 @@ table dim_report_parameter_site
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+
