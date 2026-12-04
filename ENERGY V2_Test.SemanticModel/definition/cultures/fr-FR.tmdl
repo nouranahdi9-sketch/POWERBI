@@ -30,239 +30,85 @@ cultureInfo fr-FR
 
 	linguisticMetadata =
 			{
-			  "Version": "2.0.0",
+			  "Version": "1.0.0",
 			  "Language": "en-US",
 			  "Entities": {
 			    "dim_calendar.year": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_calendar",
-			          "ConceptualProperty": "year"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_calendar",
+			        "ConceptualProperty": "year"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Année": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_calendar.month_name_fr": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_calendar",
-			          "ConceptualProperty": "month_name_fr"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_calendar",
+			        "ConceptualProperty": "month_name_fr"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Mois": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_calendar.week_num": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_calendar",
-			          "ConceptualProperty": "week_num"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_calendar",
+			        "ConceptualProperty": "week_num"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Semaine": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_site.plant": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_site",
-			          "ConceptualProperty": "plant"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_site",
+			        "ConceptualProperty": "plant"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ligne de production": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_report_parameter_site.etape": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_report_parameter_site",
-			          "ConceptualProperty": "etape"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_report_parameter_site",
+			        "ConceptualProperty": "etape"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Étape": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_report_parameter_site.column_label": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_report_parameter_site",
-			          "ConceptualProperty": "column_label"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_report_parameter_site",
+			        "ConceptualProperty": "column_label"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Colonnes à afficher": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_report_parameter_site.type_valeur": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_report_parameter_site",
-			          "ConceptualProperty": "type_valeur"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_report_parameter_site",
+			        "ConceptualProperty": "type_valeur"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Affichage": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_batch.specification_name": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_batch",
-			          "ConceptualProperty": "specification_name"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "specification_name"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Spécifications": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_batch.batch_number": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_batch",
-			          "ConceptualProperty": "batch_number"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "batch_number"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Batch": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_batch.max_end_date_kiln_unload": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_batch",
-			          "ConceptualProperty": "max_end_date_kiln_unload"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "max_end_date_kiln_unload"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Date de fin de déchargement touraille": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_batch.variety_code": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "dim_batch",
-			          "ConceptualProperty": "variety_code"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "variety_code"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Variété": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    }
 			  }
 			}
