@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ENERGY V2_Test"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e60b9e08-374c-4892-81f5-b267bb914162"
+  }
+}
