@@ -28,7 +28,8 @@
               },
               "queryRef": "dim_calendar.month_name_fr",
               "nativeQueryRef": "month_name_fr",
-              "active": true
+              "active": true,
+              "displayName": "Mois"
             }
           ]
         }

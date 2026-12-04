@@ -28,7 +28,8 @@
               },
               "queryRef": "dim_calendar.year",
               "nativeQueryRef": "year",
-              "active": true
+              "active": true,
+              "displayName": "Année"
             }
           ]
         }

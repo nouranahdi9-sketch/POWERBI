@@ -28,7 +28,8 @@
               },
               "queryRef": "dim_calendar.week_num",
               "nativeQueryRef": "Somme de week_num",
-              "active": true
+              "active": true,
+              "displayName": "Semaine"
             }
           ]
         }

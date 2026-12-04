@@ -28,7 +28,8 @@
               },
               "queryRef": "dim_batch.batch_number",
               "nativeQueryRef": "batch_number",
-              "active": true
+              "active": true,
+              "displayName": "Batch"
             }
           ]
         }
