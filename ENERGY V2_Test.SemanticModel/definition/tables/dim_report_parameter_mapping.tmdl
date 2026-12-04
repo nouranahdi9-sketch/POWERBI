@@ -134,6 +134,9 @@ table dim_report_parameter_mapping
 		lineageTag: 8cb66312-d01b-40ba-82ee-723f9e42a193
 		summarizeBy: none
 		sourceColumn: etape
+		sortByColumn: ordre_etape
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -142,6 +145,9 @@ table dim_report_parameter_mapping
 		lineageTag: 18325878-fa34-46ca-8e8f-d04eef1fb05f
 		summarizeBy: none
 		sourceColumn: type_valeur
+		sortByColumn: ordre_type_valeur
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
