@@ -18,3 +18,6 @@ relationship bf189b75-7388-18fd-873d-9298d3ec73fb
 	fromColumn: fact_batch_measures.parameter_id
 	toColumn: dim_report_parameter_mapping.parameter_id
 
+relationship 91e70faa-011a-4b23-9fde-5fef9eec2fcf
+	fromColumn: dim_report_parameter_site.id_plant_production_line
+	toColumn: dim_site.id_plant_production_line

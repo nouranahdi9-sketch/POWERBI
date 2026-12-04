@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["dim_batch","dim_calendar","dim_parameter","dim_site","fact_batch_measures","dim_report_parameter_mapping"]
+annotation PBI_QueryOrder = ["dim_batch","dim_calendar","dim_parameter","dim_site","fact_batch_measures","dim_report_parameter_mapping","dim_report_parameter_site"]
 
 annotation __TEdtr = 1
 
@@ -20,6 +20,7 @@ ref table dim_parameter
 ref table dim_site
 ref table fact_batch_measures
 ref table dim_report_parameter_mapping
+ref table dim_report_parameter_site
 
 ref cultureInfo fr-FR
 ref cultureInfo en-US

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_report_parameter_mapping"
+                      "Entity": "dim_report_parameter_site"
                     }
                   },
                   "Property": "etape"
                 }
               },
-              "queryRef": "dim_report_parameter_mapping.etape",
+              "queryRef": "dim_report_parameter_site.etape",
               "nativeQueryRef": "etape",
               "active": true,
               "displayName": "Étape"

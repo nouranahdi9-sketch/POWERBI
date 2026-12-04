@@ -1,0 +1,137 @@
+table dim_report_parameter_site
+	lineageTag: b956cb99-bd0d-4164-9a81-20c7874e2cf9
+
+	measure 'Valeur colonne' =
+			
+			// Valeur de la colonne (mesure Valeur) pour les colonnes de dim_report_parameter_site :
+			// la matrice prend ses colonnes dans cette table pour n'afficher, par site, que
+			// les colonnes attachees a ce site (meme vides).
+			CALCULATE(
+			    [Valeur],
+			    TREATAS(VALUES(dim_report_parameter_site[parameter_id]), fact_batch_measures[parameter_id])
+			)
+		lineageTag: 7d2d0e8d-9531-4a2f-85ba-7b38f054133f
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(dim_report_parameter_site[aggregation]) = "Somme",
+				    "#,0",
+				    "0.00"
+				)
+
+	column id_plant_production_line
+		dataType: int64
+		formatString: 0
+		lineageTag: b96b091b-1c17-4658-9bf6-42dfed02ee6b
+		summarizeBy: none
+		sourceColumn: id_plant_production_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant
+		dataType: string
+		lineageTag: fa9abd02-d3b4-4b9e-a016-63012f4d45b0
+		summarizeBy: none
+		sourceColumn: plant
+
+		annotation SummarizationSetBy = Automatic
+
+	column parameter_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 48295830-79f3-48a8-85e9-a6a973541d70
+		summarizeBy: none
+		sourceColumn: parameter_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: 493e5430-d86f-4df5-b33b-be3edb455c0a
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column column_label
+		dataType: string
+		lineageTag: cc1b7cc2-2939-432b-b826-56283d14d4ca
+		summarizeBy: none
+		sourceColumn: column_label
+		sortByColumn: display_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column aggregation
+		dataType: string
+		lineageTag: 2e035236-3f45-4593-9448-2b16e62779aa
+		summarizeBy: none
+		sourceColumn: aggregation
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 87b25f97-6479-484f-9fb1-6aebb7242c4b
+		summarizeBy: none
+		sourceColumn: display_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column etape
+		dataType: string
+		lineageTag: 0d5dbd8e-b8f5-4157-8472-84abb5480e4e
+		summarizeBy: none
+		sourceColumn: etape
+		sortByColumn: ordre_etape
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_valeur
+		dataType: string
+		lineageTag: 396b974f-91e5-4e4c-b561-7687d477b3d4
+		summarizeBy: none
+		sourceColumn: type_valeur
+		sortByColumn: ordre_type_valeur
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre_etape
+		dataType: int64
+		formatString: 0
+		lineageTag: f8ee99d4-63b6-44f4-8c95-ebc1be2a8069
+		summarizeBy: none
+		sourceColumn: ordre_etape
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre_type_valeur
+		dataType: int64
+		formatString: 0
+		lineageTag: 413f0629-3ba9-4734-99e4-bf9c7d6a910a
+		summarizeBy: none
+		sourceColumn: ordre_type_valeur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_report_parameter_site = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    dim_report_parameter_site_Table = energy_Schema{[Name="dim_report_parameter_site",Kind="Table"]}[Data]
+				in
+				    dim_report_parameter_site_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

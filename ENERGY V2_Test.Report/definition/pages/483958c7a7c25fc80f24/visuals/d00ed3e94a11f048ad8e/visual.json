@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_report_parameter_mapping"
+                      "Entity": "dim_report_parameter_site"
                     }
                   },
                   "Property": "column_label"
                 }
               },
-              "queryRef": "dim_report_parameter_mapping new.column_label",
+              "queryRef": "dim_report_parameter_site.column_label",
               "nativeQueryRef": "column_label",
               "active": true
             }
@@ -104,13 +104,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_report_parameter_mapping"
+                      "Entity": "dim_report_parameter_site"
                     }
                   },
-                  "Property": "Valeur"
+                  "Property": "Valeur colonne"
                 }
               },
-              "queryRef": "dim_report_parameter_mapping new.Valeur new",
+              "queryRef": "dim_report_parameter_site.Valeur colonne",
               "nativeQueryRef": "Valeur"
             }
           ]
@@ -317,7 +317,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -354,7 +354,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -391,7 +391,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -428,7 +428,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -465,7 +465,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -502,7 +502,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -539,7 +539,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -576,7 +576,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -613,7 +613,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -635,7 +635,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -672,7 +672,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -694,7 +694,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -731,7 +731,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -753,7 +753,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -790,7 +790,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -812,7 +812,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -849,7 +849,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -871,7 +871,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -908,7 +908,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -930,7 +930,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -967,7 +967,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -989,7 +989,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1026,7 +1026,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "parameter_id"
@@ -1048,7 +1048,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1113,7 +1113,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1150,7 +1150,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1187,7 +1187,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1224,7 +1224,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1261,7 +1261,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1298,7 +1298,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1335,7 +1335,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1372,7 +1372,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1409,7 +1409,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1446,7 +1446,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1483,7 +1483,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1520,7 +1520,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1557,7 +1557,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1594,7 +1594,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1631,7 +1631,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1668,7 +1668,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1705,7 +1705,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1742,7 +1742,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1779,7 +1779,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1816,7 +1816,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1853,7 +1853,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1890,7 +1890,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1927,7 +1927,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -1964,7 +1964,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2001,7 +2001,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2038,7 +2038,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2075,7 +2075,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2112,7 +2112,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2149,7 +2149,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2186,7 +2186,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2223,7 +2223,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2260,7 +2260,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2297,7 +2297,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2334,7 +2334,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2371,7 +2371,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2408,7 +2408,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2445,7 +2445,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2482,7 +2482,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2519,7 +2519,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2556,7 +2556,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2607,7 +2607,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2644,7 +2644,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2681,7 +2681,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_report_parameter_mapping"
+                            "Entity": "dim_report_parameter_site"
                           }
                         },
                         "Property": "column_label"
@@ -2768,7 +2768,7 @@
                                     "Column": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "dim_report_parameter_mapping"
+                                          "Entity": "dim_report_parameter_site"
                                         }
                                       },
                                       "Property": "aggregation"
@@ -2804,7 +2804,7 @@
                                     "Column": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "dim_report_parameter_mapping"
+                                          "Entity": "dim_report_parameter_site"
                                         }
                                       },
                                       "Property": "aggregation"
@@ -2845,7 +2845,7 @@
                 }
               }
             ],
-            "metadata": "dim_report_parameter_mapping new.Valeur new"
+            "metadata": "dim_report_parameter_site.Valeur colonne"
           }
         }
       ],
@@ -3164,7 +3164,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_report_parameter_mapping"
+                "Entity": "dim_report_parameter_site"
               }
             },
             "Property": "column_label"
@@ -3176,7 +3176,7 @@
           "From": [
             {
               "Name": "d",
-              "Entity": "dim_report_parameter_mapping",
+              "Entity": "dim_report_parameter_site",
               "Type": 0
             }
           ],
@@ -3232,7 +3232,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_report_parameter_mapping"
+                "Entity": "dim_report_parameter_site"
               }
             },
             "Property": "parameter_id"
@@ -3248,10 +3248,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_report_parameter_mapping"
+                "Entity": "dim_report_parameter_site"
               }
             },
-            "Property": "Valeur"
+            "Property": "Valeur colonne"
           }
         },
         "type": "Advanced",
@@ -3260,7 +3260,7 @@
           "From": [
             {
               "Name": "d",
-              "Entity": "dim_report_parameter_mapping",
+              "Entity": "dim_report_parameter_site",
               "Type": 0
             }
           ],
@@ -3278,7 +3278,7 @@
                               "Source": "d"
                             }
                           },
-                          "Property": "Valeur"
+                          "Property": "Valeur colonne"
                         }
                       },
                       "Right": {

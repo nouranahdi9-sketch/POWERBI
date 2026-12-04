@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_report_parameter_mapping"
+                      "Entity": "dim_report_parameter_site"
                     }
                   },
                   "Property": "type_valeur"
                 }
               },
-              "queryRef": "dim_report_parameter_mapping.type_valeur",
+              "queryRef": "dim_report_parameter_site.type_valeur",
               "nativeQueryRef": "type_valeur",
               "active": true,
               "displayName": "Affichage"
