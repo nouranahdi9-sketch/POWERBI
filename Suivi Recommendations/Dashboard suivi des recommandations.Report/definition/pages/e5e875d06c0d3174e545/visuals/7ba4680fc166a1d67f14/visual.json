@@ -1,0 +1,285 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "7ba4680fc166a1d67f14",
+  "position": {
+    "x": 0,
+    "y": 96,
+    "z": 2000,
+    "height": 272,
+    "width": 1280,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_site"
+                    }
+                  },
+                  "Property": "plant"
+                }
+              },
+              "queryRef": "DIM_SITE.plant",
+              "nativeQueryRef": "Site",
+              "active": true,
+              "displayName": "Site"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_monitoring_auto_manual_entries"
+                    }
+                  },
+                  "Property": "%_reco_reçues"
+                }
+              },
+              "queryRef": "fact_monitoring_auto_manual_entries.%_reco_reçues",
+              "nativeQueryRef": "% Reco. Received",
+              "displayName": "% Reco. Received"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "batches_calculation_date_reco"
+                    }
+                  },
+                  "Property": "% reco évaluées sur total reçu"
+                }
+              },
+              "queryRef": "batches_calculation_date_reco.% reco évaluées sur total reçu",
+              "nativeQueryRef": "% Reco. Evaluated (Total Received)",
+              "displayName": "% Reco. Evaluated (Total Received)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "batches_calculation_date_reco"
+                    }
+                  },
+                  "Property": "% reco acceptées sur évaluées"
+                }
+              },
+              "queryRef": "batches_calculation_date_reco.% reco acceptées sur évaluées",
+              "nativeQueryRef": "% Accepted Reco. (Evaluated Reco.)",
+              "displayName": "% Accepted Reco. (Evaluated Reco.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "batches_calculation_date_reco"
+                    }
+                  },
+                  "Property": "% reco appliquées sur Évaluée"
+                }
+              },
+              "queryRef": "batches_calculation_date_reco.% reco appliquées sur Évaluée",
+              "nativeQueryRef": "% Applied (Declarative)",
+              "displayName": "% Applied (Declarative)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_batches_parameter_realized_recommended"
+                        }
+                      },
+                      "Property": "score_parametre"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(fact_batches_parameter_realized_recommended.score_parametre)",
+              "nativeQueryRef": "% Applied V2",
+              "displayName": "% Applied V2"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#66A8FF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "batches_calculation_date_reco.% reco acceptées sur évaluées"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A4CE3'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "batches_calculation_date_reco.% reco évaluées sur total reçu"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E42A5'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_monitoring_auto_manual_entries.%_reco_reçues"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FECC56'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Avg(fact_batches_parameter_realized_recommended.score_parametre)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#76D7FE'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "batches_calculation_date_reco.% reco appliquées sur Évaluée"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "clusteredGapSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "537477c7be4b624467c7",
+  "position": {
+    "x": 2.2204460492503131E-16,
+    "y": 284.37284588707149,
+    "z": 1000,
+    "height": 74.941451990632316,
+    "width": 238.81342701014833,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_LOCALIZATION"
+                    }
+                  },
+                  "Property": "localization"
+                }
+              },
+              "queryRef": "DIM_LOCALIZATION.localization",
+              "nativeQueryRef": "Localization",
+              "active": true,
+              "displayName": "Localization"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

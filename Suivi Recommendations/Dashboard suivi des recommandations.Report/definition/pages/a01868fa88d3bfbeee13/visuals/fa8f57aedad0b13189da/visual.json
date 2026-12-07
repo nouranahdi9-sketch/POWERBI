@@ -1,0 +1,633 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "fa8f57aedad0b13189da",
+  "position": {
+    "x": 240,
+    "y": 64,
+    "z": 0,
+    "height": 656,
+    "width": 1040,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_BATCH"
+                    }
+                  },
+                  "Property": "batch_number"
+                }
+              },
+              "queryRef": "DIM_BATCH.batch_number",
+              "nativeQueryRef": "Batch",
+              "displayName": "Batch"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_SPECIFICATION"
+                    }
+                  },
+                  "Property": "cdc"
+                }
+              },
+              "queryRef": "DIM_CDC.cdc",
+              "nativeQueryRef": "Specifications",
+              "displayName": "Specifications"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_VARIETY_SPECY"
+                    }
+                  },
+                  "Property": "variety"
+                }
+              },
+              "queryRef": "DIM_VARIETY_SPECY.variety",
+              "nativeQueryRef": "Variety",
+              "displayName": "Variety"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_LOCALIZATION"
+                    }
+                  },
+                  "Property": "localization"
+                }
+              },
+              "queryRef": "DIM_LOCALIZATION.localization",
+              "nativeQueryRef": "Localization",
+              "displayName": "Localization"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_acceptance_status"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "custom_acceptance_status.status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_profiles_users"
+                    }
+                  },
+                  "Property": "surname"
+                }
+              },
+              "queryRef": "DIM_profiles_users.surname",
+              "nativeQueryRef": "Last name",
+              "displayName": "Last name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_profiles_users"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "DIM_profiles_users.name",
+              "nativeQueryRef": "First name",
+              "displayName": "First name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "acceptance_comments"
+                }
+              },
+              "queryRef": "recommendations.acceptance_comments1",
+              "nativeQueryRef": "Comment",
+              "displayName": "Comment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "note_1"
+                }
+              },
+              "queryRef": "recommendations.note_1",
+              "nativeQueryRef": "Note 1",
+              "displayName": "Note 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "user_note_1"
+                }
+              },
+              "queryRef": "recommendations.user_note_1",
+              "nativeQueryRef": "User note 1",
+              "displayName": "User note 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "note_2"
+                }
+              },
+              "queryRef": "recommendations.note_2",
+              "nativeQueryRef": "Note 2",
+              "displayName": "Note 2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "user_note_2"
+                }
+              },
+              "queryRef": "recommendations.user_note_2",
+              "nativeQueryRef": "User note 2",
+              "displayName": "User note 2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "note_3"
+                }
+              },
+              "queryRef": "recommendations.note_3",
+              "nativeQueryRef": "Note 3",
+              "displayName": "Note 3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "recommendations"
+                    }
+                  },
+                  "Property": "user_note_3"
+                }
+              },
+              "queryRef": "recommendations.user_note_3",
+              "nativeQueryRef": "User note 3",
+              "displayName": "User note 3"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "recommendations"
+                  }
+                },
+                "Property": "acceptance_comments"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "331.345898651623D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "recommendations.acceptance_comments1"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "custom_acceptance_status.status"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "DIM_LOCALIZATION.localization"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.82745309486286D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_profiles_users.name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.5977293177453D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_profiles_users.surname"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "DIM_CDC.cdc"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333333'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_BATCH.batch_number"
+          }
+        },
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_CDC.cdc"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_VARIETY_SPECY.variety"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_LOCALIZATION.localization"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "custom_acceptance_status.status"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_profiles_users.surname"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_profiles_users.name"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "recommendations.acceptance_comments1"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "recommendations.note_1"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "recommendations.user_note_1"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "recommendations.note_2"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "recommendations.user_note_2"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

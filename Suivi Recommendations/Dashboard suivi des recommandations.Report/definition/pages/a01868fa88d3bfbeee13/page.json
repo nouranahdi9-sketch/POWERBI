@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "a01868fa88d3bfbeee13",
+  "displayName": "comments",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "fa8f57aedad0b13189da",
+      "target": "024e303c22e260e375c6",
+      "type": "DataFilter"
+    }
+  ]
+}

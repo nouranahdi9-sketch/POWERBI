@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard suivi des recommandations"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d27a9032-9f04-4cab-80c5-1fc1ac5bb098"
+  }
+}
