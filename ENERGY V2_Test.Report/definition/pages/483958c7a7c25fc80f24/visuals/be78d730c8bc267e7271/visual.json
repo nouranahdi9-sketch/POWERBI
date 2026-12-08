@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "be78d730c8bc267e7271",
   "position": {
-    "x": 932.59903659501038,
+    "x": 932.5990365950104,
     "y": 104.35832913940614,
     "z": 14000,
-    "height": 87.793514990294057,
+    "height": 87.79351499029406,
     "width": 341.23517147170895,
     "tabOrder": 14000
   },
@@ -59,7 +59,7 @@
             "selectAllCheckboxEnabled": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
