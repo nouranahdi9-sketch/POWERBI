@@ -5,8 +5,8 @@
     "x": 11.59536990437846,
     "y": 192.15184412970018,
     "z": 4000,
-    "height": 523.44812711194186,
-    "width": 1255.612912502696,
+    "height": 523.4481271119419,
+    "width": 1268.8647638219857,
     "tabOrder": 4000
   },
   "visual": {
@@ -302,774 +302,6 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "127.6822632521741D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique ventilateur Touraille 2 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "139.16114909773526D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique ventilateur Touraille 2 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "118.15229985810036D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique générale Touraille 2 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "116.73795139880174D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Presse à granule (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "124.38393058112075D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Presse à granule (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "97.66481783172046D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Transfert production (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "107.66482133870156D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Transfert production (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "105.93099388577906D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 1 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "139.76450007723747D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "14D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Quantité de malt dégermé (t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "138.87441562943536D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "3D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Quantité Orge mis en trempe (t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "141.10741405578608D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "363D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique production (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "134.54260293952328D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "365D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique production (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "113.03893303456388D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "974D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique totale trempe  (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "142.9166428334498D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "975D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique totale trempe  (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "147.19911927553673D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "946D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique trempe cycle 1 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "132.3518784911273D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "parameter_id"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "956D"
-                      }
-                    }
-                  }
-                }
-              },
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique trempe cycle 1 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
                   "Value": "110.6524740616608D"
                 }
               }
@@ -1098,7 +330,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "106.83241042684678D"
+                  "Value": "148.79343454081965D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_batch.specification_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
                 }
               }
             }
@@ -1135,7 +381,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "132.11482722968708D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1172,7 +418,44 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "113.66484710738428D"
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'R2 humide (%)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
                 }
               }
             }
@@ -1209,7 +492,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "148.51204202233365D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1246,7 +529,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "168.42036535926263D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1283,7 +566,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "124.8012162269361D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1320,7 +603,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "145.9309927335537D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1357,7 +640,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "135.97967436304197D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1394,7 +677,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "144.56466095652627D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1431,7 +714,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "118.14692396209048D"
+                  "Value": "95D"
                 }
               }
             }
@@ -1468,858 +751,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "118.3327176432987D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 2 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "128.33634825575632D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 3 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "114.90094594658154D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 4 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "113.46471318063728D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 5 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "123.90211411482932D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique générale Touraille 1 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "126.02107200059339D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique ventilateur Touraille 1 (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "124.57101726095019D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation manutention touraille (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "133.01400676645432D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation manutention touraille (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "146.023164366044D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation des 4 anox (m3)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "179.58058102824555D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Anox 1 Touraillle 1 (Kwh pci)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "156.73332429139782D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Anox 2 Touraillle 1 (Kwh pci)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "143.48150784276268D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Anox 1 Touraillle 2 (Kwh pci)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "150.45089600364264D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation Anox 2 Touraillle 2 (Kwh pci)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "150.83244034263214D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation des 4 anox (Kwh pci)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "139.29813701963246D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation des 4 anox (Kwh pci/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "141.89355161000924D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique PAC (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "130.48894631462576D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Production thermique PAC (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "125.58060153629152D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Production thermique PAC (Kwh/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "119.0245080207437D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique générale Touraille 2 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "121.74873412555621D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique ventilateur Touraille 1 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "122.49471069464428D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique générale Touraille 1 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "102.37947248091493D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 5 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "119.5057941841026D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation électrique germoir 4 (Kwh)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "105.34717795292376D"
+                  "Value": "95D"
                 }
               }
             }
@@ -2356,7 +788,44 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110.73395340521705D"
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
                 }
               }
             }
@@ -2393,7 +862,44 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "123.88124933849785D"
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
                 }
               }
             }
@@ -2430,7 +936,710 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130.046313664438D"
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 3 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 4 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 4 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 5 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique germoir 5 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique générale Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique générale Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique générale Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique générale Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Presse à granule (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Presse à granule (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Transfert production (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Transfert production (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation manutention touraille (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation manutention touraille (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
                 }
               }
             }
@@ -2467,7 +1676,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "148.61113851597884D"
+                  "Value": "95D"
                 }
               }
             }
@@ -2504,7 +1713,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "163.51945051824768D"
+                  "Value": "95D"
                 }
               }
             }
@@ -2541,7 +1750,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "163.86295384528904D"
+                  "Value": "95D"
                 }
               }
             }
@@ -2578,13 +1787,36 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "148.79343454081965D"
+                  "Value": "95D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "dim_batch.specification_name"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation des 4 anox (m3)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -2592,7 +1824,2042 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "129.23049727004633D"
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 1 Touraillle 1 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 2 Touraillle 1 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 1 Touraillle 2 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 2 Touraillle 2 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation des 4 anox (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation des 4 anox (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique PAC (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Production thermique PAC (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'COP (PAC)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Production thermique PAC (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 1 Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 1 Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 2 Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 2 Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 1 Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 1 Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 2 Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 2 Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique préchauffeur Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique préchauffeur Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique volets Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique volets Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 1 Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 1 Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 2 Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique ventilateur 2 Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 1 Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 1 Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 2 Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique brûleur 2 Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique préchauffeur Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique préchauffeur Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique volets Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique volets Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz Touraille 1 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz Touraille 1 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 1 Touraille 1 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 2 Touraille 1 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz préchauffeur Touraille 1 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz préchauffeur Touraille 1 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz Touraille 2 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz Touraille 2 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 1 Touraille 2 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation Anox 2 Touraille 2 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz préchauffeur Touraille 2 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation gaz préchauffeur Touraille 2 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation chaleur biomasse (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation chaleur biomasse (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation électrique machine PAC (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Production thermique PAC Touraille 1 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Production thermique PAC Touraille 1 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Production thermique PAC Touraille 2 (Kwh)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Production thermique PAC Touraille 2 (Kwh/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation chaleur biomasse Touraille 1 (Kwh pci)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_report_parameter_site"
+                          }
+                        },
+                        "Property": "column_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Consommation chaleur biomasse Touraille 1 (Kwh pci/t)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
                 }
               }
             }
@@ -2629,7 +3896,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "142.01423921017974D"
+                  "Value": "95D"
                 }
               }
             }
@@ -2653,43 +3920,6 @@
                     "Right": {
                       "Literal": {
                         "Value": "'Consommation chaleur biomasse Touraille 2 (Kwh pci/t)'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "123.00615559476068D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_report_parameter_site"
-                          }
-                        },
-                        "Property": "column_label"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Consommation chaleur biomasse Touraille 1 (Kwh pci/t)'"
                       }
                     }
                   }
