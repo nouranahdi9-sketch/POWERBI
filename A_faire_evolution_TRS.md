@@ -93,3 +93,9 @@ Vérifications visuelles faites ; onglets masqués supprimés. Prochaine étape 
 |---|---|---|
 | 1 | 18 notes (PROD, février à juin 2025, 46,6 h de temps perdu) étaient écartées : leur auteur n'existe plus dans `profiles_users`. Notebook `fact_batch_note` : jointure avec les auteurs passée en `left`, ces notes sont gardées avec un auteur vide | Validé en preprod le 03/12 (3 837 notes, dont 1 039 sans auteur ; temps perdu 2 074 notes / 6 319,3 h = source). Déployé en PROD le 03/12 (flux full : 3 836 notes, temps perdu 2 075 notes / 6 319,5 h = source ; key_impacts rempli pour 2 854 notes ; aucun doublon) |
 | 2 | 8 notes PROD ont un temps perdu négatif (-0,47 h au total) : Power BI les additionne (6 319,08 h), une requête avec `gap_minutes > 0` donne 6 319,5 h. Calcul inchangé par l'évolution. Question au métier : faut-il compter les temps négatifs ? | À demander |
+
+## Détails de Nogent 2 sans type (signalé le 08/12)
+
+| # | Quoi | Statut |
+|---|---|---|
+| 1 | Top 10 « Détail » vide sur Nogent 2 : 35 détails `detail_n2_…` créés le 01/06/2026 ont `category_class` et `category_label` vides dans `parameters_batch_note_categories` (application). Le job de traductions ne garde que `category_class = 'detail'` : ils sont absents de `common.dim_batch_note_detail`. 324 notes, environ 567 h de temps perdu, comptées dans le total mais invisibles dans les vues par détail. Pas de modification du code : correction de saisie demandée à l'équipe de l'application, puis relancer le job de traductions | Remonté à l'application |
