@@ -5,8 +5,8 @@
     "x": 11.59536990437846,
     "y": 104.35832913940614,
     "z": 13000,
-    "height": 87.793514990294057,
-    "width": 907.75181537134222,
+    "height": 87.79351499029406,
+    "width": 907.7518153713422,
     "tabOrder": 13000
   },
   "visual": {
@@ -91,7 +91,7 @@
             "rowCount": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "1L"
                 }
               }
             },
@@ -99,6 +99,13 @@
               "expr": {
                 "Literal": {
                   "Value": "7L"
+                }
+              }
+            },
+            "cellPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
                 }
               }
             }
@@ -236,13 +243,41 @@
             "paddingSelection": {
               "expr": {
                 "Literal": {
-                  "Value": "'Normal'"
+                  "Value": "'Narrow'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "paddingSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Narrow'"
                 }
               }
             }
           },
           "selector": {
             "id": "selection:selected"
+          }
+        },
+        {
+          "properties": {
+            "paddingSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Narrow'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selection:unselected"
           }
         }
       ]
