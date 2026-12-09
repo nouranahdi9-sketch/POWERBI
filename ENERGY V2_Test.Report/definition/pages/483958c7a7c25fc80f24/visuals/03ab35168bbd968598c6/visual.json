@@ -3,7 +3,7 @@
   "name": "03ab35168bbd968598c6",
   "position": {
     "x": 170.61758573585448,
-    "y": 29.816665468401752,
+    "y": 29.81666546840175,
     "z": 1000,
     "height": 56.320368106981086,
     "width": 96.07592206485009,
@@ -112,6 +112,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

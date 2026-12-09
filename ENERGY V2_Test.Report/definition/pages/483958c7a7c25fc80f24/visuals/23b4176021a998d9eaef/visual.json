@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "23b4176021a998d9eaef",
   "position": {
-    "x": 266.69350780070459,
-    "y": 29.816665468401752,
+    "x": 266.6935078007046,
+    "y": 29.81666546840175,
     "z": 5000,
     "height": 56.320368106981086,
     "width": 115.9536990437846,
@@ -117,6 +117,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
