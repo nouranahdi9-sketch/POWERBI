@@ -17,6 +17,9 @@ cultureInfo ro-RO
 					caption: Mois
 				column week_num
 					caption: Semaine
+			table dim_site
+				column plant
+					caption: Ligne de production
 			table dim_report_parameter_mapping
 				column column_label
 					caption: Colonnes à afficher
