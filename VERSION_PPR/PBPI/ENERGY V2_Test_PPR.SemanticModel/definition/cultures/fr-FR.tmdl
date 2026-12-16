@@ -1,0 +1,119 @@
+cultureInfo fr-FR
+	translations
+		model Model
+			table dim_batch
+				column batch_number
+					caption: Batch
+				column max_end_date_kiln_unload
+					caption: Date de fin de déchargement touraille
+				column specification_name
+					caption: Spécifications
+				column variety_code
+					caption: Variété
+			table dim_calendar
+				column year
+					caption: Année
+				column month_name_fr
+					caption: Mois
+				column week_num
+					caption: Semaine
+			table dim_site
+				column plant
+					caption: Ligne de production
+			table dim_report_parameter_mapping
+				column column_label
+					caption: Colonnes à afficher
+			table dim_report_parameter_site
+				column column_label
+					caption: Colonnes à afficher
+				column etape
+					caption: Étape
+				column type_valeur
+					caption: Affichage
+
+	linguisticMetadata =
+			{
+			  "Version": "1.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_calendar.year": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_calendar",
+			        "ConceptualProperty": "year"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_calendar.month_name_fr": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_calendar",
+			        "ConceptualProperty": "month_name_fr"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_calendar.week_num": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_calendar",
+			        "ConceptualProperty": "week_num"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_site.plant": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_site",
+			        "ConceptualProperty": "plant"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_report_parameter_site.etape": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_report_parameter_site",
+			        "ConceptualProperty": "etape"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_report_parameter_site.column_label": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_report_parameter_site",
+			        "ConceptualProperty": "column_label"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_report_parameter_site.type_valeur": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_report_parameter_site",
+			        "ConceptualProperty": "type_valeur"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_batch.specification_name": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "specification_name"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_batch.batch_number": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "batch_number"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_batch.max_end_date_kiln_unload": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "max_end_date_kiln_unload"
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_batch.variety_code": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_batch",
+			        "ConceptualProperty": "variety_code"
+			      },
+			      "State": "Generated"
+			    }
+			  }
+			}
+		contentType: json
+
