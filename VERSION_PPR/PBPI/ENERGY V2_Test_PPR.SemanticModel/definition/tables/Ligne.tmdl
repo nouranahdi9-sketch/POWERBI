@@ -1,9 +1,9 @@
 table Ligne
-	lineageTag: 5cb6c9c3-e4bf-5c7b-9dae-b141a28ed413
+	lineageTag: d16c4f74-282a-59b7-a7cc-8155890079d8
 
 	column Ligne
 		dataType: string
-		lineageTag: d16c4f74-282a-59b7-a7cc-8155890079d8
+		lineageTag: 2f8993fc-e9e4-5553-9fa3-fe97fc1da515
 		summarizeBy: none
 		sourceColumn: [Ligne]
 		sortByColumn: ordre
@@ -16,7 +16,7 @@ table Ligne
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: 2f8993fc-e9e4-5553-9fa3-fe97fc1da515
+		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
 		summarizeBy: none
 		sourceColumn: [ordre]
 
@@ -25,7 +25,7 @@ table Ligne
 	column production_line
 		dataType: string
 		isHidden
-		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
+		lineageTag: a707884b-1e8d-5d73-976f-b74029167acd
 		summarizeBy: none
 		sourceColumn: [production_line]
 

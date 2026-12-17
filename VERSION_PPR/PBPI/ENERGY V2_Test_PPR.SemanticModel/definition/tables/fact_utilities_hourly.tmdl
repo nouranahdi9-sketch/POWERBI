@@ -2,34 +2,35 @@ table fact_utilities_hourly
 	lineageTag: 5fa8e231-b4a6-5fa7-b5ef-6f584c82845b
 
 	measure 'Conso' =
-			// Valeur du noeud choisi dans l'arbre.
-			// Choisir un noeud selectionne aussi ses enfants : seul le plus haut niveau est garde.
-			VAR Profondeur = MIN(dim_indicator[depth])
-			VAR NoeudsSansDonnees =
-			    CALCULATE(
-			        COUNTROWS(dim_indicator),
-			        KEEPFILTERS(dim_indicator[depth] = Profondeur),
-			        dim_indicator[has_data] = FALSE()
-			    )
+			// Somme des mesures choisies dans l'arbre.
+			// Choisir un noeud selectionne aussi ses enfants : un noeud dont le parent est
+			// aussi choisi n'est pas compte (sinon il serait compte 2 fois).
+			// Si une mesure choisie n'a pas toutes ses donnees (has_data = faux) : vide.
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
+			VAR SansDonnees =
+			    COUNTROWS(FILTER(Hauts, dim_indicator[has_data] = FALSE()))
 			RETURN
 			    IF(
-			        NoeudsSansDonnees > 0,
+			        SansDonnees > 0,
 			        BLANK(),
-			        CALCULATE(
-			            SUM(fact_utilities_hourly[value]),
-			            KEEPFILTERS(dim_indicator[depth] = Profondeur)
-			        )
+			        CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
 			    )
 		formatString: #,0
 		lineageTag: 37da1e42-7f6f-51d0-a871-cfc4611dc58e
 
 	measure 'Tonnes de malt' =
-			// Tonnes de malt de la ligne du noeud choisi (N1, N2, SITE = N1 + N2, R1)
-			VAR Profondeur = MIN(dim_indicator[depth])
+			// Tonnes de malt des lignes des mesures choisies (N1, N2, SITE = N1 + N2, R1)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
 			VAR Lignes =
-			    CALCULATETABLE(
-			        VALUES(dim_indicator[production_line]),
-			        KEEPFILTERS(dim_indicator[depth] = Profondeur)
+			    DISTINCT(
+			        SELECTCOLUMNS(
+			            FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection)),
+			            "ligne", dim_indicator[production_line]
+			        )
 			    )
 			RETURN
 			    CALCULATE(
@@ -44,10 +45,15 @@ table fact_utilities_hourly
 		formatString: #,0.0
 		lineageTag: 26b7f33a-ae43-5696-8ab3-6fa196a8544f
 
+	measure 'Conso annee precedente' =
+			CALCULATE([Conso], DATEADD(dim_calendar[day_date], -1, YEAR))
+		formatString: #,0
+		lineageTag: d24594cf-2c9c-58e6-8b46-770500c5e06b
+
 	column indicator_code
 		dataType: string
 		isHidden
-		lineageTag: d24594cf-2c9c-58e6-8b46-770500c5e06b
+		lineageTag: f1f0c1db-b651-5520-a0dc-f99c7cf0a04b
 		summarizeBy: none
 		sourceColumn: indicator_code
 
@@ -56,7 +62,7 @@ table fact_utilities_hourly
 	column hour_local
 		dataType: dateTime
 		formatString: dd/mm/yyyy hh:nn
-		lineageTag: f1f0c1db-b651-5520-a0dc-f99c7cf0a04b
+		lineageTag: 1b12f6d6-ab3c-5014-88d2-fbc6fc1749fc
 		summarizeBy: none
 		sourceColumn: hour_local
 
@@ -66,7 +72,7 @@ table fact_utilities_hourly
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		isHidden
-		lineageTag: 1b12f6d6-ab3c-5014-88d2-fbc6fc1749fc
+		lineageTag: 6659091a-efa5-5979-a757-6de46b6de59a
 		summarizeBy: none
 		sourceColumn: date_local
 
@@ -78,7 +84,7 @@ table fact_utilities_hourly
 		dataType: double
 		formatString: #,0.00
 		isHidden
-		lineageTag: 6659091a-efa5-5979-a757-6de46b6de59a
+		lineageTag: c32c87ef-4463-5e3b-b5ce-5fb20c92dee3
 		summarizeBy: none
 		sourceColumn: value
 

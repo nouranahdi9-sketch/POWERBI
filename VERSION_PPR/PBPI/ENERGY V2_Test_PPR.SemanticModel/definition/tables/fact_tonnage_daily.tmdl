@@ -1,11 +1,11 @@
 table fact_tonnage_daily
-	lineageTag: c32c87ef-4463-5e3b-b5ce-5fb20c92dee3
+	lineageTag: 6e5383d9-e51d-53d2-bdaf-927eede759e3
 
 	column day_date
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		isHidden
-		lineageTag: 6e5383d9-e51d-53d2-bdaf-927eede759e3
+		lineageTag: 665267f0-fc66-58a1-b479-cf4aaf9725da
 		summarizeBy: none
 		sourceColumn: day_date
 
@@ -16,7 +16,7 @@ table fact_tonnage_daily
 	column production_line
 		dataType: string
 		isHidden
-		lineageTag: 665267f0-fc66-58a1-b479-cf4aaf9725da
+		lineageTag: 0541b75f-6d40-51a7-9d75-2f738e577896
 		summarizeBy: none
 		sourceColumn: production_line
 
@@ -26,7 +26,7 @@ table fact_tonnage_daily
 		dataType: double
 		formatString: #,0.00
 		isHidden
-		lineageTag: 0541b75f-6d40-51a7-9d75-2f738e577896
+		lineageTag: d72c70bf-f6b0-5554-9d66-335974d99888
 		summarizeBy: sum
 		sourceColumn: malt_tonnes
 
@@ -36,7 +36,7 @@ table fact_tonnage_daily
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: d72c70bf-f6b0-5554-9d66-335974d99888
+		lineageTag: 5cb6c9c3-e4bf-5c7b-9dae-b141a28ed413
 		summarizeBy: sum
 		sourceColumn: nb_batches
 
