@@ -50,6 +50,61 @@ table fact_utilities_hourly
 		formatString: #,0
 		lineageTag: d24594cf-2c9c-58e6-8b46-770500c5e06b
 
+	measure 'Heures presentes' =
+			// Nombre d'heures avec une valeur, pour les mesures choisies
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
+			RETURN
+			    CALCULATE(COUNTROWS(fact_utilities_hourly), Hauts)
+		formatString: #,0
+		lineageTag: f1f0c1db-b651-5520-a0dc-f99c7cf0a04b
+
+	measure 'Heures attendues' =
+			// Heures attendues = nb de mesures choisies x heures des jours de la periode
+			// (23 h le dernier dimanche de mars, 25 h le dernier dimanche d'octobre),
+			// jusqu'au dernier jour charge dans la table horaire.
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
+			VAR NbMesures = COUNTROWS(Hauts)
+			VAR DernierJour =
+			    CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
+			VAR Jours =
+			    FILTER(VALUES(dim_calendar[day_date]), dim_calendar[day_date] <= DernierJour)
+			VAR Heures =
+			    SUMX(
+			        Jours,
+			        VAR d = dim_calendar[day_date]
+			        VAR DernierDimanche = WEEKDAY(d, 2) = 7 && DAY(d) > 24
+			        RETURN
+			            24
+			                - IF(MONTH(d) = 3 && DernierDimanche, 1, 0)
+			                + IF(MONTH(d) = 10 && DernierDimanche, 1, 0)
+			    )
+			RETURN
+			    NbMesures * Heures
+		formatString: #,0
+		lineageTag: 1b12f6d6-ab3c-5014-88d2-fbc6fc1749fc
+
+	measure 'Couleur Conso' =
+			// Bleu fonce : mois complet. Orange : il manque des heures.
+			IF([Heures presentes] < [Heures attendues], "#F59E0B", "#2A4FD6")
+		formatString: General
+		lineageTag: 6659091a-efa5-5979-a757-6de46b6de59a
+
+	measure 'Couleur Conso annee precedente' =
+			// Bleu clair : mois complet. Jaune : il manque des heures (annee precedente).
+			IF(
+			    CALCULATE([Heures presentes] < [Heures attendues], DATEADD(dim_calendar[day_date], -1, YEAR)),
+			    "#FDE68A",
+			    "#C7D2FE"
+			)
+		formatString: General
+		lineageTag: c32c87ef-4463-5e3b-b5ce-5fb20c92dee3
+
 	column indicator_code
 		dataType: string
 		isHidden
