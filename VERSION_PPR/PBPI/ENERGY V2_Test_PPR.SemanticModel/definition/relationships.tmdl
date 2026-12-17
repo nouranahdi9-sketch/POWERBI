@@ -36,5 +36,5 @@ relationship 83969bef-64c5-5a5a-916b-613b64516963
 
 relationship 3bd4249a-5d77-5743-bc70-400c8f3c2557
 	toCardinality: many
-	fromColumn: Ligne.production_line
-	toColumn: dim_indicator.production_line
+	fromColumn: dim_indicator.production_line
+	toColumn: Ligne.production_line
