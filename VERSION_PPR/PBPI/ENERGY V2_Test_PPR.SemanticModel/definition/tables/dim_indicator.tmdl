@@ -252,6 +252,7 @@ table dim_indicator
 
 	hierarchy Arbre
 		lineageTag: 08ff4751-97f7-59fa-b55d-d995a709b562
+		hideMembers: hideBlankMembers
 
 		level 'Niveau 1'
 			lineageTag: 20c4fad1-d652-5ce8-92fb-61dee36f9831

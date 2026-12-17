@@ -5,19 +5,13 @@ table fact_utilities_hourly
 			// Somme des mesures choisies dans l'arbre.
 			// Choisir un noeud selectionne aussi ses enfants : un noeud dont le parent est
 			// aussi choisi n'est pas compte (sinon il serait compte 2 fois).
-			// Si une mesure choisie n'a pas toutes ses donnees (has_data = faux) : vide.
+			// Un noeud sans donnees (total incomplet) n'a pas de lignes : il ne compte pas.
 			VAR Selection =
 			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
 			VAR Hauts =
 			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
-			VAR SansDonnees =
-			    COUNTROWS(FILTER(Hauts, dim_indicator[has_data] = FALSE()))
 			RETURN
-			    IF(
-			        SansDonnees > 0,
-			        BLANK(),
-			        CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
-			    )
+			    CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
 		formatString: #,0
 		lineageTag: 37da1e42-7f6f-51d0-a871-cfc4611dc58e
 

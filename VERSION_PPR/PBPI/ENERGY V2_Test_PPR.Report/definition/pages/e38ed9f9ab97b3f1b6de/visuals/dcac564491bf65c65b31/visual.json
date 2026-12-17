@@ -17,93 +17,122 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
                     }
                   },
-                  "Property": "Niveau 1"
+                  "Level": "Niveau 1"
                 }
               },
-              "queryRef": "dim_indicator.Niveau 1",
-              "nativeQueryRef": "Niveau 1",
-              "active": true,
-              "displayName": "Indicateurs"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
-                    }
-                  },
-                  "Property": "Niveau 2"
-                }
-              },
-              "queryRef": "dim_indicator.Niveau 2",
-              "nativeQueryRef": "Niveau 2",
+              "queryRef": "dim_indicator.Arbre.Niveau 1",
+              "nativeQueryRef": "Arbre Niveau 1",
               "active": true
             },
             {
               "field": {
-                "Column": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
                     }
                   },
-                  "Property": "Niveau 3"
+                  "Level": "Niveau 2"
                 }
               },
-              "queryRef": "dim_indicator.Niveau 3",
-              "nativeQueryRef": "Niveau 3",
+              "queryRef": "dim_indicator.Arbre.Niveau 2",
+              "nativeQueryRef": "Arbre Niveau 2",
               "active": true
             },
             {
               "field": {
-                "Column": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
                     }
                   },
-                  "Property": "Niveau 4"
+                  "Level": "Niveau 3"
                 }
               },
-              "queryRef": "dim_indicator.Niveau 4",
-              "nativeQueryRef": "Niveau 4",
+              "queryRef": "dim_indicator.Arbre.Niveau 3",
+              "nativeQueryRef": "Arbre Niveau 3",
               "active": true
             },
             {
               "field": {
-                "Column": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
                     }
                   },
-                  "Property": "Niveau 5"
+                  "Level": "Niveau 4"
                 }
               },
-              "queryRef": "dim_indicator.Niveau 5",
-              "nativeQueryRef": "Niveau 5",
+              "queryRef": "dim_indicator.Arbre.Niveau 4",
+              "nativeQueryRef": "Arbre Niveau 4",
               "active": true
             },
             {
               "field": {
-                "Column": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
                     }
                   },
-                  "Property": "Niveau 6"
+                  "Level": "Niveau 5"
                 }
               },
-              "queryRef": "dim_indicator.Niveau 6",
-              "nativeQueryRef": "Niveau 6",
+              "queryRef": "dim_indicator.Arbre.Niveau 5",
+              "nativeQueryRef": "Arbre Niveau 5",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 6"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 6",
+              "nativeQueryRef": "Arbre Niveau 6",
               "active": true
             }
           ]
@@ -140,28 +169,10 @@
       "header": [
         {
           "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#2A78D6'"
-                    }
-                  }
-                }
-              }
-            },
-            "textSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "false"
                 }
               }
             }
@@ -182,6 +193,53 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicateurs'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A78D6'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
