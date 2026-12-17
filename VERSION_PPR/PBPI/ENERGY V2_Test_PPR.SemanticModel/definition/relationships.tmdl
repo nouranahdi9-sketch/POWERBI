@@ -22,3 +22,19 @@ relationship 91e70faa-011a-4b23-9fde-5fef9eec2fcf
 	fromColumn: dim_report_parameter_site.id_plant_production_line
 	toColumn: dim_site.id_plant_production_line
 
+relationship a707884b-1e8d-5d73-976f-b74029167acd
+	fromColumn: fact_utilities_hourly.indicator_code
+	toColumn: dim_indicator.indicator_code
+
+relationship 25fc8d53-8290-51a6-84b9-660ab5514cc7
+	fromColumn: fact_utilities_hourly.date_local
+	toColumn: dim_calendar.day_date
+
+relationship 83969bef-64c5-5a5a-916b-613b64516963
+	fromColumn: fact_tonnage_daily.day_date
+	toColumn: dim_calendar.day_date
+
+relationship 3bd4249a-5d77-5743-bc70-400c8f3c2557
+	toCardinality: many
+	fromColumn: dim_indicator.production_line
+	toColumn: Ligne.production_line

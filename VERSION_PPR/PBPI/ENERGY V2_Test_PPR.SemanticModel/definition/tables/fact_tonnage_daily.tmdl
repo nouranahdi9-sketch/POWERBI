@@ -1,0 +1,59 @@
+table fact_tonnage_daily
+	lineageTag: c32c87ef-4463-5e3b-b5ce-5fb20c92dee3
+
+	column day_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 6e5383d9-e51d-53d2-bdaf-927eede759e3
+		summarizeBy: none
+		sourceColumn: day_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column production_line
+		dataType: string
+		isHidden
+		lineageTag: 665267f0-fc66-58a1-b479-cf4aaf9725da
+		summarizeBy: none
+		sourceColumn: production_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column malt_tonnes
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 0541b75f-6d40-51a7-9d75-2f738e577896
+		summarizeBy: sum
+		sourceColumn: malt_tonnes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_batches
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d72c70bf-f6b0-5554-9d66-335974d99888
+		summarizeBy: sum
+		sourceColumn: nb_batches
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_tonnage_daily = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    fact_tonnage_daily_Table = energy_Schema{[Name="fact_tonnage_daily",Kind="Table"]}[Data],
+				    #"Colonnes conservees" = Table.SelectColumns(fact_tonnage_daily_Table, {"day_date", "production_line", "malt_tonnes", "nb_batches"})
+				in
+				    #"Colonnes conservees"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

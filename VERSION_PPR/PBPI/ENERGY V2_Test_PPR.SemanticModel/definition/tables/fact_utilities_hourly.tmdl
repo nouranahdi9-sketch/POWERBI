@@ -1,0 +1,101 @@
+table fact_utilities_hourly
+	lineageTag: 5fa8e231-b4a6-5fa7-b5ef-6f584c82845b
+
+	measure 'Conso' =
+			// Valeur du noeud choisi dans l'arbre.
+			// Choisir un noeud selectionne aussi ses enfants : seul le plus haut niveau est garde.
+			VAR Profondeur = MIN(dim_indicator[depth])
+			VAR NoeudsSansDonnees =
+			    CALCULATE(
+			        COUNTROWS(dim_indicator),
+			        KEEPFILTERS(dim_indicator[depth] = Profondeur),
+			        dim_indicator[has_data] = FALSE()
+			    )
+			RETURN
+			    IF(
+			        NoeudsSansDonnees > 0,
+			        BLANK(),
+			        CALCULATE(
+			            SUM(fact_utilities_hourly[value]),
+			            KEEPFILTERS(dim_indicator[depth] = Profondeur)
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 37da1e42-7f6f-51d0-a871-cfc4611dc58e
+
+	measure 'Tonnes de malt' =
+			// Tonnes de malt de la ligne du noeud choisi (N1, N2, SITE = N1 + N2, R1)
+			VAR Profondeur = MIN(dim_indicator[depth])
+			VAR Lignes =
+			    CALCULATETABLE(
+			        VALUES(dim_indicator[production_line]),
+			        KEEPFILTERS(dim_indicator[depth] = Profondeur)
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM(fact_tonnage_daily[malt_tonnes]),
+			        TREATAS(Lignes, fact_tonnage_daily[production_line])
+			    )
+		formatString: #,0
+		lineageTag: 57ce2bc0-7e4f-57fc-a445-9222f32a492b
+
+	measure 'Conso par tonne' =
+			DIVIDE([Conso], [Tonnes de malt])
+		formatString: #,0.0
+		lineageTag: 26b7f33a-ae43-5696-8ab3-6fa196a8544f
+
+	column indicator_code
+		dataType: string
+		isHidden
+		lineageTag: d24594cf-2c9c-58e6-8b46-770500c5e06b
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_local
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: f1f0c1db-b651-5520-a0dc-f99c7cf0a04b
+		summarizeBy: none
+		sourceColumn: hour_local
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_local
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 1b12f6d6-ab3c-5014-88d2-fbc6fc1749fc
+		summarizeBy: none
+		sourceColumn: date_local
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column value
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 6659091a-efa5-5979-a757-6de46b6de59a
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_utilities_hourly = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    fact_utilities_hourly_Table = energy_Schema{[Name="fact_utilities_hourly",Kind="Table"]}[Data],
+				    #"Colonnes conservees" = Table.SelectColumns(fact_utilities_hourly_Table, {"indicator_code", "hour_local", "date_local", "value"})
+				in
+				    #"Colonnes conservees"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
