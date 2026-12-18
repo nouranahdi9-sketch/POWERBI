@@ -1,7 +1,7 @@
 table fact_weather_hourly
 	lineageTag: 35a204df-f8f4-4bc8-a34e-2b0096d373d3
 
-	measure Temperature =
+	measure 'Temperature meteo' =
 			// Temperature exterieure en degres C (prevision meteo) de la ligne choisie, sur la periode de la courbe.
 			// Au pas horaire : la valeur de l'heure ; au pas journalier : la moyenne du jour.
 			VAR D = [Debut periode]
@@ -25,7 +25,7 @@ table fact_weather_hourly
 		formatString: 0.0
 		lineageTag: 96e4daf8-b2cd-4ff5-a7c4-6d90ede619e3
 
-	measure Humidite =
+	measure 'Humidite meteo' =
 			// Humidite de l'air en % (prevision meteo) de la ligne choisie, sur la periode de la courbe.
 			// Au pas horaire : la valeur de l'heure ; au pas journalier : la moyenne du jour.
 			VAR D = [Debut periode]
@@ -51,13 +51,13 @@ table fact_weather_hourly
 
 	measure 'Temperature affichee' =
 			// Seulement si « Temperature exterieure (T°) » est cochee sous la courbe
-			IF(ISFILTERED(Meteo[Meteo]) && 1 IN VALUES(Meteo[Ordre]), [Temperature])
+			IF(ISFILTERED(Meteo[Meteo]) && 1 IN VALUES(Meteo[Ordre]), [Temperature meteo])
 		formatString: 0.0
 		lineageTag: f564272f-f918-43c9-9b11-0fb48536c03d
 
 	measure 'Humidite affichee' =
 			// Seulement si « Humidite de l'air (%) » est cochee sous la courbe
-			IF(ISFILTERED(Meteo[Meteo]) && 2 IN VALUES(Meteo[Ordre]), [Humidite])
+			IF(ISFILTERED(Meteo[Meteo]) && 2 IN VALUES(Meteo[Ordre]), [Humidite meteo])
 		formatString: 0
 		lineageTag: fc7cdc14-27d4-4cdf-8cee-5eacb054e69f
 
