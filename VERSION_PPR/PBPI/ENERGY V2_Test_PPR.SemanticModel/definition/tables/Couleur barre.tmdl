@@ -1,0 +1,48 @@
+table 'Couleur barre'
+	lineageTag: b58a2fc9-9f46-589c-8739-b4f7952c116d
+
+	column Cas
+		dataType: string
+		lineageTag: 2e0662ed-8540-553e-acd3-4b3794e279dc
+		summarizeBy: none
+		sourceColumn: [Cas]
+		sortByColumn: Ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d615f838-dc28-5643-b2ee-5a9a14e88646
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Couleur
+		dataType: string
+		isHidden
+		lineageTag: 1e9fdea1-98c7-5d88-95ba-62b92bede257
+		summarizeBy: none
+		sourceColumn: [Couleur]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Couleur barre' = calculated
+		mode: import
+		source =
+				// Legende de l'histogramme : les 4 cas de la maquette, chacun avec sa couleur fixe
+				DATATABLE(
+				    "Cas", STRING, "Ordre", INTEGER, "Couleur", STRING,
+				    {
+				        {"Année courante", 1, "#1D4ED8"},
+				        {"Année précédente", 2, "#C7D2FE"},
+				        {"Mois avec données manquantes", 3, "#F59E0B"},
+				        {"Année précédente, données manquantes", 4, "#FDE68A"}
+				    }
+				)
+
+	annotation PBI_Id = bf027eb54cc65e3b84006be22b037f6c

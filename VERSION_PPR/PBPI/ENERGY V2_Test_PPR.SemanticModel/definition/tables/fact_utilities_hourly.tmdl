@@ -287,6 +287,13 @@ table fact_utilities_hourly
 			)
 		lineageTag: 9870da90-2919-5d34-93b9-a69a35693e08
 
+	measure 'Mois - Barre' =
+			// Valeur de la barre, rangee dans son cas de legende ('Couleur barre') : la barre prend la couleur fixe de ce cas
+			VAR c = [Mois - Couleur]
+			RETURN IF(NOT ISBLANK(c) && c = SELECTEDVALUE('Couleur barre'[Couleur]), [Mois - Valeur])
+		formatString: #,0
+		lineageTag: ec84158e-23cb-5ef9-ad8b-564be53fb72d
+
 	measure 'Infobulle barre' =
 			// Infobulle de la barre survolee
 			SWITCH(

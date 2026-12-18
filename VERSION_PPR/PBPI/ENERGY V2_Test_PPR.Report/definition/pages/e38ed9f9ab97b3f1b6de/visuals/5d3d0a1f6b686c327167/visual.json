@@ -10,7 +10,7 @@
     "tabOrder": 3
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "lineStackedColumnComboChart",
     "query": {
       "queryState": {
         "Category": {
@@ -49,6 +49,26 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Couleur barre"
+                    }
+                  },
+                  "Property": "Cas"
+                }
+              },
+              "queryRef": "Couleur barre.Cas",
+              "nativeQueryRef": "Cas",
+              "active": true,
+              "displayName": "Légende"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -59,11 +79,11 @@
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Mois - Valeur"
+                  "Property": "Mois - Barre"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Mois - Valeur",
-              "nativeQueryRef": "Mois - Valeur",
+              "queryRef": "fact_utilities_hourly.Mois - Barre",
+              "nativeQueryRef": "Mois - Barre",
               "displayName": "Consommation"
             }
           ]
@@ -134,13 +154,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fact_utilities_hourly"
-                        }
-                      },
-                      "Property": "Mois - Couleur"
+                    "Literal": {
+                      "Value": "'#1D4ED8'"
                     }
                   }
                 }
@@ -150,12 +165,151 @@
           "selector": {
             "data": [
               {
-                "dataViewWildcard": {
-                  "matchingOption": 1
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Couleur barre"
+                          }
+                        },
+                        "Property": "Cas"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Année courante'"
+                      }
+                    }
+                  }
                 }
               }
-            ],
-            "metadata": "fact_utilities_hourly.Mois - Valeur"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C7D2FE'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Couleur barre"
+                          }
+                        },
+                        "Property": "Cas"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Année précédente'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Couleur barre"
+                          }
+                        },
+                        "Property": "Cas"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Mois avec données manquantes'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FDE68A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Couleur barre"
+                          }
+                        },
+                        "Property": "Cas"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Année précédente, données manquantes'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -213,7 +367,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TopLeft'"
                 }
               }
             }
