@@ -99,6 +99,159 @@ table fact_utilities_hourly
 		formatString: General
 		lineageTag: c32c87ef-4463-5e3b-b5ce-5fb20c92dee3
 
+	measure 'Valeur' =
+			// Valeur affichee : kWh (ou m3), ou par tonne de malt si la case est cochee.
+			// Par tonne a l'heure : pas de sens (tonnes par jour), donc vide.
+			IF(
+			    ISFILTERED('Par tonne'[Par tonne]),
+			    IF(ISINSCOPE(fact_utilities_hourly[hour_local]), BLANK(), [Conso par tonne]),
+			    [Conso]
+			)
+		formatString: #,0
+		lineageTag: 665267f0-fc66-58a1-b479-cf4aaf9725da
+
+	measure 'Dernier mois' =
+			// Dernier mois charge dans la table horaire (annee x 12 + mois)
+			VAR d = CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
+			RETURN YEAR(d) * 12 + MONTH(d)
+		formatString: 0
+		lineageTag: 0541b75f-6d40-51a7-9d75-2f738e577896
+
+	measure 'Dans 12 derniers mois' =
+			// 1 si le mois affiche fait partie des 12 derniers mois charges
+			VAR Fin = [Dernier mois]
+			VAR m = MAX(dim_calendar[Mois index])
+			RETURN IF(m > Fin - 12 && m <= Fin, 1)
+		formatString: 0
+		lineageTag: d72c70bf-f6b0-5554-9d66-335974d99888
+
+	measure 'Mois - Annee courante' =
+			IF([Dans 12 derniers mois] = 1, [Valeur])
+		formatString: #,0
+		lineageTag: 5cb6c9c3-e4bf-5c7b-9dae-b141a28ed413
+
+	measure 'Mois - Annee precedente' =
+			IF([Dans 12 derniers mois] = 1, CALCULATE([Valeur], DATEADD(dim_calendar[day_date], -1, YEAR)))
+		formatString: #,0
+		lineageTag: d16c4f74-282a-59b7-a7cc-8155890079d8
+
+	measure 'Mois - Moyenne' =
+			// Moyenne des 12 derniers mois (annee courante), meme valeur sur chaque mois
+			VAR Fin = [Dernier mois]
+			VAR Mois12 =
+			    CALCULATETABLE(
+			        VALUES(dim_calendar[Mois index]),
+			        REMOVEFILTERS(dim_calendar),
+			        dim_calendar[Mois index] > Fin - 12,
+			        dim_calendar[Mois index] <= Fin
+			    )
+			VAR Moy =
+			    AVERAGEX(
+			        Mois12,
+			        VAR m = dim_calendar[Mois index]
+			        RETURN CALCULATE([Valeur], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m)
+			    )
+			RETURN
+			    IF(ISINSCOPE(dim_calendar[Mois court]), IF([Dans 12 derniers mois] = 1, Moy), Moy)
+		formatString: #,0
+		lineageTag: 2f8993fc-e9e4-5553-9fa3-fe97fc1da515
+
+	measure 'Mois - Couleur courante' =
+			IF([Dans 12 derniers mois] = 1, [Couleur Conso])
+		formatString: General
+		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
+
+	measure 'Mois - Couleur precedente' =
+			IF([Dans 12 derniers mois] = 1, [Couleur Conso annee precedente])
+		formatString: General
+		lineageTag: a707884b-1e8d-5d73-976f-b74029167acd
+
+	measure 'Unite' =
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
+			VAR Unites =
+			    FILTER(DISTINCT(SELECTCOLUMNS(Hauts, "u", dim_indicator[unit])), NOT ISBLANK([u]) && [u] <> "")
+			VAR Txt = CONCATENATEX(Unites, [u], ", ")
+			VAR Sfx = IF(ISFILTERED('Par tonne'[Par tonne]), "/t")
+			RETURN
+			    IF(COUNTROWS(Unites) > 1, "unités différentes : " & Txt, Txt & Sfx)
+		formatString: General
+		lineageTag: 25fc8d53-8290-51a6-84b9-660ab5514cc7
+
+	measure 'Titre indicateurs' =
+			"Indicateurs · " & [Unite]
+		formatString: General
+		lineageTag: 83969bef-64c5-5a5a-916b-613b64516963
+
+	measure 'Mesures choisies' =
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
+			RETURN
+			    IF(
+			        NOT (ISFILTERED(dim_indicator[Niveau 1]) || ISFILTERED(dim_indicator[Niveau 2]) || ISFILTERED(dim_indicator[Niveau 3]) || ISFILTERED(dim_indicator[Niveau 4]) || ISFILTERED(dim_indicator[Niveau 5]) || ISFILTERED(dim_indicator[Niveau 6])),
+			        "Aucun indicateur choisi",
+			        CONCATENATEX(Hauts, dim_indicator[Libelle ligne], "   +   ", dim_indicator[display_order], ASC)
+			    )
+		formatString: General
+		lineageTag: 3bd4249a-5d77-5743-bc70-400c8f3c2557
+
+	measure 'Moyenne texte' =
+			VAR v = [Mois - Moyenne]
+			RETURN IF(ISBLANK(v), BLANK(), "- - -  Moyenne " & FORMAT(v, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite])
+		formatString: General
+		lineageTag: 991f89d2-4cf9-5a78-9f69-4691c1814ed7
+
+	measure 'Debut periode' =
+			// Debut de la periode choisie ; rien de choisi = la periode la plus recente
+			IF(
+			    COUNTROWS(VALUES(Periode[Periode])) = 1,
+			    MIN(Periode[Debut]),
+			    CALCULATE(MAX(Periode[Debut]), REMOVEFILTERS(Periode[Periode]))
+			)
+		formatString: dd/mm/yyyy
+		lineageTag: 9fc55769-90bd-54aa-9217-d38d66afd52c
+
+	measure 'Fin periode' =
+			IF(
+			    COUNTROWS(VALUES(Periode[Periode])) = 1,
+			    MIN(Periode[Fin]),
+			    CALCULATE(MAX(Periode[Fin]), REMOVEFILTERS(Periode[Periode]))
+			)
+		formatString: dd/mm/yyyy
+		lineageTag: 5055ba3c-14ed-5818-b384-7ce211acee0e
+
+	measure 'Valeur periode' =
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    CALCULATE([Valeur], KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)))
+		formatString: #,0
+		lineageTag: fe263258-f771-5a68-a0df-e6cb8312c7ef
+
+	measure 'Periode texte' =
+			FORMAT([Debut periode], "dd/mm/yyyy") & "   →   " & FORMAT([Fin periode], "dd/mm/yyyy")
+		formatString: General
+		lineageTag: e6e9f71e-aaa5-5503-b3a1-6d2d7ba61cb7
+
+	measure 'Total periode texte' =
+			// Total de la periode pour un indicateur, avec son unite (carte)
+			VAR v = [Valeur periode]
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = SELECTEDVALUE(dim_indicator[unit]) & IF(ParTonne, "/t")
+			RETURN
+			    IF(ISBLANK(v), BLANK(), FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+		formatString: General
+		lineageTag: b39388bf-b437-5196-866a-fa136d63b11f
+
+	measure 'Titre courbe' =
+			IF(SELECTEDVALUE('Pas de temps'[Pas de temps Ordre], 0) = 1, "Consommation par heure", "Consommation par jour")
+		formatString: General
+		lineageTag: eb00c061-6358-56e2-a164-984fe6ede2e8
+
 	column indicator_code
 		dataType: string
 		isHidden

@@ -38,3 +38,7 @@ relationship 3bd4249a-5d77-5743-bc70-400c8f3c2557
 	toCardinality: many
 	fromColumn: dim_indicator.production_line
 	toColumn: Ligne.production_line
+
+relationship 040eed0f-9742-5c53-a5fe-53694a65b6ac
+	fromColumn: Periode.Fenetre
+	toColumn: Fenetre.Fenetre

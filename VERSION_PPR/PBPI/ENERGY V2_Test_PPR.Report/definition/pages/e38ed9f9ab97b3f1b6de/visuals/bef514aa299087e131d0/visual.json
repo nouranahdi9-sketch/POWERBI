@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "bef514aa299087e131d0",
+  "position": {
+    "x": 20,
+    "y": 110,
+    "z": 5,
+    "height": 26,
+    "width": 760,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "color": "#2A4FD6",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "Année courante     ",
+                    "textStyle": {
+                      "color": "#6B7280",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "color": "#C7D2FE",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "Année précédente     ",
+                    "textStyle": {
+                      "color": "#6B7280",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "color": "#F59E0B",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "Mois avec données manquantes     ",
+                    "textStyle": {
+                      "color": "#6B7280",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "color": "#FDE68A",
+                      "fontSize": "9pt"
+                    }
+                  },
+                  {
+                    "value": "Année précédente, données manquantes",
+                    "textStyle": {
+                      "color": "#6B7280",
+                      "fontSize": "9pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

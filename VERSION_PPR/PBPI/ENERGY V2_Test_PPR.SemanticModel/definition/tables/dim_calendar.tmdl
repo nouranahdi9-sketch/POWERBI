@@ -112,6 +112,25 @@ table dim_calendar
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Mois index' = dim_calendar[year] * 12 + dim_calendar[month_num]
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a738fc5e-47fb-533b-a4dc-f6f3db0fbfea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mois court' = SWITCH(dim_calendar[month_num], 1, "janv", 2, "févr", 3, "mars", 4, "avr", 5, "mai", 6, "juin", 7, "juil", 8, "août", 9, "sept", 10, "oct", 11, "nov", 12, "déc") & " " & RIGHT(FORMAT(dim_calendar[year], "0"), 2)
+		dataType: string
+		lineageTag: 21b15687-da45-5dab-8e36-4072ec1b7096
+		summarizeBy: none
+		sortByColumn: 'Mois index'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_calendar = m
 		mode: import
 		source =

@@ -119,6 +119,16 @@ table dim_indicator
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Libelle ligne' = dim_indicator[indicator_label] & " · " & SWITCH(dim_indicator[production_line], "N1", "Nogent 1", "N2", "Nogent 2", "SITE", "Site Nogent", "R1", "Rouen 1", dim_indicator[production_line])
+		dataType: string
+		lineageTag: a1d7ad8a-3dec-5e3a-90e4-479886de57c8
+		summarizeBy: none
+		sortByColumn: display_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
 	column path = PATH(dim_indicator[indicator_code], dim_indicator[parent_code])
 		dataType: string
 		isHidden

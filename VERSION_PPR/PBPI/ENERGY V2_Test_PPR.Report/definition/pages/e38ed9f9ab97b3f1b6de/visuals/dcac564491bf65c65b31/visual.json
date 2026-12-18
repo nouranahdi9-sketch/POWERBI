@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "dcac564491bf65c65b31",
   "position": {
-    "x": 205,
-    "y": 15,
+    "x": 185,
+    "y": 10,
     "z": 1,
-    "height": 65,
+    "height": 60,
     "width": 420,
     "tabOrder": 1
   },
@@ -213,8 +213,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Indicateurs'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Titre indicateurs"
                 }
               }
             },
@@ -232,14 +237,27 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
