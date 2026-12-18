@@ -3,11 +3,11 @@
   "name": "14325126b6d417ac3786",
   "position": {
     "x": 20,
-    "y": 540,
-    "z": 14,
-    "height": 75,
+    "y": 556,
+    "z": 10,
+    "height": 96,
     "width": 1240,
-    "tabOrder": 14
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "multiRowCard",
@@ -23,11 +23,11 @@
                       "Entity": "dim_indicator"
                     }
                   },
-                  "Property": "Libelle ligne"
+                  "Property": "Libelle complet"
                 }
               },
-              "queryRef": "dim_indicator.Libelle ligne",
-              "nativeQueryRef": "Libelle ligne",
+              "queryRef": "dim_indicator.Libelle complet",
+              "nativeQueryRef": "Libelle complet",
               "active": true,
               "displayName": "Indicateur"
             },
@@ -39,11 +39,11 @@
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Total periode texte"
+                  "Property": "Total periode"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Total periode texte",
-              "nativeQueryRef": "Total periode texte",
+              "queryRef": "fact_utilities_hourly.Total periode",
+              "nativeQueryRef": "Total periode",
               "displayName": "Total"
             }
           ]
@@ -147,7 +147,56 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Periode texte"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_utilities_hourly"
+                        }
+                      },
+                      "Property": "Couleur message"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "bcaffad069389c862b87",
   "position": {
     "x": 20,
-    "y": 490,
-    "z": 10,
-    "height": 42,
-    "width": 330,
-    "tabOrder": 10
+    "y": 476,
+    "z": 6,
+    "height": 76,
+    "width": 560,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -330,7 +330,51 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Titre courbe"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

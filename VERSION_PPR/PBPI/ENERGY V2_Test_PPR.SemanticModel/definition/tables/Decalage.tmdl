@@ -1,0 +1,35 @@
+table Decalage
+	lineageTag: dc104627-ab0c-51a4-ac1a-df0b5839ea43
+
+	column Periode
+		dataType: string
+		lineageTag: c59960c1-9870-59e3-bdaa-4ca50d14e5c3
+		summarizeBy: none
+		sourceColumn: [Periode]
+		sortByColumn: Decalage
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decalage
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7b1a8e9e-32c3-57d5-8789-d67bab8d747f
+		summarizeBy: none
+		sourceColumn: [Decalage]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Decalage = calculated
+		mode: import
+		source =
+				// Periode a afficher : 0 = en cours, 1 = precedente, 2 = deux periodes avant...
+				SELECTCOLUMNS(
+				    GENERATESERIES(0, 60, 1),
+				    "Periode", SWITCH([Value], 0, "Période en cours", 1, "Période précédente", "Période −" & [Value]),
+				    "Decalage", [Value]
+				)
+
+	annotation PBI_Id = d9e6da862cf75118b700fc222cbf9391

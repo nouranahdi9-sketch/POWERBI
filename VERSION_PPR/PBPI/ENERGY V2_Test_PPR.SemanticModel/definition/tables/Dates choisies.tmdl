@@ -1,0 +1,21 @@
+table 'Dates choisies'
+	lineageTag: ce9baf77-d3c8-53c1-a27a-da2be1b4379a
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fbf09a3d-859c-529b-93c3-cdd6f84535a9
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Dates choisies' = calculated
+		mode: import
+		source =
+				// Dates de la periode personnalisee, bornees au premier et au dernier jour de donnees
+				CALENDAR(MIN(fact_utilities_hourly[date_local]), MAX(fact_utilities_hourly[date_local]))
+
+	annotation PBI_Id = b02ee43f96c753db9ec15e5edb0f4e00

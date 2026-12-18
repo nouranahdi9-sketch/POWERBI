@@ -2,70 +2,53 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "6104ab659365e7f50931",
   "position": {
-    "x": 600,
-    "y": 492,
-    "z": 12,
-    "height": 38,
-    "width": 300,
-    "tabOrder": 12
+    "x": 810,
+    "y": 476,
+    "z": 8,
+    "height": 76,
+    "width": 260,
+    "tabOrder": 8
   },
   "visual": {
-    "visualType": "multiRowCard",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
+                      "Entity": "Dates choisies"
                     }
                   },
-                  "Property": "Periode texte"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Periode texte",
-              "nativeQueryRef": "Periode texte"
+              "queryRef": "Dates choisies.Date",
+              "nativeQueryRef": "Date",
+              "active": true
             }
           ]
         }
       }
     },
     "objects": {
-      "dataLabels": [
+      "data": [
         {
           "properties": {
-            "fontSize": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#111827'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Between'"
                 }
               }
             }
           }
         }
       ],
-      "categoryLabels": [
+      "header": [
         {
           "properties": {
             "show": {
@@ -78,20 +61,13 @@
           }
         }
       ],
-      "card": [
+      "date": [
         {
           "properties": {
-            "barShow": {
+            "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "outlineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "10D"
                 }
               }
             }
@@ -106,7 +82,46 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dates (période personnalisée)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

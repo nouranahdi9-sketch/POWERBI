@@ -3,11 +3,11 @@
   "name": "7619ca49dc86dd87304f",
   "position": {
     "x": 20,
-    "y": 620,
-    "z": 15,
-    "height": 330,
+    "y": 655,
+    "z": 11,
+    "height": 315,
     "width": 1240,
-    "tabOrder": 15
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "lineChart",
@@ -20,34 +20,31 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "dim_calendar"
+                    }
+                  },
+                  "Property": "day_date"
+                }
+              },
+              "queryRef": "dim_calendar.day_date",
+              "nativeQueryRef": "day_date",
+              "active": true
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "Pas de temps"
                     }
                   },
                   "Property": "Pas de temps"
                 }
               },
-              "queryRef": "Pas de temps.Pas de temps",
-              "nativeQueryRef": "Pas de temps",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Valeur periode"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Valeur periode",
-              "nativeQueryRef": "Valeur periode",
-              "displayName": "Consommation"
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -61,13 +58,51 @@
                       "Entity": "dim_indicator"
                     }
                   },
-                  "Property": "Libelle ligne"
+                  "Property": "Libelle complet"
                 }
               },
-              "queryRef": "dim_indicator.Libelle ligne",
-              "nativeQueryRef": "Libelle ligne",
+              "queryRef": "dim_indicator.Libelle complet",
+              "nativeQueryRef": "Libelle complet",
               "active": true,
               "displayName": "Indicateur"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Courbe"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Courbe",
+              "nativeQueryRef": "Courbe",
+              "displayName": "Consommation"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Infobulle courbe"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Infobulle courbe",
+              "nativeQueryRef": "Infobulle courbe",
+              "displayName": "Détail"
             }
           ]
         }
@@ -80,7 +115,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -93,7 +135,26 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Unite affichee"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -120,6 +181,13 @@
               "expr": {
                 "Literal": {
                   "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -1,86 +1,63 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
-  "name": "95c9efbc93fd02f604eb",
+  "name": "640e55b9c3daf4be46b2",
   "position": {
-    "x": 360,
-    "y": 492,
-    "z": 11,
-    "height": 38,
-    "width": 230,
-    "tabOrder": 11
+    "x": 205,
+    "y": 66,
+    "z": 2,
+    "height": 30,
+    "width": 560,
+    "tabOrder": 2
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Periode"
+                      "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Periode"
+                  "Property": "Info selection"
                 }
               },
-              "queryRef": "Periode.Periode",
-              "nativeQueryRef": "Periode",
-              "active": true
+              "queryRef": "fact_utilities_hourly.Info selection",
+              "nativeQueryRef": "Info selection",
+              "displayName": "Sélection"
             }
           ]
         }
       }
     },
     "objects": {
-      "data": [
+      "labels": [
         {
           "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_utilities_hourly"
+                        }
+                      },
+                      "Property": "Couleur info selection"
+                    }
+                  }
                 }
               }
-            }
-          }
-        }
-      ],
-      "selection": [
-        {
-          "properties": {
-            "singleSelect": {
+            },
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "items": [
-        {
-          "properties": {
-            "textSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -88,6 +65,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

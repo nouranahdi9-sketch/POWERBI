@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "330d824b84d4cea96f7a",
   "position": {
-    "x": 960,
-    "y": 110,
-    "z": 6,
-    "height": 26,
-    "width": 300,
-    "tabOrder": 6
+    "x": 860,
+    "y": 430,
+    "z": 5,
+    "height": 36,
+    "width": 400,
+    "tabOrder": 5
   },
   "visual": {
-    "visualType": "multiRowCard",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
@@ -27,23 +27,17 @@
                 }
               },
               "queryRef": "fact_utilities_hourly.Moyenne texte",
-              "nativeQueryRef": "Moyenne texte"
+              "nativeQueryRef": "Moyenne texte",
+              "displayName": "Moyenne"
             }
           ]
         }
       }
     },
     "objects": {
-      "dataLabels": [
+      "labels": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
             "color": {
               "solid": {
                 "color": {
@@ -52,6 +46,13 @@
                       "Value": "'#111827'"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             },
@@ -72,26 +73,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "card": [
-        {
-          "properties": {
-            "barShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "outlineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }

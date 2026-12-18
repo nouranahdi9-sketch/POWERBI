@@ -37,12 +37,12 @@ table Ligne
 				DATATABLE(
 				    "Ligne", STRING, "ordre", INTEGER, "production_line", STRING,
 				    {
+				        {"Tout", 0, "N1"},
+				        {"Tout", 0, "N2"},
+				        {"Tout", 0, "SITE"},
 				        {"Nogent 1", 1, "N1"},
-				        {"Nogent 2", 2, "N2"},
-				        {"Tout", 3, "N1"},
-				        {"Tout", 3, "N2"},
-				        {"Tout", 3, "SITE"}
+				        {"Nogent 2", 2, "N2"}
 				    }
 				)
 
-	annotation PBI_Id = a778264bb7a155498e348ea2123df6ea
+	annotation PBI_Id = 931bc9f3f4cd5780b86bc3507f2440b8

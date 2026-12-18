@@ -3,11 +3,11 @@
   "name": "bef514aa299087e131d0",
   "position": {
     "x": 20,
-    "y": 110,
-    "z": 5,
-    "height": 26,
-    "width": 760,
-    "tabOrder": 5
+    "y": 434,
+    "z": 4,
+    "height": 28,
+    "width": 820,
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "textbox",
@@ -21,12 +21,12 @@
                   {
                     "value": "■ ",
                     "textStyle": {
-                      "color": "#2A4FD6",
+                      "color": "#1D4ED8",
                       "fontSize": "9pt"
                     }
                   },
                   {
-                    "value": "Année courante     ",
+                    "value": "Année courante      ",
                     "textStyle": {
                       "color": "#6B7280",
                       "fontSize": "9pt"
@@ -40,7 +40,7 @@
                     }
                   },
                   {
-                    "value": "Année précédente     ",
+                    "value": "Année précédente      ",
                     "textStyle": {
                       "color": "#6B7280",
                       "fontSize": "9pt"
@@ -54,7 +54,7 @@
                     }
                   },
                   {
-                    "value": "Mois avec données manquantes     ",
+                    "value": "Mois avec données manquantes      ",
                     "textStyle": {
                       "color": "#6B7280",
                       "fontSize": "9pt"

@@ -3,28 +3,25 @@ table dim_indicator
 
 	column indicator_code
 		dataType: string
+		isHidden
 		lineageTag: 01bed727-9b27-532a-acc0-2c0abd564497
 		summarizeBy: none
 		sourceColumn: indicator_code
-		sortByColumn: display_order
-
-		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
 	column indicator_label
 		dataType: string
+		isHidden
 		lineageTag: 8d64a6f0-dac1-5e05-83a5-84c2f4b3eedd
 		summarizeBy: none
 		sourceColumn: indicator_label
-		sortByColumn: display_order
-
-		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
 	column measure_label
 		dataType: string
+		isHidden
 		lineageTag: 09b80b70-66bf-5081-be5c-08efca5b6b8a
 		summarizeBy: none
 		sourceColumn: measure_label
@@ -52,6 +49,7 @@ table dim_indicator
 
 	column production_line
 		dataType: string
+		isHidden
 		lineageTag: c1a1897d-9114-54a9-968c-03e4a8c0268d
 		summarizeBy: none
 		sourceColumn: production_line
@@ -60,6 +58,7 @@ table dim_indicator
 
 	column energy
 		dataType: string
+		isHidden
 		lineageTag: ddb6ac47-ed45-568a-ac0c-b6cee8bc9c96
 		summarizeBy: none
 		sourceColumn: energy
@@ -68,6 +67,7 @@ table dim_indicator
 
 	column unit
 		dataType: string
+		isHidden
 		lineageTag: 7514b0bc-0ea0-58c9-9a65-4acae346ff47
 		summarizeBy: none
 		sourceColumn: unit
@@ -94,6 +94,7 @@ table dim_indicator
 
 	column calculation
 		dataType: string
+		isHidden
 		lineageTag: a8f8b9f0-0204-5852-9f4d-8d44e5235b36
 		summarizeBy: none
 		sourceColumn: calculation
@@ -103,6 +104,7 @@ table dim_indicator
 	column has_data
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
+		isHidden
 		lineageTag: 2b9b04dd-3f74-5af0-a6cd-46f09a9c45d9
 		summarizeBy: none
 		sourceColumn: has_data
@@ -119,13 +121,21 @@ table dim_indicator
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Libelle ligne' = dim_indicator[indicator_label] & " · " & SWITCH(dim_indicator[production_line], "N1", "Nogent 1", "N2", "Nogent 2", "SITE", "Site Nogent", "R1", "Rouen 1", dim_indicator[production_line])
+	column indicator_name
 		dataType: string
-		lineageTag: c01a8919-6dc2-5462-a65e-9addf9570dde
+		isHidden
+		lineageTag: a67f16ff-93eb-5b5c-b295-e2dfc819cbea
 		summarizeBy: none
-		sortByColumn: display_order
+		sourceColumn: indicator_name
 
-		changedProperty = SortByColumn
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_full_label
+		dataType: string
+		isHidden
+		lineageTag: 9de071d3-5e53-5b84-8c26-01578658ba7e
+		summarizeBy: none
+		sourceColumn: indicator_full_label
 
 		annotation SummarizationSetBy = Automatic
 
@@ -146,147 +156,84 @@ table dim_indicator
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Ordre 1' = LOOKUPVALUE(dim_indicator[display_order], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 1, TEXT))
-		dataType: int64
-		formatString: 0
+	column 'Unite famille' = SUBSTITUTE(dim_indicator[unit], " PCI", "")
+		dataType: string
 		isHidden
-		lineageTag: 64c25977-a2be-5804-8a9c-1af2289ea3a2
+		lineageTag: fee17da2-f944-5f7e-8674-5337caa708ed
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Niveau 1' = LOOKUPVALUE(dim_indicator[indicator_label], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 1, TEXT))
-		dataType: string
-		lineageTag: 8254d5d9-8080-5a59-8e4a-d04986478791
+	column 'Noeud de ligne' =
+			// 1 pour le premier noeud d'une ligne sous un noeud SITE (ex. Production > Nogent 1)
+			VAR LigneParent =
+			    LOOKUPVALUE(dim_indicator[production_line], dim_indicator[indicator_code], dim_indicator[parent_code])
+			RETURN
+			    IF(dim_indicator[production_line] IN {"N1", "N2"} && LigneParent = "SITE", 1, 0)
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: cdbccb1b-00a7-5d85-a18e-92b4fe1c71b8
 		summarizeBy: none
-		sortByColumn: 'Ordre 1'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicateur base' =
+			// Retrait selon le niveau de l'arbre (espaces cadratins), nom de la maquette,
+			// unite sur les racines et sur les noeuds de ligne
+			REPT(UNICHAR(8195), 2 * (dim_indicator[depth] - 1))
+			    & IF(dim_indicator[Noeud de ligne] = 1, dim_indicator[indicator_full_label], dim_indicator[indicator_name])
+			    & IF(dim_indicator[depth] = 1 || dim_indicator[Noeud de ligne] = 1, " · " & dim_indicator[unit])
+		dataType: string
+		isHidden
+		lineageTag: 50d9eb3c-cee0-510b-8ab8-d81de3106c32
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicateur =
+			// Texte rendu unique (espaces de largeur nulle) pour que chaque mesure ait sa propre ligne
+			VAR b = dim_indicator[Indicateur base]
+			VAR o = dim_indicator[display_order]
+			VAR k =
+			    COUNTROWS(
+			        FILTER(
+			            ALL(dim_indicator[Indicateur base], dim_indicator[display_order]),
+			            dim_indicator[Indicateur base] = b && dim_indicator[display_order] < o
+			        )
+			    )
+			RETURN
+			    b & REPT(UNICHAR(8203), k + 0)
+		dataType: string
+		lineageTag: e0d26357-9b87-5519-8709-95e80353f57b
+		summarizeBy: none
+		sortByColumn: display_order
 
 		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Ordre 2' = LOOKUPVALUE(dim_indicator[display_order], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 2, TEXT))
-		dataType: int64
-		formatString: 0
-		isHidden
-		lineageTag: 294df6b3-c53b-5c1f-b2cf-cb3d72adb008
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Niveau 2' = LOOKUPVALUE(dim_indicator[indicator_label], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 2, TEXT))
+	column 'Libelle complet' =
+			// Texte rendu unique (espaces de largeur nulle) pour que chaque mesure ait sa propre ligne
+			VAR b = dim_indicator[indicator_full_label]
+			VAR o = dim_indicator[display_order]
+			VAR k =
+			    COUNTROWS(
+			        FILTER(
+			            ALL(dim_indicator[indicator_full_label], dim_indicator[display_order]),
+			            dim_indicator[indicator_full_label] = b && dim_indicator[display_order] < o
+			        )
+			    )
+			RETURN
+			    b & REPT(UNICHAR(8203), k + 0)
 		dataType: string
-		lineageTag: 65baf04a-ae0a-583c-9d31-6e093dd563a9
+		lineageTag: 55f6a70f-ad51-5692-9a02-9799b252099e
 		summarizeBy: none
-		sortByColumn: 'Ordre 2'
+		sortByColumn: display_order
 
 		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
-
-	column 'Ordre 3' = LOOKUPVALUE(dim_indicator[display_order], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 3, TEXT))
-		dataType: int64
-		formatString: 0
-		isHidden
-		lineageTag: 7606eb61-8d25-596e-832d-e63196e7acd2
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Niveau 3' = LOOKUPVALUE(dim_indicator[indicator_label], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 3, TEXT))
-		dataType: string
-		lineageTag: 948e6f31-fb50-5e3d-a516-1f500fc6de6f
-		summarizeBy: none
-		sortByColumn: 'Ordre 3'
-
-		changedProperty = SortByColumn
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Ordre 4' = LOOKUPVALUE(dim_indicator[display_order], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 4, TEXT))
-		dataType: int64
-		formatString: 0
-		isHidden
-		lineageTag: bfd5f1f8-4ba5-55fc-aa1c-22f74dceae57
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Niveau 4' = LOOKUPVALUE(dim_indicator[indicator_label], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 4, TEXT))
-		dataType: string
-		lineageTag: 6286e881-b295-5544-b785-a34fdfeda26d
-		summarizeBy: none
-		sortByColumn: 'Ordre 4'
-
-		changedProperty = SortByColumn
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Ordre 5' = LOOKUPVALUE(dim_indicator[display_order], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 5, TEXT))
-		dataType: int64
-		formatString: 0
-		isHidden
-		lineageTag: 823914f2-b54a-5154-972b-f6524aa226a0
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Niveau 5' = LOOKUPVALUE(dim_indicator[indicator_label], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 5, TEXT))
-		dataType: string
-		lineageTag: 83c42626-452d-5232-a1ea-192be733d40c
-		summarizeBy: none
-		sortByColumn: 'Ordre 5'
-
-		changedProperty = SortByColumn
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Ordre 6' = LOOKUPVALUE(dim_indicator[display_order], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 6, TEXT))
-		dataType: int64
-		formatString: 0
-		isHidden
-		lineageTag: 5547e7c2-27f9-5b78-9d68-4929f0d1799a
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Niveau 6' = LOOKUPVALUE(dim_indicator[indicator_label], dim_indicator[indicator_code], PATHITEM(dim_indicator[path], 6, TEXT))
-		dataType: string
-		lineageTag: e0d03b81-3428-595d-85d5-cc0cd14c39f8
-		summarizeBy: none
-		sortByColumn: 'Ordre 6'
-
-		changedProperty = SortByColumn
-
-		annotation SummarizationSetBy = Automatic
-
-	hierarchy Arbre
-		lineageTag: 08ff4751-97f7-59fa-b55d-d995a709b562
-		hideMembers: hideBlankMembers
-
-		level 'Niveau 1'
-			lineageTag: 20c4fad1-d652-5ce8-92fb-61dee36f9831
-			column: 'Niveau 1'
-
-		level 'Niveau 2'
-			lineageTag: 2c54f194-c881-5218-ad72-ba4c3d4e83ce
-			column: 'Niveau 2'
-
-		level 'Niveau 3'
-			lineageTag: ef748830-6123-5ccc-a493-20600476cf5a
-			column: 'Niveau 3'
-
-		level 'Niveau 4'
-			lineageTag: bb0fdf42-41e2-5566-9885-9301bb0d8bfa
-			column: 'Niveau 4'
-
-		level 'Niveau 5'
-			lineageTag: 0771077b-fab3-5668-abf5-a3d54c0ee297
-			column: 'Niveau 5'
-
-		level 'Niveau 6'
-			lineageTag: 404a4170-f1f1-5f5b-abb6-5e9b9b383aaf
-			column: 'Niveau 6'
 
 	partition dim_indicator = m
 		mode: import
@@ -296,7 +243,7 @@ table dim_indicator
 				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
 				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
 				    dim_indicator_Table = energy_Schema{[Name="dim_indicator",Kind="Table"]}[Data],
-				    #"Colonnes conservees" = Table.SelectColumns(dim_indicator_Table, {"indicator_code", "indicator_label", "measure_label", "parent_code", "level", "production_line", "energy", "unit", "source_prd_line", "measure_name", "calculation", "has_data", "display_order"})
+				    #"Colonnes conservees" = Table.SelectColumns(dim_indicator_Table, {"indicator_code", "indicator_label", "measure_label", "parent_code", "level", "production_line", "energy", "unit", "source_prd_line", "measure_name", "calculation", "has_data", "display_order", "indicator_name", "indicator_full_label"})
 				in
 				    #"Colonnes conservees"
 

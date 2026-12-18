@@ -1,143 +1,184 @@
 table fact_utilities_hourly
 	lineageTag: 5fa8e231-b4a6-5fa7-b5ef-6f584c82845b
 
-	measure 'Conso' =
-			// Somme des mesures choisies dans l'arbre.
-			// Choisir un noeud selectionne aussi ses enfants : un noeud dont le parent est
-			// aussi choisi n'est pas compte (sinon il serait compte 2 fois).
-			// Un noeud sans donnees (total incomplet) n'a pas de lignes : il ne compte pas.
-			VAR Selection =
-			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
-			VAR Hauts =
-			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
-			RETURN
-			    CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
-		formatString: #,0
-		lineageTag: 37da1e42-7f6f-51d0-a871-cfc4611dc58e
-
-	measure 'Tonnes de malt' =
-			// Tonnes de malt des lignes des mesures choisies (N1, N2, SITE = N1 + N2, R1)
-			VAR Selection =
-			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
-			VAR Lignes =
-			    DISTINCT(
-			        SELECTCOLUMNS(
-			            FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection)),
-			            "ligne", dim_indicator[production_line]
-			        )
-			    )
-			RETURN
-			    CALCULATE(
-			        SUM(fact_tonnage_daily[malt_tonnes]),
-			        TREATAS(Lignes, fact_tonnage_daily[production_line])
-			    )
-		formatString: #,0
-		lineageTag: 57ce2bc0-7e4f-57fc-a445-9222f32a492b
-
-	measure 'Conso par tonne' =
-			DIVIDE([Conso], [Tonnes de malt])
-		formatString: #,0.0
-		lineageTag: 26b7f33a-ae43-5696-8ab3-6fa196a8544f
-
-	measure 'Conso annee precedente' =
-			CALCULATE([Conso], DATEADD(dim_calendar[day_date], -1, YEAR))
-		formatString: #,0
-		lineageTag: d24594cf-2c9c-58e6-8b46-770500c5e06b
-
-	measure 'Heures presentes' =
-			// Nombre d'heures avec une valeur, pour les mesures choisies
-			VAR Selection =
-			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
-			VAR Hauts =
-			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
-			RETURN
-			    CALCULATE(COUNTROWS(fact_utilities_hourly), Hauts)
-		formatString: #,0
-		lineageTag: 6302895f-e427-5693-bb42-3231410f7e5e
-
-	measure 'Heures attendues' =
-			// Heures attendues = nb de mesures choisies x heures des jours de la periode
-			// (23 h le dernier dimanche de mars, 25 h le dernier dimanche d'octobre),
-			// jusqu'au dernier jour charge dans la table horaire.
-			VAR Selection =
-			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
-			VAR Hauts =
-			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
-			VAR NbMesures = COUNTROWS(Hauts)
-			VAR DernierJour =
-			    CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
-			VAR Jours =
-			    FILTER(VALUES(dim_calendar[day_date]), dim_calendar[day_date] <= DernierJour)
-			VAR Heures =
-			    SUMX(
-			        Jours,
-			        VAR d = dim_calendar[day_date]
-			        VAR DernierDimanche = WEEKDAY(d, 2) = 7 && DAY(d) > 24
-			        RETURN
-			            24
-			                - IF(MONTH(d) = 3 && DernierDimanche, 1, 0)
-			                + IF(MONTH(d) = 10 && DernierDimanche, 1, 0)
-			    )
-			RETURN
-			    NbMesures * Heures
-		formatString: #,0
-		lineageTag: 52766073-a237-572f-a7c8-cc207454abd2
-
-	measure 'Couleur Conso' =
-			// Bleu fonce : mois complet. Orange : il manque des heures.
-			IF([Heures presentes] < [Heures attendues], "#F59E0B", "#2A4FD6")
-		formatString: General
-		lineageTag: fe3bb16d-2054-5f49-9dac-6d16e9562fa8
-
-	measure 'Couleur Conso annee precedente' =
-			// Bleu clair : mois complet. Jaune : il manque des heures (annee precedente).
-			IF(
-			    CALCULATE([Heures presentes] < [Heures attendues], DATEADD(dim_calendar[day_date], -1, YEAR)),
-			    "#FDE68A",
-			    "#C7D2FE"
-			)
-		formatString: General
-		lineageTag: 8085f1a7-49c3-5287-96af-6517ab853408
-
-	measure 'Valeur affichee' =
-			// Valeur affichee : kWh (ou m3), ou par tonne de malt si la case est cochee.
-			// Par tonne a l'heure : pas de sens (tonnes par jour), donc vide.
-			IF(
-			    ISFILTERED('Par tonne'[Par tonne]),
-			    IF(ISINSCOPE(fact_utilities_hourly[hour_local]), BLANK(), [Conso par tonne]),
-			    [Conso]
-			)
-		formatString: #,0
-		lineageTag: 1c251d88-b2f3-5d56-8974-a66a5483c252
+	measure 'Dernier jour' =
+			// Dernier jour charge dans la table horaire (toutes mesures)
+			CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
+		formatString: dd/mm/yyyy
+		lineageTag: db910c9d-d508-58cd-ad58-bc2f847a3bce
 
 	measure 'Dernier mois' =
-			// Dernier mois charge dans la table horaire (annee x 12 + mois)
-			VAR d = CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
+			// Dernier mois charge (annee x 12 + mois)
+			VAR d = [Dernier jour]
 			RETURN YEAR(d) * 12 + MONTH(d)
 		formatString: 0
 		lineageTag: 3ea3e566-467b-5242-aea6-6c8107fb1bec
 
-	measure 'Dans 12 derniers mois' =
-			// 1 si le mois affiche fait partie des 12 derniers mois charges
-			VAR Fin = [Dernier mois]
-			VAR m = MAX(dim_calendar[Mois index])
-			RETURN IF(m > Fin - 12 && m <= Fin, 1)
+	measure 'Selection valide' =
+			// 1 si des indicateurs sont coches, 5 au plus, d'une seule unite (kWh et kWh PCI = meme unite)
+			VAR SelU =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[Unite famille]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR NbInd = COUNTROWS(SelU)
+			VAR NbUnites = COUNTROWS(DISTINCT(SELECTCOLUMNS(SelU, "u", dim_indicator[Unite famille])))
+			RETURN
+			    IF(ISFILTERED(dim_indicator[Indicateur]) && NbInd >= 1 && NbInd <= 5 && NbUnites = 1, 1, 0)
 		formatString: 0
-		lineageTag: bb66ddc7-b355-53a5-8fcd-a385db875022
+		lineageTag: 32fc1efe-76f1-506d-9bd7-3ae8045158e1
+
+	measure 'Unite affichee' =
+			// Unite de la selection (kWh, kWh PCI, m³), suivie de /t si « Ramener a la tonne » est coche
+			VAR SelU =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[unit], dim_indicator[Unite famille]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR Brutes = DISTINCT(SELECTCOLUMNS(SelU, "u", dim_indicator[unit]))
+			VAR Familles = DISTINCT(SELECTCOLUMNS(SelU, "f", dim_indicator[Unite famille]))
+			VAR u =
+			    IF(COUNTROWS(Brutes) = 1, MAXX(Brutes, [u]), IF(COUNTROWS(Familles) = 1, MAXX(Familles, [f])))
+			RETURN
+			    IF(ISBLANK(u), "", u & IF(ISFILTERED('Par tonne'[Par tonne]), "/t"))
+		lineageTag: a09288b7-1295-5098-84ea-32e055f776e3
+
+	measure 'Info selection' =
+			// Resume sous le filtre « Indicateurs » : « 3 selectionnes · kWh », ou l'alerte
+			VAR SelU =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[Unite famille]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR n = COUNTROWS(SelU)
+			VAR NbUnites = COUNTROWS(DISTINCT(SELECTCOLUMNS(SelU, "u", dim_indicator[Unite famille])))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        NOT ISFILTERED(dim_indicator[Indicateur]) || n = 0, "Aucun indicateur sélectionné",
+			        NbUnites > 1, "Une seule unité à la fois : décocher la sélection pour changer d'unité",
+			        n > 5, n & " sélectionnés : 5 au maximum, décocher pour afficher les graphiques",
+			        n & IF(n > 1, " sélectionnés · ", " sélectionné · ") & [Unite affichee] & "   (5 max, une seule unité à la fois)"
+			    )
+		lineageTag: 178ef94e-a4b8-5b51-a7a7-25772fa3eb42
+
+	measure 'Couleur info selection' =
+			VAR Choisi = ISFILTERED(dim_indicator[Indicateur])
+			RETURN IF(Choisi && [Selection valide] = 0, "#DC2626", "#6B7280")
+		lineageTag: dcd7463f-625d-5fca-a251-c6f355dfc702
+
+	measure 'Valeur mois' =
+			// Valeur de l'histogramme : somme des mesures « hautes » (kWh, m³),
+			// ou par tonne : chaque mesure / tonnes de sa ligne (communes : N1 + N2), puis moyenne des mesures
+			VAR Sel =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[path]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR Hauts =
+			    FILTER(
+			        dim_indicator,
+			        VAR c = dim_indicator[indicator_code]
+			        VAR p = dim_indicator[path]
+			        RETURN
+			            ISEMPTY(FILTER(Sel, dim_indicator[indicator_code] <> c && PATHCONTAINS(p, dim_indicator[indicator_code])))
+			    )
+			RETURN
+			    IF(
+			        ISFILTERED('Par tonne'[Par tonne]),
+			        AVERAGEX(
+			            Hauts,
+			            VAR l = dim_indicator[production_line]
+			            RETURN
+			                DIVIDE(
+			                    CALCULATE(SUM(fact_utilities_hourly[value])),
+			                    CALCULATE(SUM(fact_tonnage_daily[malt_tonnes]), fact_tonnage_daily[production_line] = l)
+			                )
+			        ),
+			        CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
+			    )
+		formatString: #,0
+		lineageTag: 7808f2dc-abff-5279-a8bf-9aa25470f7a7
+
+	measure 'Jours manquants' =
+			// Jours (jusqu'au dernier jour charge) ou il manque au moins une heure pour une des mesures affichees.
+			// Heures attendues par jour : 24, 23 le dernier dimanche de mars, 25 le dernier dimanche d'octobre.
+			VAR Sel =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[path]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR Hauts =
+			    FILTER(
+			        dim_indicator,
+			        VAR c = dim_indicator[indicator_code]
+			        VAR p = dim_indicator[path]
+			        RETURN
+			            ISEMPTY(FILTER(Sel, dim_indicator[indicator_code] <> c && PATHCONTAINS(p, dim_indicator[indicator_code])))
+			    )
+			VAR NbH = COUNTROWS(Hauts)
+			VAR Dmax = [Dernier jour]
+			RETURN
+			    SUMX(
+			        FILTER(VALUES(dim_calendar[day_date]), dim_calendar[day_date] <= Dmax),
+			        VAR Attendu = NbH * CALCULATE(MAX(dim_calendar[Heures du jour]))
+			        VAR Present = CALCULATE(COUNTROWS(fact_utilities_hourly), Hauts)
+			        RETURN IF(Present < Attendu, 1, 0)
+			    )
+		formatString: 0
+		lineageTag: 0be66652-94f6-5e76-9023-0ed287901eb6
 
 	measure 'Mois - Annee courante' =
-			IF([Dans 12 derniers mois] = 1, [Valeur affichee])
+			// Barre de l'annee courante (12 derniers mois charges)
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Dans12 = m > Fin - 12 && m <= Fin
+			RETURN IF([Selection valide] = 1 && Dans12, [Valeur mois])
 		formatString: #,0
 		lineageTag: 6653b857-8597-5120-9589-6c8f262d7e15
 
 	measure 'Mois - Annee precedente' =
-			IF([Dans 12 derniers mois] = 1, CALCULATE([Valeur affichee], DATEADD(dim_calendar[day_date], -1, YEAR)))
+			// Barre de l'annee precedente : meme mois, 12 mois plus tot
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Dans12 = m > Fin - 12 && m <= Fin
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && Dans12,
+			        CALCULATE([Valeur mois], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m - 12)
+			    )
 		formatString: #,0
 		lineageTag: 6ac405e1-f1ca-55c4-be2b-eceb0a7a7494
 
-	measure 'Mois - Moyenne' =
-			// Moyenne des 12 derniers mois (annee courante), meme valeur sur chaque mois
+	measure 'Mois - Couleur courante' =
+			// Bleu : mois complet. Jaune : au moins un jour manquant. Vide sans barre (sinon tous les mois s'affichent).
+			IF(
+			    ISBLANK([Mois - Annee courante]),
+			    BLANK(),
+			    IF([Jours manquants] > 0, "#F59E0B", "#1D4ED8")
+			)
+		lineageTag: bad5b626-eb28-553a-91dc-998df0812208
+
+	measure 'Mois - Couleur precedente' =
+			// Bleu clair : mois complet. Jaune clair : au moins un jour manquant (annee precedente).
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			RETURN
+			    IF(
+			        ISBLANK([Mois - Annee precedente]),
+			        BLANK(),
+			        IF(
+			            CALCULATE([Jours manquants], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m - 12) > 0,
+			            "#FDE68A",
+			            "#C7D2FE"
+			        )
+			    )
+		lineageTag: ff730362-e4eb-5706-a9a9-6b9bcb5f60e5
+
+	measure 'Moyenne valeur' =
+			// Moyenne des mois complets des 12 derniers mois : mois partiel et mois avec un jour manquant exclus
 			VAR Fin = [Dernier mois]
+			VAR Dmax = [Dernier jour]
+			VAR MoisPartiel = IF(Dmax < EOMONTH(Dmax, 0), Fin, 0)
 			VAR Mois12 =
 			    CALCULATETABLE(
 			        VALUES(dim_calendar[Mois index]),
@@ -145,112 +186,257 @@ table fact_utilities_hourly
 			        dim_calendar[Mois index] > Fin - 12,
 			        dim_calendar[Mois index] <= Fin
 			    )
-			VAR Moy =
-			    AVERAGEX(
+			VAR Complets =
+			    FILTER(
 			        Mois12,
 			        VAR m = dim_calendar[Mois index]
-			        RETURN CALCULATE([Valeur affichee], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m)
+			        RETURN
+			            m <> MoisPartiel
+			                && CALCULATE([Jours manquants], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m) = 0
 			    )
-			RETURN
-			    IF(ISINSCOPE(dim_calendar[Mois court]), IF([Dans 12 derniers mois] = 1, Moy), Moy)
+			VAR Moy =
+			    AVERAGEX(
+			        Complets,
+			        VAR m = dim_calendar[Mois index]
+			        RETURN CALCULATE([Valeur mois], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m)
+			    )
+			RETURN IF([Selection valide] = 1, Moy)
+		formatString: #,0
+		lineageTag: edf90da3-4d93-5869-8a26-784909c62662
+
+	measure 'Mois - Moyenne' =
+			// Ligne de moyenne en pointilles, sur les 12 mois affiches
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Dans12 = m > Fin - 12 && m <= Fin
+			RETURN IF(Dans12, [Moyenne valeur])
 		formatString: #,0
 		lineageTag: 8eceb038-e114-55c1-b7a9-52dabb77df62
 
-	measure 'Mois - Couleur courante' =
-			IF([Dans 12 derniers mois] = 1, [Couleur Conso])
-		formatString: General
-		lineageTag: bad5b626-eb28-553a-91dc-998df0812208
-
-	measure 'Mois - Couleur precedente' =
-			IF([Dans 12 derniers mois] = 1, [Couleur Conso annee precedente])
-		formatString: General
-		lineageTag: ff730362-e4eb-5706-a9a9-6b9bcb5f60e5
-
-	measure 'Unite' =
-			VAR Selection =
-			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
-			VAR Hauts =
-			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
-			VAR Unites =
-			    FILTER(DISTINCT(SELECTCOLUMNS(Hauts, "u", dim_indicator[unit])), NOT ISBLANK([u]) && [u] <> "")
-			VAR Txt = CONCATENATEX(Unites, [u], ", ")
-			VAR Sfx = IF(ISFILTERED('Par tonne'[Par tonne]), "/t")
-			RETURN
-			    IF(COUNTROWS(Unites) > 1, "unités différentes : " & Txt, Txt & Sfx)
-		formatString: General
-		lineageTag: 25fc8d53-8290-51a6-84b9-660ab5514cc7
-
-	measure 'Titre indicateurs' =
-			"Indicateurs · " & [Unite]
-		formatString: General
-		lineageTag: 83969bef-64c5-5a5a-916b-613b64516963
-
-	measure 'Mesures choisies' =
-			VAR Selection =
-			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
-			VAR Hauts =
-			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
+	measure 'Moyenne texte' =
+			VAR v = [Moyenne valeur]
 			RETURN
 			    IF(
-			        NOT (ISFILTERED(dim_indicator[Niveau 1]) || ISFILTERED(dim_indicator[Niveau 2]) || ISFILTERED(dim_indicator[Niveau 3]) || ISFILTERED(dim_indicator[Niveau 4]) || ISFILTERED(dim_indicator[Niveau 5]) || ISFILTERED(dim_indicator[Niveau 6])),
-			        "Aucun indicateur choisi",
-			        CONCATENATEX(Hauts, dim_indicator[Libelle ligne], "   +   ", dim_indicator[display_order], ASC)
+			        ISBLANK(v),
+			        "",
+			        "- - -  Moyenne " & FORMAT(v, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
 			    )
-		formatString: General
-		lineageTag: 3bd4249a-5d77-5743-bc70-400c8f3c2557
-
-	measure 'Moyenne texte' =
-			VAR v = [Mois - Moyenne]
-			RETURN IF(ISBLANK(v), BLANK(), "- - -  Moyenne " & FORMAT(v, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite])
-		formatString: General
 		lineageTag: 991f89d2-4cf9-5a78-9f69-4691c1814ed7
 
+	measure 'Infobulle mois' =
+			// Infobulle de l'histogramme : valeur, valeur par jour, mois partiel, jours manquants
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Dans12 = m > Fin - 12 && m <= Fin
+			VAR Dmax = [Dernier jour]
+			VAR v = [Mois - Annee courante]
+			VAR Manq = [Jours manquants]
+			VAR NbJours = COUNTROWS(FILTER(VALUES(dim_calendar[day_date]), dim_calendar[day_date] <= Dmax))
+			VAR Partiel = m = Fin && Dmax < EOMONTH(Dmax, 0)
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = [Unite affichee]
+			VAR ParJour = IF(NOT ParTonne, DIVIDE(v, NbJours - Manq))
+			RETURN
+			    IF(
+			        ISBLANK(v),
+			        BLANK(),
+			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			            & IF(NOT ISBLANK(ParJour), " · " & FORMAT(ParJour, "#,0") & " " & u & " par jour")
+			            & IF(Partiel, " · mois partiel (" & NbJours & " j)")
+			            & IF(Manq > 0, " · Données manquantes : " & Manq & " j")
+			    )
+		lineageTag: 0f7c2924-58bf-54f8-bd43-02473de4a841
+
+	measure 'Infobulle mois N-1' =
+			// Infobulle : valeur de l'annee precedente, ecart en % (pas pour le mois partiel), jours manquants N-1
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Dans12 = m > Fin - 12 && m <= Fin
+			VAR Dmax = [Dernier jour]
+			VAR v = [Mois - Annee courante]
+			VAR vN1 = [Mois - Annee precedente]
+			VAR ManqN1 = CALCULATE([Jours manquants], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m - 12)
+			VAR Partiel = m = Fin && Dmax < EOMONTH(Dmax, 0)
+			VAR Ecart = IF(NOT Partiel && NOT ISBLANK(v), DIVIDE(v - vN1, vN1))
+			RETURN
+			    IF(
+			        ISBLANK(vN1),
+			        BLANK(),
+			        FORMAT(vN1, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
+			            & IF(NOT ISBLANK(Ecart), " (" & FORMAT(Ecart, "+0 %;-0 %;0 %") & ")")
+			            & IF(ManqN1 > 0, " · " & ManqN1 & " j manquants")
+			    )
+		lineageTag: 387aba99-99e5-5c32-8c95-84cd56588510
+
+	measure Rappel =
+			// Sous le titre de l'histogramme : « Affiche : X », « Parent affiche : X » ou « A  +  B ».
+			// Energie en prefixe quand la selection melange plusieurs energies.
+			VAR Sel =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[path]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR Hauts =
+			    FILTER(
+			        dim_indicator,
+			        VAR c = dim_indicator[indicator_code]
+			        VAR p = dim_indicator[path]
+			        RETURN
+			            ISEMPTY(FILTER(Sel, dim_indicator[indicator_code] <> c && PATHCONTAINS(p, dim_indicator[indicator_code])))
+			    )
+			VAR NbSel = COUNTROWS(Sel)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR Noms =
+			    CONCATENATEX(
+			        Hauts,
+			        IF(Mix, SWITCH(dim_indicator[energy], "Biomasse", "Chaleur biomasse", dim_indicator[energy]) & " · ")
+			            & dim_indicator[indicator_full_label],
+			        "   +   ",
+			        dim_indicator[display_order], ASC
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        NOT ISFILTERED(dim_indicator[Indicateur]) || NbSel = 0,
+			            "Aucun indicateur sélectionné. Ouvrir la liste « Indicateurs » pour en cocher.",
+			        [Selection valide] = 0, [Info selection],
+			        COUNTROWS(Hauts) > 1, Noms,
+			        NbSel > COUNTROWS(Hauts), "Parent affiché : " & Noms,
+			        "Affiché : " & Noms
+			    )
+		lineageTag: 8ab44596-d812-5cee-9bd8-0a88ac0fd1c5
+
+	measure 'Couleur message' =
+			IF([Selection valide] = 0, "#DC2626", "#374151")
+		lineageTag: d29a7350-4538-5aa5-97e7-b7f1b1e45a5d
+
 	measure 'Debut periode' =
-			// Debut de la periode choisie ; rien de choisi = la periode la plus recente
-			IF(
-			    COUNTROWS(VALUES(Periode[Periode])) = 1,
-			    MIN(Periode[Debut]),
-			    CALCULATE(MAX(Periode[Debut]), REMOVEFILTERS(Periode[Periode]))
-			)
+			// Debut de la periode de la courbe.
+			// Dates choisies (periode personnalisee) : elles priment. Sinon pastille (Jour, Semaine, Mois, Annee)
+			// et decalage (0 = periode en cours, 1 = precedente...) a partir du dernier jour de donnees.
+			VAR Dmax = [Dernier jour]
+			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
+			VAR k = SELECTEDVALUE(Decalage[Decalage], 0)
+			VAR Auto =
+			    SWITCH(
+			        Fen,
+			        "Jour", Dmax - k,
+			        "Semaine", Dmax - WEEKDAY(Dmax, 2) + 1 - 7 * k,
+			        "Année", DATE(YEAR(Dmax) - k, 1, 1),
+			        EDATE(DATE(YEAR(Dmax), MONTH(Dmax), 1), -k)
+			    )
+			RETURN
+			    IF(ISFILTERED('Dates choisies'[Date]), MIN('Dates choisies'[Date]), Auto)
 		formatString: dd/mm/yyyy
 		lineageTag: 9fc55769-90bd-54aa-9217-d38d66afd52c
 
 	measure 'Fin periode' =
-			IF(
-			    COUNTROWS(VALUES(Periode[Periode])) = 1,
-			    MIN(Periode[Fin]),
-			    CALCULATE(MAX(Periode[Fin]), REMOVEFILTERS(Periode[Periode]))
-			)
+			// Fin de la periode de la courbe, tronquee au dernier jour de donnees
+			VAR Dmax = [Dernier jour]
+			VAR Debut = [Debut periode]
+			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
+			VAR Auto =
+			    SWITCH(
+			        Fen,
+			        "Jour", Debut,
+			        "Semaine", Debut + 6,
+			        "Année", DATE(YEAR(Debut), 12, 31),
+			        EOMONTH(Debut, 0)
+			    )
+			RETURN
+			    IF(ISFILTERED('Dates choisies'[Date]), MAX('Dates choisies'[Date]), MIN(Auto, Dmax))
 		formatString: dd/mm/yyyy
 		lineageTag: 5055ba3c-14ed-5818-b384-7ce211acee0e
 
-	measure 'Valeur periode' =
-			VAR D = [Debut periode]
-			VAR F = [Fin periode]
-			RETURN
-			    CALCULATE([Valeur affichee], KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)))
-		formatString: #,0
-		lineageTag: fe263258-f771-5a68-a0df-e6cb8312c7ef
-
 	measure 'Periode texte' =
-			FORMAT([Debut periode], "dd/mm/yyyy") & "   →   " & FORMAT([Fin periode], "dd/mm/yyyy")
-		formatString: General
+			// Sous-titre de la courbe : la periode affichee, ou le message si la selection n'est pas valide
+			IF(
+			    [Selection valide] = 0,
+			    [Rappel],
+			    FORMAT([Debut periode], "dd/mm/yyyy") & "  →  " & FORMAT([Fin periode], "dd/mm/yyyy")
+			        & IF(ISFILTERED('Dates choisies'[Date]), "   (période personnalisée)")
+			)
 		lineageTag: e6e9f71e-aaa5-5503-b3a1-6d2d7ba61cb7
-
-	measure 'Total periode texte' =
-			// Total de la periode pour un indicateur, avec son unite (carte)
-			VAR v = [Valeur periode]
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = SELECTEDVALUE(dim_indicator[unit]) & IF(ParTonne, "/t")
-			RETURN
-			    IF(ISBLANK(v), BLANK(), FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
-		formatString: General
-		lineageTag: b39388bf-b437-5196-866a-fa136d63b11f
 
 	measure 'Titre courbe' =
 			IF(SELECTEDVALUE('Pas de temps'[Pas de temps Ordre], 0) = 1, "Consommation par heure", "Consommation par jour")
-		formatString: General
 		lineageTag: eb00c061-6358-56e2-a164-984fe6ede2e8
+
+	measure 'Valeur jour indicateur' =
+			// Valeur d'un indicateur pour un jour (ou une heure), sans exclusion parent / enfant.
+			// Jour incomplet = vide : la courbe est coupee, jamais ramenee a 0.
+			// Par tonne : kWh du jour / tonnes du jour de la ligne ; pas de sens a l'heure.
+			VAR v = SUM(fact_utilities_hourly[value])
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR Attendu = SUMX(VALUES(dim_calendar[day_date]), CALCULATE(MAX(dim_calendar[Heures du jour])))
+			VAR Complet = Horaire || COUNTROWS(fact_utilities_hourly) >= Attendu
+			VAR l = SELECTEDVALUE(dim_indicator[production_line])
+			VAR t = CALCULATE(SUM(fact_tonnage_daily[malt_tonnes]), fact_tonnage_daily[production_line] = l)
+			RETURN
+			    IF(Complet, IF(ISFILTERED('Par tonne'[Par tonne]), IF(NOT Horaire, DIVIDE(v, t)), v))
+		formatString: #,0
+		lineageTag: 8024643d-bbd7-5a72-88b2-d173131dccef
+
+	measure Courbe =
+			// Une courbe par indicateur coche, sur la periode choisie
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    IF([Selection valide] = 1, CALCULATE([Valeur jour indicateur], KEEPFILTERS(dim_calendar[day_date] >= D && dim_calendar[day_date] <= F)))
+		formatString: #,0
+		lineageTag: 13bb4363-1424-5a88-9f1b-d55749778400
+
+	measure 'Infobulle courbe' =
+			// Infobulle : valeur et unite, « Donnee manquante », variation vs la veille (un seul indicateur, journalier).
+			// Non vide sur chaque jour de la periode : le jour existe sur l'axe, donc un jour manquant fait un trou.
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR Jour = IF(Horaire, MAX(fact_utilities_hourly[date_local]), MAX(dim_calendar[day_date]))
+			VAR v = [Courbe]
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = SELECTEDVALUE(dim_indicator[unit]) & IF(ParTonne, "/t")
+			VAR NbSel = COUNTROWS(CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator)))
+			VAR Veille =
+			    IF(
+			        NOT Horaire && NbSel = 1,
+			        CALCULATE([Valeur jour indicateur], REMOVEFILTERS(dim_calendar), dim_calendar[day_date] = Jour - 1)
+			    )
+			VAR Variation = IF(NOT ISBLANK(Veille) && NOT ISBLANK(v), DIVIDE(v - Veille, Veille))
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Jour) && Jour >= D && Jour <= F,
+			        IF(
+			            ISBLANK(v),
+			            "Donnée manquante",
+			            FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			                & IF(NOT ISBLANK(Variation), "   (" & FORMAT(Variation, "+0.0 %;-0.0 %;0 %") & " vs veille)")
+			        )
+			    )
+		lineageTag: e8cf34cc-5981-5a91-9ac6-e1dd05b91fbd
+
+	measure 'Total periode' =
+			// Carte au-dessus de la courbe : total de l'indicateur sur la periode (jours manquants ignores).
+			// Par tonne : kWh de la periode / tonnes de la periode de sa ligne (une moyenne).
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR v = CALCULATE(SUM(fact_utilities_hourly[value]), KEEPFILTERS(dim_calendar[day_date] >= D && dim_calendar[day_date] <= F))
+			VAR l = SELECTEDVALUE(dim_indicator[production_line])
+			VAR t =
+			    CALCULATE(
+			        SUM(fact_tonnage_daily[malt_tonnes]),
+			        KEEPFILTERS(dim_calendar[day_date] >= D && dim_calendar[day_date] <= F),
+			        fact_tonnage_daily[production_line] = l
+			    )
+			RETURN
+			    IF([Selection valide] = 1, IF(ISFILTERED('Par tonne'[Par tonne]), DIVIDE(v, t), v))
+		lineageTag: ba89f72a-4e11-5ec8-a4cf-40f84e5293e3
+
+		formatStringDefinition =
+				// Format avec l'unite de l'indicateur ; par tonne : « kWh/t (moyenne) »
+				VAR u = SELECTEDVALUE(dim_indicator[unit])
+				RETURN
+				    IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0 """ & u & "/t (moyenne)""", "#,0 """ & u & """")
 
 	column indicator_code
 		dataType: string

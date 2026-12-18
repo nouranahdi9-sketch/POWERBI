@@ -3,10 +3,10 @@
   "name": "fcc770812b27c234112f",
   "position": {
     "x": 20,
-    "y": 10,
+    "y": 8,
     "z": 0,
-    "height": 60,
-    "width": 150,
+    "height": 62,
+    "width": 170,
     "tabOrder": 0
   },
   "visual": {
@@ -57,6 +57,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -94,7 +101,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Tout'"
+                                "Value": "'Nogent 1'"
                               }
                             }
                           ]
@@ -165,7 +172,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A78D6'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }
@@ -178,10 +185,17 @@
                 }
               }
             },
-            "fontFamily": {
+            "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

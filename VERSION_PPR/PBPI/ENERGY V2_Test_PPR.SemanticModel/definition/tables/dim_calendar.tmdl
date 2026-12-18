@@ -131,6 +131,20 @@ table dim_calendar
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Heures du jour' =
+			// Heures attendues dans la journee : 23 le dernier dimanche de mars, 25 le dernier dimanche d'octobre
+			VAR d = dim_calendar[day_date]
+			VAR DernierDimanche = WEEKDAY(d, 2) = 7 && DAY(d) > 24
+			RETURN
+			    24 - IF(MONTH(d) = 3 && DernierDimanche, 1, 0) + IF(MONTH(d) = 10 && DernierDimanche, 1, 0)
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 28e8f5db-f808-5c13-b88d-62d3b67af081
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_calendar = m
 		mode: import
 		source =
