@@ -73,7 +73,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_utilities_hourly''[hour_local]'"
+                                "Value": "'''dim_calendar''[day_date]'"
                               }
                             }
                           ]
@@ -101,7 +101,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''fact_utilities_hourly''[hour_local]'"
+                                      "Value": "'''dim_calendar''[day_date]'"
                                     }
                                   }
                                 ]
@@ -125,7 +125,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Horaire"
+                            "0": "Journalier"
                           }
                         ]
                       }

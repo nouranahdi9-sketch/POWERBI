@@ -256,26 +256,6 @@
                               },
                               "Property": "Niveau 4"
                             }
-                          },
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "Niveau 5"
-                            }
-                          },
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "Niveau 6"
-                            }
                           }
                         ],
                         "Values": [
@@ -297,17 +277,51 @@
                             },
                             {
                               "Literal": {
+                                "Value": "'ELEC_TREMPE_N1'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_GLOBAL_USINE'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_PROD'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_PROD_N1'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_GERMOIR_N1'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_GLOBAL_USINE'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_PROD'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_PROD_N1'"
+                              }
+                            },
+                            {
+                              "Literal": {
                                 "Value": "'ELEC_TOURAILLE_N1'"
-                              }
-                            },
-                            {
-                              "Literal": {
-                                "Value": "'ELEC_TD_N1'"
-                              }
-                            },
-                            {
-                              "Literal": {
-                                "Value": "'ELEC_TD_VENTILO_N1'"
                               }
                             }
                           ]
@@ -376,36 +390,6 @@
                               },
                               "Level": "Niveau 4"
                             }
-                          },
-                          {
-                            "HierarchyLevel": {
-                              "Expression": {
-                                "Hierarchy": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_indicator"
-                                    }
-                                  },
-                                  "Hierarchy": "Arbre"
-                                }
-                              },
-                              "Level": "Niveau 5"
-                            }
-                          },
-                          {
-                            "HierarchyLevel": {
-                              "Expression": {
-                                "Hierarchy": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_indicator"
-                                    }
-                                  },
-                                  "Hierarchy": "Arbre"
-                                }
-                              },
-                              "Level": "Niveau 6"
-                            }
                           }
                         ],
                         "decomposedIdentities": {
@@ -442,25 +426,83 @@
                                 "3": [
                                   {
                                     "Literal": {
+                                      "Value": "'ELEC_TREMPE_N1'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_GLOBAL_USINE'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_PROD'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "2": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_PROD_N1'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "3": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_GERMOIR_N1'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_GLOBAL_USINE'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_PROD'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "2": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_PROD_N1'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "3": [
+                                  {
+                                    "Literal": {
                                       "Value": "'ELEC_TOURAILLE_N1'"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "4": [
-                                  {
-                                    "Literal": {
-                                      "Value": "'ELEC_TD_N1'"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "5": [
-                                  {
-                                    "Literal": {
-                                      "Value": "'ELEC_TD_VENTILO_N1'"
                                     }
                                   }
                                 ]
@@ -515,30 +557,6 @@
                                   "Property": "Niveau 4"
                                 }
                               }
-                            },
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_indicator"
-                                    }
-                                  },
-                                  "Property": "Niveau 5"
-                                }
-                              }
-                            },
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_indicator"
-                                    }
-                                  },
-                                  "Property": "Niveau 6"
-                                }
-                              }
                             }
                           ]
                         },
@@ -547,9 +565,19 @@
                             "0": "ELEC_GLOBAL_USINE",
                             "1": "ELEC_PROD",
                             "2": "ELEC_PROD_N1",
-                            "3": "ELEC_TOURAILLE_N1",
-                            "4": "ELEC_TD_N1",
-                            "5": "ELEC_TD_VENTILO_N1"
+                            "3": "ELEC_TREMPE_N1"
+                          },
+                          {
+                            "0": "ELEC_GLOBAL_USINE",
+                            "1": "ELEC_PROD",
+                            "2": "ELEC_PROD_N1",
+                            "3": "ELEC_GERMOIR_N1"
+                          },
+                          {
+                            "0": "ELEC_GLOBAL_USINE",
+                            "1": "ELEC_PROD",
+                            "2": "ELEC_PROD_N1",
+                            "3": "ELEC_TOURAILLE_N1"
                           }
                         ]
                       }

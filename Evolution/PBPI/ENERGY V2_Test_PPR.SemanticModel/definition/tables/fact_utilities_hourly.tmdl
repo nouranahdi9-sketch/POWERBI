@@ -6,14 +6,73 @@ table fact_utilities_hourly
 			// Choisir un noeud selectionne aussi ses enfants : un noeud dont le parent est
 			// aussi choisi n'est pas compte (sinon il serait compte 2 fois).
 			// Un noeud sans donnees (total incomplet) n'a pas de lignes : il ne compte pas.
+			// Rien si aucun indicateur n'est coche ou si les unites sont differentes
+			// (on n'additionne pas des kWh et des m3).
 			VAR Selection =
 			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
 			VAR Hauts =
 			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
 			RETURN
-			    CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
+			    IF([Selection valide] = 1, CALCULATE(SUM(fact_utilities_hourly[value]), Hauts))
 		formatString: #,0
 		lineageTag: 37da1e42-7f6f-51d0-a871-cfc4611dc58e
+
+	measure 'Indicateurs coches' =
+			// 1 si au moins un indicateur est coche dans l'arbre
+			IF(
+			    ISFILTERED(dim_indicator[Niveau 1]) || ISFILTERED(dim_indicator[Niveau 2]) || ISFILTERED(dim_indicator[Niveau 3])
+			        || ISFILTERED(dim_indicator[Niveau 4]) || ISFILTERED(dim_indicator[Niveau 5]) || ISFILTERED(dim_indicator[Niveau 6]),
+			    1,
+			    0
+			)
+		formatString: 0
+		isHidden
+		lineageTag: e1629d1e-b973-4df6-bae2-68d4140ed482
+
+	measure 'Unites choisies' =
+			// Unites des indicateurs coches (toute la selection, pas seulement la serie en cours)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Unites =
+			    FILTER(DISTINCT(SELECTCOLUMNS(Hauts, "u", dim_indicator[unit])), NOT ISBLANK([u]) && [u] <> "")
+			RETURN
+			    CONCATENATEX(Unites, [u], ", ", [u], ASC)
+		isHidden
+		lineageTag: e1087344-cc49-41d8-8e60-22ac74ce3487
+
+	measure 'Selection valide' =
+			// 1 si au moins un indicateur est coche et si tous ont la meme unite
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Unites =
+			    FILTER(DISTINCT(SELECTCOLUMNS(Hauts, "u", dim_indicator[unit])), NOT ISBLANK([u]) && [u] <> "")
+			RETURN
+			    IF([Indicateurs coches] = 1 && COUNTROWS(Unites) = 1, 1, 0)
+		formatString: 0
+		isHidden
+		lineageTag: 21068572-e9d3-4d69-b6e9-1e34abae597c
+
+	measure 'Message selection' =
+			// Message affiche a la place des graphiques quand la selection ne permet pas de calculer
+			IF(
+			    [Indicateurs coches] = 0,
+			    "Aucun indicateur sélectionné. Ouvrir la liste « Indicateurs » pour en cocher.",
+			    IF(
+			        [Selection valide] = 0,
+			        "Une seule unité à la fois (" & [Unites choisies] & ") : décocher la sélection pour changer d'unité."
+			    )
+			)
+		lineageTag: 8e61ec7f-c349-45f1-8428-31c5ef0dcc89
 
 	measure 'Tonnes de malt' =
 			// Tonnes de malt des lignes des mesures choisies (N1, N2, SITE = N1 + N2, R1)
@@ -132,18 +191,34 @@ table fact_utilities_hourly
 		lineageTag: 6ac405e1-f1ca-55c4-be2b-eceb0a7a7494
 
 	measure 'Mois - Moyenne' =
-			// Moyenne des 12 derniers mois (annee courante), meme valeur sur chaque mois
+			// Moyenne des 12 derniers mois (annee courante), meme valeur sur chaque mois.
+			// Seuls les mois complets comptent : le mois en cours (partiel) et les mois
+			// avec des heures manquantes (barres orange) sont exclus.
+			VAR DernierJour =
+			    CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
 			VAR Fin = [Dernier mois]
+			VAR FinComplet = IF(DernierJour = EOMONTH(DernierJour, 0), Fin, Fin - 1)
 			VAR Mois12 =
 			    CALCULATETABLE(
 			        VALUES(dim_calendar[Mois index]),
 			        REMOVEFILTERS(dim_calendar),
 			        dim_calendar[Mois index] > Fin - 12,
-			        dim_calendar[Mois index] <= Fin
+			        dim_calendar[Mois index] <= FinComplet
+			    )
+			VAR MoisComplets =
+			    FILTER(
+			        Mois12,
+			        VAR m = dim_calendar[Mois index]
+			        RETURN
+			            CALCULATE(
+			                [Heures presentes] >= [Heures attendues],
+			                REMOVEFILTERS(dim_calendar),
+			                dim_calendar[Mois index] = m
+			            )
 			    )
 			VAR Moy =
 			    AVERAGEX(
-			        Mois12,
+			        MoisComplets,
 			        VAR m = dim_calendar[Mois index]
 			        RETURN CALCULATE([Valeur affichee], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m)
 			    )
@@ -185,8 +260,8 @@ table fact_utilities_hourly
 			    FILTER(dim_indicator, NOT (dim_indicator[parent_code] IN Selection))
 			RETURN
 			    IF(
-			        NOT (ISFILTERED(dim_indicator[Niveau 1]) || ISFILTERED(dim_indicator[Niveau 2]) || ISFILTERED(dim_indicator[Niveau 3]) || ISFILTERED(dim_indicator[Niveau 4]) || ISFILTERED(dim_indicator[Niveau 5]) || ISFILTERED(dim_indicator[Niveau 6])),
-			        "Aucun indicateur choisi",
+			        [Selection valide] = 0,
+			        [Message selection],
 			        CONCATENATEX(Hauts, dim_indicator[Libelle ligne], "   +   ", dim_indicator[display_order], ASC)
 			    )
 		formatString: General
@@ -218,10 +293,12 @@ table fact_utilities_hourly
 		lineageTag: 5055ba3c-14ed-5818-b384-7ce211acee0e
 
 	measure 'Valeur periode' =
+			// Courbe et cartes : toujours en kWh (ou m3).
+			// « Ramener a la tonne » ne s'applique qu'a l'histogramme (reponse de Muriel).
 			VAR D = [Debut periode]
 			VAR F = [Fin periode]
 			RETURN
-			    CALCULATE([Valeur affichee], KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)))
+			    CALCULATE([Conso], KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)))
 		formatString: #,0
 		lineageTag: fe263258-f771-5a68-a0df-e6cb8312c7ef
 
@@ -230,12 +307,12 @@ table fact_utilities_hourly
 		lineageTag: e6e9f71e-aaa5-5503-b3a1-6d2d7ba61cb7
 
 	measure 'Total periode texte' =
-			// Total de la periode pour un indicateur, avec son unite (carte)
+			// Total de la periode pour un indicateur, avec son unite (carte).
+			// Toujours en kWh (ou m3) : « par tonne » ne s'applique qu'a l'histogramme.
 			VAR v = [Valeur periode]
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = SELECTEDVALUE(dim_indicator[unit]) & IF(ParTonne, "/t")
+			VAR u = SELECTEDVALUE(dim_indicator[unit])
 			RETURN
-			    IF(ISBLANK(v), BLANK(), FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+			    IF(ISBLANK(v), BLANK(), FORMAT(v, "#,0") & " " & u)
 		formatString: General
 		lineageTag: b39388bf-b437-5196-866a-fa136d63b11f
 
