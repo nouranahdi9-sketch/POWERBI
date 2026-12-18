@@ -223,6 +223,17 @@ table fact_utilities_hourly
 			    )
 		lineageTag: 991f89d2-4cf9-5a78-9f69-4691c1814ed7
 
+	measure 'Moyenne etiquette' =
+			// Texte ecrit sur la ligne de moyenne de l'histogramme : « Moyenne 352 570 kWh »
+			VAR v = [Moyenne valeur]
+			RETURN
+			    IF(
+			        ISBLANK(v),
+			        "Moyenne",
+			        "Moyenne " & FORMAT(v, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
+			    )
+		lineageTag: 7ddbc2b7-7308-5dd6-9374-3bb6a1c1be94
+
 	measure 'Infobulle mois' =
 			// Infobulle de l'histogramme : valeur, valeur par jour, mois partiel, jours manquants
 			VAR m = SELECTEDVALUE(dim_calendar[Mois index])

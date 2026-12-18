@@ -306,8 +306,13 @@
             },
             "displayName": {
               "expr": {
-                "Literal": {
-                  "Value": "'Moyenne'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Moyenne etiquette"
                 }
               }
             },
@@ -372,7 +377,7 @@
             "dataLabelText": {
               "expr": {
                 "Literal": {
-                  "Value": "'ValueAndName'"
+                  "Value": "'Name'"
                 }
               }
             },
@@ -461,7 +466,14 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'​'"
                 }
               }
             },
