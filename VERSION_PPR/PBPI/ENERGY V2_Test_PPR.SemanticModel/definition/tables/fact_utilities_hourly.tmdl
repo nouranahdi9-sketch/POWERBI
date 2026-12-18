@@ -53,7 +53,7 @@ table fact_utilities_hourly
 			RETURN
 			    CALCULATE(COUNTROWS(fact_utilities_hourly), Hauts)
 		formatString: #,0
-		lineageTag: f1f0c1db-b651-5520-a0dc-f99c7cf0a04b
+		lineageTag: 6302895f-e427-5693-bb42-3231410f7e5e
 
 	measure 'Heures attendues' =
 			// Heures attendues = nb de mesures choisies x heures des jours de la periode
@@ -81,13 +81,13 @@ table fact_utilities_hourly
 			RETURN
 			    NbMesures * Heures
 		formatString: #,0
-		lineageTag: 1b12f6d6-ab3c-5014-88d2-fbc6fc1749fc
+		lineageTag: 52766073-a237-572f-a7c8-cc207454abd2
 
 	measure 'Couleur Conso' =
 			// Bleu fonce : mois complet. Orange : il manque des heures.
 			IF([Heures presentes] < [Heures attendues], "#F59E0B", "#2A4FD6")
 		formatString: General
-		lineageTag: 6659091a-efa5-5979-a757-6de46b6de59a
+		lineageTag: fe3bb16d-2054-5f49-9dac-6d16e9562fa8
 
 	measure 'Couleur Conso annee precedente' =
 			// Bleu clair : mois complet. Jaune : il manque des heures (annee precedente).
@@ -97,7 +97,7 @@ table fact_utilities_hourly
 			    "#C7D2FE"
 			)
 		formatString: General
-		lineageTag: c32c87ef-4463-5e3b-b5ce-5fb20c92dee3
+		lineageTag: 8085f1a7-49c3-5287-96af-6517ab853408
 
 	measure 'Valeur' =
 			// Valeur affichee : kWh (ou m3), ou par tonne de malt si la case est cochee.
@@ -108,14 +108,14 @@ table fact_utilities_hourly
 			    [Conso]
 			)
 		formatString: #,0
-		lineageTag: 665267f0-fc66-58a1-b479-cf4aaf9725da
+		lineageTag: 25e245c0-0553-5a51-83c9-fadccbf2ae5f
 
 	measure 'Dernier mois' =
 			// Dernier mois charge dans la table horaire (annee x 12 + mois)
 			VAR d = CALCULATE(MAX(fact_utilities_hourly[date_local]), REMOVEFILTERS())
 			RETURN YEAR(d) * 12 + MONTH(d)
 		formatString: 0
-		lineageTag: 0541b75f-6d40-51a7-9d75-2f738e577896
+		lineageTag: 3ea3e566-467b-5242-aea6-6c8107fb1bec
 
 	measure 'Dans 12 derniers mois' =
 			// 1 si le mois affiche fait partie des 12 derniers mois charges
@@ -123,17 +123,17 @@ table fact_utilities_hourly
 			VAR m = MAX(dim_calendar[Mois index])
 			RETURN IF(m > Fin - 12 && m <= Fin, 1)
 		formatString: 0
-		lineageTag: d72c70bf-f6b0-5554-9d66-335974d99888
+		lineageTag: bb66ddc7-b355-53a5-8fcd-a385db875022
 
 	measure 'Mois - Annee courante' =
 			IF([Dans 12 derniers mois] = 1, [Valeur])
 		formatString: #,0
-		lineageTag: 5cb6c9c3-e4bf-5c7b-9dae-b141a28ed413
+		lineageTag: 6653b857-8597-5120-9589-6c8f262d7e15
 
 	measure 'Mois - Annee precedente' =
 			IF([Dans 12 derniers mois] = 1, CALCULATE([Valeur], DATEADD(dim_calendar[day_date], -1, YEAR)))
 		formatString: #,0
-		lineageTag: d16c4f74-282a-59b7-a7cc-8155890079d8
+		lineageTag: 6ac405e1-f1ca-55c4-be2b-eceb0a7a7494
 
 	measure 'Mois - Moyenne' =
 			// Moyenne des 12 derniers mois (annee courante), meme valeur sur chaque mois
@@ -154,17 +154,17 @@ table fact_utilities_hourly
 			RETURN
 			    IF(ISINSCOPE(dim_calendar[Mois court]), IF([Dans 12 derniers mois] = 1, Moy), Moy)
 		formatString: #,0
-		lineageTag: 2f8993fc-e9e4-5553-9fa3-fe97fc1da515
+		lineageTag: 8eceb038-e114-55c1-b7a9-52dabb77df62
 
 	measure 'Mois - Couleur courante' =
 			IF([Dans 12 derniers mois] = 1, [Couleur Conso])
 		formatString: General
-		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
+		lineageTag: bad5b626-eb28-553a-91dc-998df0812208
 
 	measure 'Mois - Couleur precedente' =
 			IF([Dans 12 derniers mois] = 1, [Couleur Conso annee precedente])
 		formatString: General
-		lineageTag: a707884b-1e8d-5d73-976f-b74029167acd
+		lineageTag: ff730362-e4eb-5706-a9a9-6b9bcb5f60e5
 
 	measure 'Unite' =
 			VAR Selection =
