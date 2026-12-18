@@ -1,0 +1,17 @@
+table 'Par tonne'
+	lineageTag: 9b831cca-8248-597b-aed1-ac523885ac7a
+
+	column 'Par tonne'
+		dataType: string
+		lineageTag: e9d795f7-29cc-5fe5-920a-072c47c4c0b8
+		summarizeBy: none
+		sourceColumn: [Par tonne]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Par tonne' = calculated
+		mode: import
+		source = DATATABLE("Par tonne", STRING, {{"Ramener à la tonne de malt (kWh/t, m³/t)"}})
+
+	annotation PBI_Id = 8f26c41d557d5d51a279340d9fc957f4
+

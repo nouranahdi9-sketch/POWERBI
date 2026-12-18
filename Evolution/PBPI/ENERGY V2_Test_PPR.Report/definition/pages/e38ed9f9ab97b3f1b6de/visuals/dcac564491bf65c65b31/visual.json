@@ -1,0 +1,632 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "dcac564491bf65c65b31",
+  "position": {
+    "x": 185,
+    "y": 10,
+    "z": 1,
+    "height": 60,
+    "width": 420,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 1"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 1",
+              "nativeQueryRef": "Arbre Niveau 1",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 2"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 2",
+              "nativeQueryRef": "Arbre Niveau 2",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 3"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 3",
+              "nativeQueryRef": "Arbre Niveau 3",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 4"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 4",
+              "nativeQueryRef": "Arbre Niveau 4",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 5"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 5",
+              "nativeQueryRef": "Arbre Niveau 5",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_indicator"
+                        }
+                      },
+                      "Hierarchy": "Arbre"
+                    }
+                  },
+                  "Level": "Niveau 6"
+                }
+              },
+              "queryRef": "dim_indicator.Arbre.Niveau 6",
+              "nativeQueryRef": "Arbre Niveau 6",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "dim_indicator",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Niveau 1"
+                            }
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Niveau 2"
+                            }
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Niveau 3"
+                            }
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Niveau 4"
+                            }
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Niveau 5"
+                            }
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Niveau 6"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_GLOBAL_USINE'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_PROD'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_PROD_N1'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_TOURAILLE_N1'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_TD_N1'"
+                              }
+                            },
+                            {
+                              "Literal": {
+                                "Value": "'ELEC_TD_VENTILO_N1'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    "Annotations": {
+                      "filterExpressionMetadata": {
+                        "expressions": [
+                          {
+                            "HierarchyLevel": {
+                              "Expression": {
+                                "Hierarchy": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Hierarchy": "Arbre"
+                                }
+                              },
+                              "Level": "Niveau 1"
+                            }
+                          },
+                          {
+                            "HierarchyLevel": {
+                              "Expression": {
+                                "Hierarchy": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Hierarchy": "Arbre"
+                                }
+                              },
+                              "Level": "Niveau 2"
+                            }
+                          },
+                          {
+                            "HierarchyLevel": {
+                              "Expression": {
+                                "Hierarchy": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Hierarchy": "Arbre"
+                                }
+                              },
+                              "Level": "Niveau 3"
+                            }
+                          },
+                          {
+                            "HierarchyLevel": {
+                              "Expression": {
+                                "Hierarchy": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Hierarchy": "Arbre"
+                                }
+                              },
+                              "Level": "Niveau 4"
+                            }
+                          },
+                          {
+                            "HierarchyLevel": {
+                              "Expression": {
+                                "Hierarchy": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Hierarchy": "Arbre"
+                                }
+                              },
+                              "Level": "Niveau 5"
+                            }
+                          },
+                          {
+                            "HierarchyLevel": {
+                              "Expression": {
+                                "Hierarchy": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Hierarchy": "Arbre"
+                                }
+                              },
+                              "Level": "Niveau 6"
+                            }
+                          }
+                        ],
+                        "decomposedIdentities": {
+                          "values": [
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_GLOBAL_USINE'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_PROD'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "2": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_PROD_N1'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "3": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_TOURAILLE_N1'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "4": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_TD_N1'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "5": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'ELEC_TD_VENTILO_N1'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          ],
+                          "columns": [
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Property": "Niveau 1"
+                                }
+                              }
+                            },
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Property": "Niveau 2"
+                                }
+                              }
+                            },
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Property": "Niveau 3"
+                                }
+                              }
+                            },
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Property": "Niveau 4"
+                                }
+                              }
+                            },
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Property": "Niveau 5"
+                                }
+                              }
+                            },
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "dim_indicator"
+                                    }
+                                  },
+                                  "Property": "Niveau 6"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "valueMap": [
+                          {
+                            "0": "ELEC_GLOBAL_USINE",
+                            "1": "ELEC_PROD",
+                            "2": "ELEC_PROD_N1",
+                            "3": "ELEC_TOURAILLE_N1",
+                            "4": "ELEC_TD_N1",
+                            "5": "ELEC_TD_VENTILO_N1"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Titre indicateurs"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A78D6'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

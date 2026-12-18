@@ -1,0 +1,49 @@
+table Ligne
+	lineageTag: d16c4f74-282a-59b7-a7cc-8155890079d8
+
+	column Ligne
+		dataType: string
+		lineageTag: 2f8993fc-e9e4-5553-9fa3-fe97fc1da515
+		summarizeBy: none
+		sourceColumn: [Ligne]
+		sortByColumn: ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
+		summarizeBy: none
+		sourceColumn: [ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column production_line
+		dataType: string
+		isHidden
+		lineageTag: a707884b-1e8d-5d73-976f-b74029167acd
+		summarizeBy: none
+		sourceColumn: [production_line]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ligne = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Ligne", STRING, "ordre", INTEGER, "production_line", STRING,
+				    {
+				        {"Nogent 1", 1, "N1"},
+				        {"Nogent 2", 2, "N2"},
+				        {"Tout", 3, "N1"},
+				        {"Tout", 3, "N2"},
+				        {"Tout", 3, "SITE"}
+				    }
+				)
+
+	annotation PBI_Id = a778264bb7a155498e348ea2123df6ea
+

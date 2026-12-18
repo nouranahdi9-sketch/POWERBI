@@ -1,0 +1,55 @@
+table 'Pas de temps'
+	lineageTag: b882aa82-9ebb-510c-92bc-62c26c0cef9f
+
+	column 'Pas de temps'
+		dataType: string
+		lineageTag: e58c24b3-3250-5eae-899d-21006db97f38
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Pas de temps Ordre'
+
+		relatedColumnDetails
+			groupByColumn: 'Pas de temps Champs'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pas de temps Champs'
+		dataType: string
+		isHidden
+		lineageTag: f1c39edc-cbf9-5ee7-ba42-c7892973802f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Pas de temps Ordre'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pas de temps Ordre'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e56b4bf-f62c-5358-ab86-cc955724bb98
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pas de temps' = calculated
+		mode: import
+		source =
+				{
+				    ("Journalier", NAMEOF('dim_calendar'[day_date]), 0),
+				    ("Horaire", NAMEOF('fact_utilities_hourly'[hour_local]), 1)
+				}
+
+	annotation PBI_Id = 64a136b88a0951d8ac1520714f5d624b
+
