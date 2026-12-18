@@ -22,13 +22,28 @@ table 'Barre mois'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Libelle
+		dataType: string
+		lineageTag: 8371b0ed-e293-584e-9740-d33363c6832e
+		summarizeBy: none
+		sourceColumn: [Libelle]
+		sortByColumn: Ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Barre mois' = calculated
 		mode: import
 		source =
-				// 2e niveau de l'axe de l'histogramme : la barre de l'annee precedente puis celle de l'annee courante
-				DATATABLE(
-				    "Barre", STRING, "Ordre", INTEGER,
-				    {{"N-1", 1}, {"N", 2}}
+				// 2e niveau de l'axe de l'histogramme : la barre de l'annee precedente puis celle de l'annee courante.
+				// Libelle = caractere invisible (1 ou 2), pour n'afficher que le mois sous les barres, comme la maquette.
+				ADDCOLUMNS(
+				    DATATABLE(
+				        "Barre", STRING, "Ordre", INTEGER,
+				        {{"N-1", 1}, {"N", 2}}
+				    ),
+				    "Libelle", REPT(UNICHAR(8203), [Ordre])
 				)
 
 	annotation PBI_Id = 9a19c4399033583a85b9ea245a40a52a

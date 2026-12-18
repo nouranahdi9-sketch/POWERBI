@@ -39,11 +39,11 @@
                       "Entity": "Barre mois"
                     }
                   },
-                  "Property": "Barre"
+                  "Property": "Libelle"
                 }
               },
-              "queryRef": "Barre mois.Barre",
-              "nativeQueryRef": "Barre",
+              "queryRef": "Barre mois.Libelle",
+              "nativeQueryRef": "Libelle",
               "active": true,
               "displayName": "Barre"
             }
@@ -85,25 +85,6 @@
               "queryRef": "fact_utilities_hourly.Mois - Barre",
               "nativeQueryRef": "Mois - Barre",
               "displayName": "Consommation"
-            }
-          ]
-        },
-        "Y2": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Mois - Moyenne"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Mois - Moyenne",
-              "nativeQueryRef": "Mois - Moyenne",
-              "displayName": "Moyenne"
             }
           ]
         },
@@ -311,10 +292,38 @@
               }
             ]
           }
-        },
+        }
+      ],
+      "y1AxisReferenceLine": [
         {
           "properties": {
-            "fill": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Moyenne'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Moyenne valeur"
+                }
+              }
+            },
+            "lineColor": {
               "solid": {
                 "color": {
                   "expr": {
@@ -324,40 +333,91 @@
                   }
                 }
               }
-            }
-          },
-          "selector": {
-            "metadata": "fact_utilities_hourly.Mois - Moyenne"
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "lineStyle": {
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "style": {
               "expr": {
                 "Literal": {
                   "Value": "'dashed'"
                 }
               }
             },
-            "strokeWidth": {
+            "width": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
                 }
               }
             },
-            "showMarker": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'front'"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ValueAndName'"
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'right'"
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
+                }
+              }
+            },
+            "dataLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "dataLabelDecimalPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "fact_utilities_hourly.Mois - Moyenne"
+            "id": "1"
           }
         }
       ],
@@ -374,7 +434,14 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'TopLeft'"
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -394,19 +461,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Unite affichee"
+                  "Value": "false"
                 }
               }
             },

@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
-  "name": "330d824b84d4cea96f7a",
+  "name": "0f2e3c9166ef7b98e0ef",
   "position": {
-    "x": 860,
-    "y": 430,
+    "x": 22,
+    "y": 192,
     "z": 5,
-    "height": 36,
-    "width": 400,
+    "height": 22,
+    "width": 80,
     "tabOrder": 5
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Moyenne texte"
+                  "Property": "Unite affichee"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Moyenne texte",
-              "nativeQueryRef": "Moyenne texte",
-              "displayName": "Moyenne"
+              "queryRef": "fact_utilities_hourly.Unite affichee",
+              "nativeQueryRef": "Unite affichee",
+              "displayName": "Unité"
             }
           ]
         }
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111827'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }
@@ -52,7 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
