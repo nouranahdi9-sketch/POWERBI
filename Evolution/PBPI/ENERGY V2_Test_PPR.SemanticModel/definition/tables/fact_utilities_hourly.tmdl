@@ -108,6 +108,36 @@ table fact_utilities_hourly
 		isHidden
 		lineageTag: 50b37d8d-390b-47d1-844d-60111e89323b
 
+	measure 'Unite courbe' =
+			// Unite de la courbe (jamais par tonne)
+			IF([Selection valide] = 1, [Unites choisies])
+		lineageTag: b84d553c-41aa-4061-bde8-2d2a0bbd7490
+
+	measure 'Fond carte 1' =
+			// Fond gris de la carte 1 si un indicateur occupe cet emplacement, sinon blanc
+			IF([Selection valide] = 1 && NOT ISBLANK([Code courbe 1]), "#F3F4F6", "#FFFFFF")
+		lineageTag: d517ab80-5170-4b6a-addb-a4534d25a739
+
+	measure 'Fond carte 2' =
+			// Fond gris de la carte 2 si un indicateur occupe cet emplacement, sinon blanc
+			IF([Selection valide] = 1 && NOT ISBLANK([Code courbe 2]), "#F3F4F6", "#FFFFFF")
+		lineageTag: 4dea6646-aa7e-43ff-8cda-8633b95a2883
+
+	measure 'Fond carte 3' =
+			// Fond gris de la carte 3 si un indicateur occupe cet emplacement, sinon blanc
+			IF([Selection valide] = 1 && NOT ISBLANK([Code courbe 3]), "#F3F4F6", "#FFFFFF")
+		lineageTag: f7f4b5c2-33fa-4841-b693-a16ecd4409c1
+
+	measure 'Fond carte 4' =
+			// Fond gris de la carte 4 si un indicateur occupe cet emplacement, sinon blanc
+			IF([Selection valide] = 1 && NOT ISBLANK([Code courbe 4]), "#F3F4F6", "#FFFFFF")
+		lineageTag: b98a33b7-98e3-426b-b085-1623f6cbd1c0
+
+	measure 'Fond carte 5' =
+			// Fond gris de la carte 5 si un indicateur occupe cet emplacement, sinon blanc
+			IF([Selection valide] = 1 && NOT ISBLANK([Code courbe 5]), "#F3F4F6", "#FFFFFF")
+		lineageTag: eac19a28-6a5f-4037-9c91-9e81845e4c32
+
 	measure 'Courbe 1' =
 			// Courbe du 1e indicateur coche (couleur bleu), sur la periode choisie.
 			// Pas de donnee = pas de valeur : la courbe est coupee, jamais ramenee a 0.
