@@ -1,0 +1,2759 @@
+Date: Fri, 18 Dec 2026 10:28:18 +0000 (UTC)
+Message-ID: <1872633073.25.1797589698282@66a5d5b199ac>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_24_762565798.1797589698281"
+
+------=_Part_24_762565798.1797589698281
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns:o=3D'urn:schemas-microsoft-com:office:office'
+      xmlns:w=3D'urn:schemas-microsoft-com:office:word'
+      xmlns:v=3D'urn:schemas-microsoft-com:vml'
+      xmlns=3D'urn:w3-org-ns:HTML'>
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <title>Specs - Dash =C3=89nergie par p=C3=A9riode et onglets du dashboa=
+rd</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font: var(--ds-font-body-small, Arial, Helvetica, FreeSans, sans-se=
+rif);
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: var(--ds-surface, #fff) !important;
+        color: var(--ds-text, #000) !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: var(--ds-text, #000);
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        page-break-after: avoid;
+    }
+
+    pre {
+        font: var(--ds-font-code, Monaco, "Courier New", monospace);
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+    <h1>Specs - Dash =C3=89nergie par p=C3=A9riode et onglets du dashboard<=
+/h1>
+    <div class=3D"Section1">
+        <h2 local-id=3D"eb58e1752c48" id=3D"Specs-Dash=C3=89nergieparp=C3=
+=A9riodeetongletsdudashboard-Annexes:">Annexes :</h2>
+<ul local-id=3D"5fdfa7ecae02">
+<li local-id=3D"0301525ff786">
+<p local-id=3D"293a396fbdb1"><strong>Maquette :</strong> <a href=3D"https:/=
+/claude.ai/artifact/3kB8ut3KmUD9qeFu58UhEA" class=3D"external-link" rel=3D"=
+nofollow">lien</a>, valeurs d'exemple fictives.</p>
+</li>
+<li local-id=3D"91159c169444">
+<p local-id=3D"9d389b51120e">Documentation DE sur les tables et explication=
+ du calcul : <a href=3D"https://invivo-digital-factory.atlassian.net/wiki/x=
+/IAACNwE" rel=3D"nofollow">lien</a></p>
+</li>
+<li local-id=3D"ca5f0218abb9">
+<p local-id=3D"c0271fd3c016">Excel Variables Nogent :</p>
+</li>
+</ul>
+<p class=3D"media-group"><img height=3D"250" style=3D"margin: 2px; border: =
+1px solid #ddd; box-sizing: border-box; vertical-align: text-bottom;" src=
+=3D"232144bb796c48766ff767de8a153c0477a280b03151cd48baac8378934c02bc" width=
+=3D"250"></p>
+<ul local-id=3D"2b9453166bfb">
+<li local-id=3D"ccc25695232f">
+<p local-id=3D"b29adfbafa8c">Page de discussions</p>
+</li>
+</ul>
+<a href=3D"https://invivogroup-my.sharepoint.com/:w:/g/personal/nnahdi_ext_=
+invivo-group_com/IQALomO6pvy8QKDRETiVUyOIAYp42q7iiF5srE6a51c9SAg?wdExp=3DTE=
+AMS-TREATMENT&amp;web=3D1&amp;isSPOFile=3D1&amp;ovuser=3D0ca49c76-0be9-4654=
+-9437-61dbdf3c3e23%2Cscharbonnier.ext%40invivo-group.com&amp;clickparams=3D=
+eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI1MC8yNjExMDEwMDcyNiI=
+sIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D" local-id=3D"580e7aa35fc1" data-c=
+ard-appearance=3D"block" class=3D"external-link" rel=3D"nofollow">https://i=
+nvivogroup-my.sharepoint.com/:w:/g/personal/nnahdi_ext_invivo-group_com/IQA=
+LomO6pvy8QKDRETiVUyOIAYp42q7iiF5srE6a51c9SAg?wdExp=3DTEAMS-TREATMENT&amp;we=
+b=3D1&amp;isSPOFile=3D1&amp;ovuser=3D0ca49c76-0be9-4654-9437-61dbdf3c3e23%2=
+Cscharbonnier.ext%40invivo-group.com&amp;clickparams=3DeyJBcHBOYW1lIjoiVGVh=
+bXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI1MC8yNjExMDEwMDcyNiIsIkhhc0ZlZGVyYXRlZFV=
+zZXIiOmZhbHNlfQ%3D%3D</a>
+<ul local-id=3D"31c5eacb4060">
+<li local-id=3D"0d30cc384cc8">
+<p local-id=3D"0658f150b13d">Mapping variables =E2=86=94=EF=B8=8E mesures D=
+E dans <code>utilities_hourly</code> :</p>
+</li>
+</ul>
+<div id=3D"expander-1443970782" class=3D"expand-container">
+<div id=3D"expander-control-1443970782" class=3D"expand-control">
+<span class=3D"expand-control-icon"><img style=3D"vertical-align:middle;" c=
+lass=3D"expand-control-image" src=3D"1a3fbdb5a6f321273183ef25f693d3e579fdce=
+b82fe8536d06015840fb2eda30" width=3D"16" height=3D"16"></span><span class=
+=3D"expand-control-text">Liste des variables Nogent</span>
+</div>
+<div id=3D"expander-content-1443970782" class=3D"expand-content">
+<ul local-id=3D"cec37d0311a3">
+<li local-id=3D"07904e9140c4">
+<ul local-id=3D"c793a1d4bac8">
+<li local-id=3D"183a9e05fde3">
+<p local-id=3D"69a43a88a680"><strong>Nogent (g=C3=A9n=C3=A9ral)</strong></p=
+>
+</li>
+</ul>
+</li>
+</ul>
+<div class=3D"table-wrap">
+<table data-table-width=3D"1110" data-layout=3D"default" data-local-id=3D"0=
+0eae0e1-bd17-499a-9535-fb93bd1b3603" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 212.0px;">
+<col style=3D"width: 257.0px;">
+<col style=3D"width: 553.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"a1b42b39-0408-499a-9c6f-df2cd1bc3c3c">
+<th data-highlight-colour=3D"transparent" data-local-id=3D"4bfed8ec-c20f-4b=
+d1-bab2-41e1f4de0142" class=3D"confluenceTh">
+<p local-id=3D"60435cbf6978"><strong>xlsx</strong></p>
+</th>
+<th data-highlight-colour=3D"transparent" data-local-id=3D"0a34184b-fcd2-4c=
+4e-a6f9-1e9f6ce9a62c" class=3D"confluenceTh">
+<p local-id=3D"e15fe8bb8014"><strong>measure_name</strong></p>
+</th>
+<th data-highlight-colour=3D"transparent" data-local-id=3D"5a007f11-b570-4c=
+c5-89d8-0ea532746171" class=3D"confluenceTh">
+<p local-id=3D"34872d95e04a"><strong>Tag / formule</strong></p>
+</th>
+</tr>
+<tr data-local-id=3D"add82223-9739-4b61-a12f-060e7a85ebd6">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"63165784-1f0d-4d=
+69-84c6-a6539a244507" class=3D"confluenceTd">
+<p local-id=3D"a4cbccfca656">CONSO_ELEC_SILO1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"3215bd82-5802-4c=
+61-b7d0-46951832e525" class=3D"confluenceTd">
+<p local-id=3D"698fc4c3fcd0">consumption_elec_silo1_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"0f2ae4f7-66ca-41=
+3a-9367-278d95e952ae" class=3D"confluenceTd">
+<p local-id=3D"a1338b696c8a">NGX.NGX_GEN_UTI_CPT_S1_TOTAL</p>
+</td>
+</tr>
+<tr data-local-id=3D"5c3797bd-5ead-4609-a868-76373aabe13a">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"dd9cf0cc-6440-4c=
+51-a6c3-a7934065a640" class=3D"confluenceTd">
+<p local-id=3D"6f337f6b96c7">CONSO_ELEC_SILO2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"08d88847-9d11-45=
+75-a3dd-901ee2ae660b" class=3D"confluenceTd">
+<p local-id=3D"57c8a3ee532f">consumption_elec_silo2_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"2289b1c5-ac6b-41=
+f7-836c-6263608102b7" class=3D"confluenceTd">
+<p local-id=3D"f024fd236917">NGX.NGX_GEN_UTI_CPT_S2_TOTAL</p>
+</td>
+</tr>
+<tr data-local-id=3D"9b60f99a-e397-4fef-a60a-005799cd2066">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"ce69b827-49c8-47=
+aa-8783-8d6ccd94a889" class=3D"confluenceTd">
+<p local-id=3D"129ee0d18326">CONSO_ELEC_SILO</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a56d6aef-d8df-4f=
+a0-b7f8-ecc72a19fb99" class=3D"confluenceTd">
+<p local-id=3D"80498e8552fc">consumption_elec_silo_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"7d6f235f-bad0-48=
+cf-8e1a-3a666839f957" class=3D"confluenceTd">
+<p local-id=3D"cc19c3b31209">NGX.NGX_GEN_UTI_CPT_S1_TOTAL + NGX.NGX_GEN_UTI=
+_CPT_S2_TOTAL</p>
+</td>
+</tr>
+<tr data-local-id=3D"c3cf026a-6e8f-4e53-a450-6f89404d7df0">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"8d466689-d938-4f=
+28-b538-34b1955aadaa" class=3D"confluenceTd">
+<p local-id=3D"5831a56450dc">CONSO_ELEC_ENSACHAGE</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"acfd2a97-96da-47=
+05-9b07-5acd87a9b84b" class=3D"confluenceTd">
+<p local-id=3D"cffd74c18ff1">consumption_elec_bagging_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"0f9e8f85-62af-44=
+c6-a73c-585794545303" class=3D"confluenceTd">
+<p local-id=3D"fd8f2f76057d">NGX.NGX_GEN_UTI_CPT_S2_ENSAC</p>
+</td>
+</tr>
+<tr data-local-id=3D"4d2af36e-e370-489d-9040-ceac96168072">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"ae87e9e0-a4cf-4e=
+89-9ff8-5d92e99410a5" class=3D"confluenceTd">
+<p local-id=3D"254eecf6b000">CONSO_ELEC_SILOFL</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"c0b2a3b4-a658-42=
+b8-8bef-2e99e85852d2" class=3D"confluenceTd">
+<p local-id=3D"36d66fa26140">consumption_elec_silofl_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"863a8599-0004-47=
+f2-936a-0e9b41998d8f" class=3D"confluenceTd">
+<p local-id=3D"8b4b0345a706">NGX.NGX_GEN_UTI_CPT_S2_SILO_FL</p>
+</td>
+</tr>
+<tr data-local-id=3D"94f0f05e-4517-454b-a665-dd97f57a8be6">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"37bf5590-b8c1-47=
+72-91db-99e81704347b" class=3D"confluenceTd">
+<p local-id=3D"fa7837aea7d7">CONSO_ELEC_CONDI</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"b8d494a1-1842-4b=
+cc-a118-d2ab2dfde39b" class=3D"confluenceTd">
+<p local-id=3D"60666e5063e4">consumption_elec_packaging_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"221d82f7-93a8-47=
+b1-a36e-8b8e1dd8608b" class=3D"confluenceTd">
+<p local-id=3D"ba21513bbc62">NGX.NGX_GEN_UTI_CPT_S2_ENSAC + NGX.NGX_GEN_UTI=
+_CPT_S2_SILO_FL</p>
+</td>
+</tr>
+<tr data-local-id=3D"70b1db75-2bc6-49e7-9b68-db6a6c4d4258">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"2567ff14-4da7-43=
+ca-a6be-6a0c0a19f5a1" class=3D"confluenceTd">
+<p local-id=3D"c700d4f12673">CONSO_ELEC_PAC</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"7eb22050-63d4-4c=
+e6-930b-cf539d64509a" class=3D"confluenceTd">
+<p local-id=3D"46d903498d62">consumption_elec_heatpump_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"c13e1d50-8fc5-41=
+06-a012-fcd063001ca0" class=3D"confluenceTd">
+<p local-id=3D"b2855e3c99c5">NGX.NGX_GEN_UTI_CPT_PAC_GEN</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul local-id=3D"cfa2a80ab414">
+<li local-id=3D"113067626340">
+<ul local-id=3D"7fc85a80222a">
+<li local-id=3D"aead8cbdf054">
+<p local-id=3D"90e3bbd96fd9"><strong>Nogent1</strong></p>
+</li>
+</ul>
+</li>
+</ul>
+<div class=3D"table-wrap">
+<table data-table-width=3D"1084" data-layout=3D"default" data-local-id=3D"0=
+4e06713-d125-4d6a-aab0-1c6eae2de36d" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 251.0px;">
+<col style=3D"width: 326.0px;">
+<col style=3D"width: 445.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"881629f1-5ece-43c8-8ffa-149088764c1e">
+<th data-highlight-colour=3D"transparent" data-local-id=3D"890d730b-4665-4a=
+65-82e5-61c1b37d0a14" class=3D"confluenceTh">
+<p local-id=3D"80d64076e5ff"><strong>xlsx</strong></p>
+</th>
+<th data-highlight-colour=3D"transparent" data-local-id=3D"fba8a759-c905-40=
+78-a24b-81f2d2858c97" class=3D"confluenceTh">
+<p local-id=3D"d05b06d04edf"><strong>measure_name</strong></p>
+</th>
+<th data-highlight-colour=3D"transparent" data-local-id=3D"6cf1c3bd-ae84-42=
+52-b107-86a0e3f1bc98" class=3D"confluenceTh">
+<p local-id=3D"14acef912ae9"><strong>Tag / formule</strong></p>
+</th>
+</tr>
+<tr data-local-id=3D"97ff38a0-7072-4b7c-9f9d-e880da98afd6">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"20cf7e04-ac02-45=
+b9-b61a-f95b510a956e" class=3D"confluenceTd">
+<p local-id=3D"6351dd1d7789">CONSO_ELEC_TG_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f5ed80a2-7d4f-44=
+e8-8a15-f0df8643ce28" class=3D"confluenceTd">
+<p local-id=3D"861323372be1">consumption_elec_kiln_tg_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"748e7f03-d8b6-44=
+63-aef7-df64ff0e0197" class=3D"confluenceTd">
+<p local-id=3D"909c4b5cb288">NGX.NGX_GEN_UTI_CPT_N1_TOURAILLE_GAUCHE</p>
+</td>
+</tr>
+<tr data-local-id=3D"ee483165-a26d-4c1b-b878-012669fbcb80">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"d3d31b27-1557-49=
+1c-a620-d652d57cfbd5" class=3D"confluenceTd">
+<p local-id=3D"28ff82553425">CONSO_ELEC_TD_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"829853e7-e392-45=
+28-96b7-b562c06c43ab" class=3D"confluenceTd">
+<p local-id=3D"c2a7eab62d0e">consumption_elec_kiln_td_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"b89db9e1-9411-45=
+b7-89d4-afc206e53b26" class=3D"confluenceTd">
+<p local-id=3D"7ffdd2937de8">NGX.NGX_GEN_UTI_CPT_N1_TOURAILLE_DROITE</p>
+</td>
+</tr>
+<tr data-local-id=3D"befbf504-a533-4acc-b252-27f7ca0a46c0">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"335f5605-2bdc-4a=
+99-876a-c0f94b654c88" class=3D"confluenceTd">
+<p local-id=3D"1af982fac268">CONSO_ELEC_TOURAILLE_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a54a8129-f521-49=
+a5-a399-3173e6466910" class=3D"confluenceTd">
+<p local-id=3D"e31446906fc2">consumption_elec_kiln_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"43609be4-de3d-42=
+00-b4f4-829ae79d8c5e" class=3D"confluenceTd">
+<p local-id=3D"510835896bc5">NGX.NGX_GEN_UTI_CPT_N1_TOURAILLE_GAUCHE + NGX.=
+NGX_GEN_UTI_CPT_N1_TOURAILLE_DROITE</p>
+</td>
+</tr>
+<tr data-local-id=3D"9d386b61-3eaa-40b6-bd9a-102d6d238d76">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"b6369e40-3ad2-47=
+40-ba1a-ed5a3ccf7e58" class=3D"confluenceTd">
+<p local-id=3D"7198cff0c1f4">CONSO_ELEC_TG_VENTILO_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"41dc8e5e-cb99-4c=
+31-be32-d1febc3debc3" class=3D"confluenceTd">
+<p local-id=3D"8b2794da17e4">consumption_elec_kiln_tg_fan_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"23f2149e-028d-4b=
+98-ab0c-7483cc8368fb" class=3D"confluenceTd">
+<p local-id=3D"ceeea52e4376">=E2=88=AB NG1.NG1_TOU_TOG_PUISSANCE_VENTILATEU=
+R</p>
+</td>
+</tr>
+<tr data-local-id=3D"6f2245b0-3c0c-48b4-b5a2-5e8f3c40cc19">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a324ff57-49fb-45=
+fd-b056-497cbb927cd9" class=3D"confluenceTd">
+<p local-id=3D"1931e8529a14">CONSO_ELEC_TD_VENTILO_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"92927415-5ecc-47=
+53-b42c-e379f751ee39" class=3D"confluenceTd">
+<p local-id=3D"0481a2ae4ed4">consumption_elec_kiln_td_fan_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a91caded-eef1-4b=
+41-95d8-a3a4363ef20b" class=3D"confluenceTd">
+<p local-id=3D"3a026a7fce66">=E2=88=AB NG1.NG1_TOU_TOD_PUISSANCE_VENTILATEU=
+R</p>
+</td>
+</tr>
+<tr data-local-id=3D"6993b7af-7370-4ae7-9d95-a73e3bcb8b66">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"cde1a7d0-99e4-4d=
+97-a604-aac218dcaba6" class=3D"confluenceTd">
+<p local-id=3D"1da673e72db6">PROD_CHALEUR_PAC_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"3622b5b1-2230-47=
+e0-b4ac-de0e64c7b93d" class=3D"confluenceTd">
+<p local-id=3D"d2117c60e34f">production_heat_heatpump_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"3ee0e54b-9d32-46=
+bf-9137-b74a16f24ab5" class=3D"confluenceTd">
+<p local-id=3D"dc4456f12017">NGX.NGX_GEN_UTI_PAC_EC_CPT_N1_KW</p>
+</td>
+</tr>
+<tr data-local-id=3D"cffd6557-5895-4bbd-b898-f52e72b11172">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"35e78ed2-e636-46=
+f4-acd6-f85348ce969a" class=3D"confluenceTd">
+<p local-id=3D"04e9f84b1641">PROD_CHALEUR_PAC_T{D,G}_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"e63e8914-157f-47=
+4f-a38f-8c1814ad452f" class=3D"confluenceTd">
+<p local-id=3D"eb37fd3110f2">production_heat_heatpump_kiln_t{d,g}_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"81d1d311-f594-43=
+f3-9fab-49280d6b60f4" class=3D"confluenceTd">
+<p local-id=3D"930c3f912411">0,5 =C3=97 NGX.NGX_GEN_UTI_PAC_EC_CPT_N1_KW</p=
+>
+</td>
+</tr>
+<tr data-local-id=3D"877b0fd6-8d6e-4370-9b84-9b622a69b9c5">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"e807cc60-9c8e-41=
+1f-897d-94e074e21085" class=3D"confluenceTd">
+<p local-id=3D"ed669a19e967">(CONSO GAZ N1 m=C2=B3)</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"23f032f8-08a5-42=
+36-a262-f1259fd935e5" class=3D"confluenceTd">
+<p local-id=3D"d3d2056158f4">consumption_gas_general_m3</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"803961e2-a918-4a=
+46-80bb-7da8e742805e" class=3D"confluenceTd">
+<p local-id=3D"30ef8de2fbdf">NGX.NGX_GEN_UTI_GAZ_N1_GEN_CPT</p>
+</td>
+</tr>
+<tr data-local-id=3D"88b16183-46e6-4ee1-b491-85fe4e950e3f">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"d4dd08ae-9722-4c=
+b9-a338-cf15a34b1806" class=3D"confluenceTd">
+<p local-id=3D"7ab7223bea65">CONSO_GAZ_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f1bab968-0a23-48=
+8d-8085-02393b4f7ecc" class=3D"confluenceTd">
+<p local-id=3D"fb9fd37ac874">consumption_gas_general_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"e6ca8b27-3882-4f=
+33-99de-0dfc837db1c0" class=3D"confluenceTd">
+<p local-id=3D"d79a7e9e7751">NGX.NGX_GEN_UTI_GAZ_N1_GEN_CPT =C3=97 124,1657=
+424</p>
+</td>
+</tr>
+<tr data-local-id=3D"f3e890b1-8bcc-41bb-bab0-d558e74c2344">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"242ea5a4-3b4d-4b=
+e8-bccf-a4a51a302a93" class=3D"confluenceTd">
+<p local-id=3D"214352ff7bdb">CONSO_EAU_PARKING_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f55ca1d1-01d1-4e=
+88-98e5-0a37b0880b6f" class=3D"confluenceTd">
+<p local-id=3D"855854f9ed25">consumption_water_drilling_parking_m3</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"616bd06e-503c-46=
+09-8159-b378fea6edc8" class=3D"confluenceTd">
+<p local-id=3D"9b063adfbf79">NG1.NG1_COMPTEUR_EAU_FORAGE_PARKING</p>
+</td>
+</tr>
+<tr data-local-id=3D"09a08335-af9b-4f59-bd10-b4c3225c2582">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"4484944d-f8fc-43=
+c3-a9aa-0d816c7e9f52" class=3D"confluenceTd">
+<p local-id=3D"5ba514cfe5e3">CONSO_EAU_SILO_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"c6d5257f-b8f3-42=
+51-937d-b0bbd8807325" class=3D"confluenceTd">
+<p local-id=3D"556b1c694e8f">consumption_water_drilling_silo_m3</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"4acdf7ae-6d8e-49=
+7b-b9e1-3c2756e168d9" class=3D"confluenceTd">
+<p local-id=3D"86c4eb7b8aa0">NG1.NG1_COMPTEUR_EAU_FORAGE_SILO</p>
+</td>
+</tr>
+<tr data-local-id=3D"c6e9e06d-fe68-4fc5-815e-1d61db2e9681">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f9b73787-aaeb-4e=
+ee-be1a-63303d4e80ea" class=3D"confluenceTd">
+<p local-id=3D"5c18cbf0f824">CONSO_EAU_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"9fbf610f-fc4e-40=
+90-ac54-790e5961c4eb" class=3D"confluenceTd">
+<p local-id=3D"b5b9b0e8b514">consumption_water_m3</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"345e63a6-371e-4a=
+5c-b74e-5fb09d53f2af" class=3D"confluenceTd">
+<p local-id=3D"b2475d495cd5">NG1.NG1_COMPTEUR_EAU_FORAGE_PARKING + NG1.NG1_=
+COMPTEUR_EAU_FORAGE_SILO</p>
+</td>
+</tr>
+<tr data-local-id=3D"c30b4e36-159f-4a51-871a-4c5e02d13fea">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"b3eed9d7-a3ca-41=
+28-a200-7990cbb13ef2" class=3D"confluenceTd">
+<p local-id=3D"cc7871ce88e6">PROD_CHALEUR_BIO_N1</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"238f3734-e992-4c=
+a0-b4d1-43cc3c325751" class=3D"confluenceTd">
+<p local-id=3D"528a34a11a47">consumption_biomass_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"49241e18-c1c9-49=
+ba-a15f-d58f3620eb46" class=3D"confluenceTd">
+<p local-id=3D"06371445c9b1">NGX.NGX_GEN_UTI_NRJ_N1_CONSOMMEE =C3=97 1 000<=
+/p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul local-id=3D"c9b559c89bf2">
+<li local-id=3D"8cd56d3253f6">
+<ul local-id=3D"a05cc0da7339">
+<li local-id=3D"09ee9dc582c2">
+<p local-id=3D"ba0aa2a7545b"><strong>Nogent2</strong>
+<br>
+k =3D 1 pour T21, k =3D 2 pour T22</p>
+</li>
+</ul>
+</li>
+</ul>
+<div class=3D"table-wrap">
+<table data-table-width=3D"1084" data-layout=3D"align-start" data-local-id=
+=3D"c5fa4c40-53a6-4fcd-a861-fbd94e665040" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 388.0px;">
+<col style=3D"width: 277.0px;">
+<col style=3D"width: 357.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"e8da2bf1-bacd-49ac-b987-742d231d0d69">
+<th data-highlight-colour=3D"transparent" data-local-id=3D"d7130382-c2ec-49=
+68-929a-8c463ac2387d" class=3D"confluenceTh">
+<p local-id=3D"feec142ddcc4"><strong>xlsx</strong></p>
+</th>
+<th data-highlight-colour=3D"transparent" data-local-id=3D"d7200098-c74a-4c=
+bd-b207-42d773288b16" class=3D"confluenceTh">
+<p local-id=3D"9534c008c0a1"><strong>measure_name</strong></p>
+</th>
+<th data-highlight-colour=3D"transparent" data-local-id=3D"0c748469-92dc-47=
+91-8310-51f87c075fde" class=3D"confluenceTh">
+<p local-id=3D"52ed2b60c20a"><strong>Tag / formule</strong></p>
+</th>
+</tr>
+<tr data-local-id=3D"503e0b80-922b-4865-9fee-fa8b60036a01">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"bf272d83-a861-48=
+70-ad23-f4e78e86193f" class=3D"confluenceTd">
+<p local-id=3D"c766310d5abd">CONSO_ELEC_TP1_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f4e53fe2-1aa9-4f=
+87-851d-8f1f3f027ca2" class=3D"confluenceTd">
+<p local-id=3D"e4b4789ba09c">consumption_elec_steep_tp1_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"20bd15f3-00be-4e=
+34-ae53-9be7d584ac7c" class=3D"confluenceTd">
+<p local-id=3D"db64bd532b0d">NGX.NGX_GEN_UTI_CPT_N2_TREMPE_1</p>
+</td>
+</tr>
+<tr data-local-id=3D"62bb2111-f239-4577-816e-64b2f83b6423">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"7d38147e-8583-45=
+2a-95d2-0692fc3aab23" class=3D"confluenceTd">
+<p local-id=3D"63f9992469c4">CONSO_ELEC_TP2_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"8cd5effb-4120-44=
+47-9ab9-978b5ae95ed1" class=3D"confluenceTd">
+<p local-id=3D"d458e430adfc">consumption_elec_steep_tp2_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"cc17261e-9c99-42=
+b9-8b06-9e1d07e8779b" class=3D"confluenceTd">
+<p local-id=3D"a744c3adb999">NGX.NGX_GEN_UTI_CPT_N2_TREMPE_2</p>
+</td>
+</tr>
+<tr data-local-id=3D"96ff0292-564c-40e1-8a83-1f7293f35ae5">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"9130f1ad-a06e-48=
+b5-a3f7-d3c81c4c7621" class=3D"confluenceTd">
+<p local-id=3D"6b0ec56134cd">CONSO_ELEC_TREMPE_POMP_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a156599f-4f55-42=
+07-bbd3-11385e498510" class=3D"confluenceTd">
+<p local-id=3D"0b63f3125faa">consumption_elec_steep_pumping_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"67064dfa-4221-47=
+f2-87fe-f67ae0f91552" class=3D"confluenceTd">
+<p local-id=3D"1d8b9f3c4ed9">NGX.NGX_GEN_UTI_CPT_POMPERIE</p>
+</td>
+</tr>
+<tr data-local-id=3D"a049381e-7638-4262-a6b6-739a068ee8a9">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"449cbd3b-09a2-4e=
+eb-8701-bfb5b0d735d6" class=3D"confluenceTd">
+<p local-id=3D"06899a43a84b">CONSO_ELEC_TREMPE_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"db241c16-0a23-4f=
+10-a58d-c45fd11e99bb" class=3D"confluenceTd">
+<p local-id=3D"b363f6b0099a">consumption_elec_steep_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"66a540fb-6580-4c=
+20-87f6-116395f45f9d" class=3D"confluenceTd">
+<p local-id=3D"5e33b7fd3bc6">NGX.NGX_GEN_UTI_CPT_N2_TREMPE_1 + NGX.NGX_GEN_=
+UTI_CPT_N2_TREMPE_2 + NGX.NGX_GEN_UTI_CPT_POMPERIE</p>
+</td>
+</tr>
+<tr data-local-id=3D"a1c477a5-5835-456b-98a3-32edb5b3070b">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"58b91dcb-1dbc-48=
+0f-b679-8f3cec752211" class=3D"confluenceTd">
+<p local-id=3D"99f2114598fe">CONSO_ELEC_GERMOIR_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"1d43e356-93ed-4c=
+5e-960f-3b6949759a89" class=3D"confluenceTd">
+<p local-id=3D"1e14fb293b82">consumption_elec_germ_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"73c8d375-a258-48=
+7a-9605-8987dbc8e137" class=3D"confluenceTd">
+<p local-id=3D"fc73f6f906f6">NGX.NGX_GEN_UTI_CPT_N2_G2X_GEN</p>
+</td>
+</tr>
+<tr data-local-id=3D"3d117890-e6e0-4d51-8484-9e90bc8a1877">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"ea183bed-4ab1-40=
+f9-bef9-87543cf437eb" class=3D"confluenceTd">
+<p local-id=3D"281350a37406">CONSO_ELEC_G2n_N2 (n =3D 1..5)</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a5c584e7-0934-4d=
+e4-905f-046646f926c4" class=3D"confluenceTd">
+<p local-id=3D"0102c1fc33be">consumption_elec_germ_g2n_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f436fd2e-1b4a-49=
+fa-8152-ee8c829a1fbd" class=3D"confluenceTd">
+<p local-id=3D"19e1aeb07f62">NGX.NGX_GEN_UTI_CPT_N2_GERMOIR_2n</p>
+</td>
+</tr>
+<tr data-local-id=3D"66ea706d-b9dc-4ce2-85bd-ccac1852e141">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"b0aa2cd7-c984-4d=
+df-8329-0c750381e30d" class=3D"confluenceTd">
+<p local-id=3D"509882b7c3c7">CONSO_ELEC_T21_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"276d1687-f7ff-47=
+dc-adcd-8aba0e92139f" class=3D"confluenceTd">
+<p local-id=3D"07aa14cb53d6">consumption_elec_kiln_t21_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"0a9a2306-d389-42=
+73-950a-a984906e0813" class=3D"confluenceTd">
+<p local-id=3D"6488a0c4b706">NGX.NGX_GEN_UTI_CPT_TOURAILLE_21_GEN + NGX.NGX=
+_GEN_UTI_CPT_TOURAILLE_21_TRANSFERT</p>
+</td>
+</tr>
+<tr data-local-id=3D"356b0e48-d079-4b94-b935-6deef77ff4be">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"59868fc1-6cff-45=
+7a-a0d4-89524716e2bf" class=3D"confluenceTd">
+<p local-id=3D"746a2639e2c4">CONSO_ELEC_T22_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"8485c266-0166-46=
+ff-bf01-6a104db01f61" class=3D"confluenceTd">
+<p local-id=3D"ae12860288e3">consumption_elec_kiln_t22_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f0b097fb-f565-42=
+8f-ad65-2b049c0974e5" class=3D"confluenceTd">
+<p local-id=3D"7e8f1b1f0482">NGX.NGX_GEN_UTI_CPT_TOURAILLE_22_GEN + NGX.NGX=
+_GEN_UTI_CPT_TOURAILLE_22_TRANSFERT =E2=88=92 NGX.NGX_GEN_UTI_CPT_N2_MCC</p=
+>
+</td>
+</tr>
+<tr data-local-id=3D"c75e7e1e-d59c-4a9a-81dd-1095ec3ce150">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"447a7c9a-24fa-44=
+9f-baa4-b6534515f532" class=3D"confluenceTd">
+<p local-id=3D"fda7fafd3395">CONSO_ELEC_T2k_{V1,V2,B1,B2,PCH,VOLETS}_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"64fba6db-4dca-4f=
+ce-99b4-84daf1fc85c2" class=3D"confluenceTd">
+<p local-id=3D"602a18a1e76d">consumption_elec_kiln_t2k_{fan1,fan2,burner1,b=
+urner2,preburner,shutter}_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"7b168ce8-3c1a-40=
+4d-a56d-b430fefe10de" class=3D"confluenceTd">
+<p local-id=3D"645c8605a540">NGX.NGX_GEN_UTI_CPT_TOURAILLE_2k_{VE1,VE2,B1,B=
+2,PCH,VOLETS}</p>
+</td>
+</tr>
+<tr data-local-id=3D"c981f6de-0bd9-4996-935a-288391749e37">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"f18e1c6d-8e33-42=
+05-9531-fef918c361c6" class=3D"confluenceTd">
+<p local-id=3D"6450ce95d544">CONSO_ELEC_TOURAILLE_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"cfe9ceb8-17be-40=
+8d-995b-6789b36d9c86" class=3D"confluenceTd">
+<p local-id=3D"1865241cd1a0">consumption_elec_kiln_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"25b54198-2adc-49=
+73-95ab-cd3af650e73c" class=3D"confluenceTd">
+<p local-id=3D"64d45f457d4c">CONSO_ELEC_T21_N2 + CONSO_ELEC_T22_N2</p>
+</td>
+</tr>
+<tr data-local-id=3D"27004a99-6a37-4d82-9df3-8b83b45d3640">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"118fb5a0-a86a-4f=
+19-bf01-9c0a709ad093" class=3D"confluenceTd">
+<p local-id=3D"09914c5c48e9">CONSO_ELEC_PROD_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"810d89ac-69af-4f=
+75-b217-d7fb14a61dd6" class=3D"confluenceTd">
+<p local-id=3D"1d36133ad40f">consumption_elec_production_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"d9a03bb7-633b-45=
+68-b7d5-e1cec6e15b45" class=3D"confluenceTd">
+<p local-id=3D"269d91a09e5d">CONSO_ELEC_TREMPE_N2 + NGX.NGX_GEN_UTI_CPT_N2_=
+G2X_GEN + CONSO_ELEC_TOURAILLE_N2</p>
+</td>
+</tr>
+<tr data-local-id=3D"15e1f94f-ffc3-49b9-8451-bb4ec649cd78">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"4857a4af-b7be-4d=
+67-81ea-bdc90c175799" class=3D"confluenceTd">
+<p local-id=3D"9a336b3fe261">PROD_CHALEUR_PAC_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"15e3eaa1-ffd7-4e=
+7f-8fdf-9a984849c597" class=3D"confluenceTd">
+<p local-id=3D"748f8b54d852">production_heat_heatpump_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"8a99c921-cbb9-4d=
+8a-9d11-e49bb836835d" class=3D"confluenceTd">
+<p local-id=3D"0f872c69c0f7">NGX.NGX_GEN_UTI_PAC_EC_CPT_N2_KW</p>
+</td>
+</tr>
+<tr data-local-id=3D"06bc61b1-e782-4ffa-9cf7-eb49228f860c">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"197137f9-a50c-4a=
+06-bb8d-faedffcc12fd" class=3D"confluenceTd">
+<p local-id=3D"8fcf627632de">PROD_CHALEUR_PAC_T2k_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"7573f15a-6c05-40=
+62-b89a-224e741f3676" class=3D"confluenceTd">
+<p local-id=3D"e2f3b421ecd0">production_heat_heatpump_kiln_t2k_kwh</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"508717d4-c14c-4d=
+64-9cb4-5503d9b6e9d5" class=3D"confluenceTd">
+<p local-id=3D"e52c6e677119">0,5 =C3=97 NGX.NGX_GEN_UTI_PAC_EC_CPT_N2_KW</p=
+>
+</td>
+</tr>
+<tr data-local-id=3D"fbb8d9e3-71a9-4639-8e80-c54fe73d14e9">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"6d3428c4-0e1e-4e=
+7b-95f7-095ea3beb41f" class=3D"confluenceTd">
+<p local-id=3D"d9818bc634d7">(CONSO GAZ N2 m=C2=B3)</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"bd784d9b-a008-4f=
+6f-b334-7210f2417656" class=3D"confluenceTd">
+<p local-id=3D"10e90153c6e7">consumption_gas_general_m3</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"e41ef62a-217a-41=
+00-994f-c2acce277321" class=3D"confluenceTd">
+<p local-id=3D"673e47e86c83">NGX.NGX_GEN_UTI_GAZ_N2_GEN_CPT</p>
+</td>
+</tr>
+<tr data-local-id=3D"23f8ff3b-6436-4953-ac14-fb324647854d">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"ac4f1c29-7f2e-4d=
+1c-bd31-1a138dd68290" class=3D"confluenceTd">
+<p local-id=3D"a22ca11c1e37">CONSO_GAZ_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"e554d293-0dbd-45=
+a8-9d14-70adbc7369fc" class=3D"confluenceTd">
+<p local-id=3D"038f3788805a">consumption_gas_general_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"c1cc584a-d411-41=
+13-bec2-cb92d34e24b8" class=3D"confluenceTd">
+<p local-id=3D"1c30f81ab357">NGX.NGX_GEN_UTI_GAZ_N2_GEN_CPT =C3=97 124,1657=
+424</p>
+</td>
+</tr>
+<tr data-local-id=3D"cd947f2b-50db-416a-9aeb-2aa2a781a411">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"655a77d1-b445-40=
+08-8ed6-a9c6a37178fa" class=3D"confluenceTd">
+<p local-id=3D"9816cb689b56">CONSO_GAZ_T2k_{B1,B2,PCH}_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"89636ad7-2aa6-44=
+8c-9a48-9f152c8fe310" class=3D"confluenceTd">
+<p local-id=3D"930744c5be45">consumption_gas_kiln_t2k_{burner1,burner2,preb=
+urner}_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"909e4df4-bc17-46=
+d1-985b-47003e07e738" class=3D"confluenceTd">
+<p local-id=3D"828bc44bfdd5">NGX.NGX_GEN_UTI_GAZ_N2_{B1Tk,B2Tk,PTk}_CPT =C3=
+=97 124,1657424</p>
+</td>
+</tr>
+<tr data-local-id=3D"a96f3357-9ad4-4ee2-8844-ee431af887bb">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"18f4c29b-0c9c-46=
+c3-9be5-c73697899e42" class=3D"confluenceTd">
+<p local-id=3D"76e166ada64c">CONSO_GAZ_T2k_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"8aa642eb-577b-43=
+4f-88ac-686f10b9ab24" class=3D"confluenceTd">
+<p local-id=3D"1022b5909897">consumption_gas_kiln_t2k_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a67d52bd-6a0d-41=
+63-9b96-233d56d39774" class=3D"confluenceTd">
+<p local-id=3D"3e4d4f2ac25a">(NGX.NGX_GEN_UTI_GAZ_N2_B1Tk_CPT + NGX.NGX_GEN=
+_UTI_GAZ_N2_B2Tk_CPT + NGX.NGX_GEN_UTI_GAZ_N2_PTk_CPT) =C3=97 124,1657424</=
+p>
+</td>
+</tr>
+<tr data-local-id=3D"b3790dd2-898d-4ed5-bb3e-56da125a7df8">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"45b6b974-5063-4c=
+f3-a314-dc32146fbd5b" class=3D"confluenceTd">
+<p local-id=3D"eaaa3306a1b7">CONSO_CHALEUR_BIO_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"ab420238-a5e8-43=
+6b-af67-2900a74325e7" class=3D"confluenceTd">
+<p local-id=3D"b0792d641b00">consumption_biomass_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"fe5d173b-f7f5-4e=
+da-a4a5-625825f421d2" class=3D"confluenceTd">
+<p local-id=3D"e7d352dd74dd">NGX.NGX_GEN_UTI_NRJ_N2_CONSOMMEE =C3=97 1 000<=
+/p>
+</td>
+</tr>
+<tr data-local-id=3D"909e9dbd-f0a1-4094-922f-efc3062eb1b4">
+<td data-highlight-colour=3D"transparent" data-local-id=3D"db9ce730-a769-49=
+fe-ae99-f4d546661c1c" class=3D"confluenceTd">
+<p local-id=3D"80888c088299">PROD_CHALEUR_BIO_T2k_N2</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"a34b76cf-f305-40=
+83-8676-debf48ddc12d" class=3D"confluenceTd">
+<p local-id=3D"d3da3a622905">consumption_biomass_kiln_t2k_kwh_pci</p>
+</td>
+<td data-highlight-colour=3D"transparent" data-local-id=3D"cdcfb9b9-a309-4a=
+37-83a6-88bddf355ad5" class=3D"confluenceTd">
+<p local-id=3D"e008ef4ebe04">0,5 =C3=97 NGX.NGX_GEN_UTI_NRJ_N2_CONSOMMEE =
+=C3=97 1 000</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id=3D"expander-1258254831" class=3D"expand-container">
+<div id=3D"expander-control-1258254831" class=3D"expand-control">
+<span class=3D"expand-control-icon"><img style=3D"vertical-align:middle;" c=
+lass=3D"expand-control-image" src=3D"1a3fbdb5a6f321273183ef25f693d3e579fdce=
+b82fe8536d06015840fb2eda30" width=3D"16" height=3D"16"></span><span class=
+=3D"expand-control-text">Liste des variables Rouen (temporaire, =C3=A0 conf=
+irmer par le site)</span>
+</div>
+<div id=3D"expander-content-1258254831" class=3D"expand-content">
+<ul local-id=3D"11d704aa-105c-447a-b422-cf03879a4da4">
+<li local-id=3D"a5f3b813-4f28-447f-9290-3acc8cde432d">
+<ul local-id=3D"7b442cba-7be1-45eb-b656-ae6a1f583993">
+<li local-id=3D"5cb8673a-f0f9-405c-9a13-5e8374884685">
+<p local-id=3D"27e4a41a0423"><strong>Rouen1</strong></p>
+</li>
+</ul>
+</li>
+</ul>
+<div class=3D"table-wrap">
+<table data-layout=3D"default" data-local-id=3D"717986cf-da50-4480-9091-7c4=
+4184a0600" class=3D"confluenceTable">
+<tbody>
+<tr data-local-id=3D"ae1d8d78-0589-41bf-a538-5b39c5646f9e">
+<td data-local-id=3D"a80c0f4d-9922-445e-a640-9e2cd9fc8707" class=3D"conflue=
+nceTd">
+<p local-id=3D"7c3878c8e2d8"><strong>Indicateur</strong></p>
+</td>
+<td data-local-id=3D"0f859ce9-6533-40a2-a8df-e9c19df474a7" class=3D"conflue=
+nceTd">
+<p local-id=3D"0cba594d3131"><strong>measure_name</strong></p>
+</td>
+<td data-local-id=3D"7976f1bf-bf8a-4798-80a3-d523ae23ba53" class=3D"conflue=
+nceTd">
+<p local-id=3D"42bbe29ccbd7"><strong>Tag / formule</strong></p>
+</td>
+</tr>
+<tr data-local-id=3D"1ca843e6-b79d-4c16-84b2-af729093e6cd">
+<td data-local-id=3D"de56a953-5c00-41a6-9e62-1c86b18e8895" class=3D"conflue=
+nceTd">
+<p local-id=3D"ae3d1b6284a0">Consommation =C3=A9lectrique g=C3=A9n=C3=A9ral=
+e usine</p>
+</td>
+<td data-local-id=3D"b97e5b89-7585-40c8-8a2f-1d5a301f4973" class=3D"conflue=
+nceTd">
+<p local-id=3D"5176a8641342">consumption_elec_site_general_kwh</p>
+</td>
+<td data-local-id=3D"4486e1e6-2794-482b-ba87-0014bdd372fa" class=3D"conflue=
+nceTd">
+<p local-id=3D"8df5624dfef4">RO1.RO1_ENE_CPT_GEN_ELEC_MALT</p>
+</td>
+</tr>
+<tr data-local-id=3D"c14191c3-98dd-43cf-b11f-1b83beb6d47e">
+<td data-local-id=3D"1e8ca3b4-519e-4926-b350-00b7d1b0b6bc" class=3D"conflue=
+nceTd">
+<p local-id=3D"a562f0e02644">Consommation eau de ville</p>
+</td>
+<td data-local-id=3D"d17f6390-cfb5-4dc5-a9df-ed01deebae0f" class=3D"conflue=
+nceTd">
+<p local-id=3D"23bd3b10ba71">consumption_water_city_m3</p>
+</td>
+<td data-local-id=3D"a4db677b-4a9d-433b-8066-2eeb64294694" class=3D"conflue=
+nceTd">
+<p local-id=3D"6da2b0dc8203">RO1.RO1_ACW_MR4_EAU_VILLE_M3</p>
+</td>
+</tr>
+<tr data-local-id=3D"5a79ef45-d389-47c2-a228-bb08425368b0">
+<td data-local-id=3D"50d741b1-b596-41b4-92d9-23eff5bfc77b" class=3D"conflue=
+nceTd">
+<p local-id=3D"2c41d384c198">Consommation eau de forage</p>
+</td>
+<td data-local-id=3D"c7ee51f9-fb39-4f38-baa5-36dfff80ef1c" class=3D"conflue=
+nceTd">
+<p local-id=3D"c05af2eded23">consumption_water_drilling_m3</p>
+</td>
+<td data-local-id=3D"c0a22304-667f-4820-870d-9ea5d9837e54" class=3D"conflue=
+nceTd">
+<p local-id=3D"1cab9283d23c">RO1.RO1_CEA_CEx_INDIC_COMPTEUR_EAU_PROPRE</p>
+</td>
+</tr>
+<tr data-local-id=3D"c1b26784-0aae-4ea8-a086-7efddca1cc52">
+<td data-local-id=3D"9e4d74b9-eb00-44b6-9d89-aab9ea211f92" class=3D"conflue=
+nceTd">
+<p local-id=3D"96d8264b258c">Consommation g=C3=A9n=C3=A9rale silo</p>
+</td>
+<td data-local-id=3D"3cb11c99-9822-4a93-a094-36b1a458f357" class=3D"conflue=
+nceTd">
+<p local-id=3D"c2dea9108af5">consumption_elec_silo_general_kwh</p>
+</td>
+<td data-local-id=3D"7759a46d-886e-49f9-912d-3febff3f3ff1" class=3D"conflue=
+nceTd">
+<p local-id=3D"06c9f7381602">RO1.RO1_ENE_CPT_SI_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"a526de04-8d0f-4db0-aa9d-c1eca2c4111e">
+<td data-local-id=3D"69faf02c-61a2-4379-b7c1-7e02479ac50f" class=3D"conflue=
+nceTd">
+<p local-id=3D"eec50ee7b8a6">Consommation =C3=A9lectrique trempe TR1</p>
+</td>
+<td data-local-id=3D"4079c3e7-5f34-4d55-8f4b-bed9e3315653" class=3D"conflue=
+nceTd">
+<p local-id=3D"2ba1d2d865a4">consumption_elec_steep_tr1_kwh</p>
+</td>
+<td data-local-id=3D"37d9e958-6e73-4d1c-9d22-be108854938e" class=3D"conflue=
+nceTd">
+<p local-id=3D"ce5c6b5434ff">RO1.RO1_ENE_CPT_TR1_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"17a14141-9869-4d25-ac9e-460306303ed4">
+<td data-local-id=3D"d41e07db-6696-466d-85ba-9a917d48fa51" class=3D"conflue=
+nceTd">
+<p local-id=3D"8b8018b0bdfa">Consommation =C3=A9lectrique trempe TR2</p>
+</td>
+<td data-local-id=3D"5e609f8a-ea28-4c43-9e1b-eb02c608ef85" class=3D"conflue=
+nceTd">
+<p local-id=3D"8cdcf5245088">consumption_elec_steep_tr2_kwh</p>
+</td>
+<td data-local-id=3D"5eab72f6-16ee-40b0-b057-64c468fe22a7" class=3D"conflue=
+nceTd">
+<p local-id=3D"a8e4b0ff0ae8">RO1.RO1_ENE_CPT_TR2_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"e2537883-8b98-4360-acad-a4f6d8d8314c">
+<td data-local-id=3D"fe7bdc3d-caac-4535-9683-7fcb76501e31" class=3D"conflue=
+nceTd">
+<p local-id=3D"4c4ad0842f7a">Consommation =C3=A9lectrique trempe</p>
+</td>
+<td data-local-id=3D"0da144e8-f7fe-44ba-83ca-6182acac88d2" class=3D"conflue=
+nceTd">
+<p local-id=3D"61c98b8146a9">consumption_elec_steep_kwh</p>
+</td>
+<td data-local-id=3D"4eb30aa5-6c73-44b9-a48a-50d7148e6e5a" class=3D"conflue=
+nceTd">
+<p local-id=3D"a1b9c031f027">Consommation =C3=A9lectrique trempe TR1 + Cons=
+ommation =C3=A9lectrique trempe TR2</p>
+</td>
+</tr>
+<tr data-local-id=3D"78f3a408-75d7-43f5-b407-ee5411e85205">
+<td data-local-id=3D"3b479ecc-fbe5-45e3-97ee-8233f333b8a7" class=3D"conflue=
+nceTd">
+<p local-id=3D"2cb880f38bc1">Consommation =C3=A9lectrique germoir G1</p>
+</td>
+<td data-local-id=3D"2b6166a1-3f1d-4b6b-87c5-bee75a1f5113" class=3D"conflue=
+nceTd">
+<p local-id=3D"7e70a9050267">consumption_elec_germ_g1_kwh</p>
+</td>
+<td data-local-id=3D"51f6bdc4-2b15-40be-a2d4-c817bb4641fe" class=3D"conflue=
+nceTd">
+<p local-id=3D"ab97307f342c">RO1.RO1_ENE_CPT_GR1_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"971ada9b-e295-4d42-a331-a080bbfed504">
+<td data-local-id=3D"58ebcbb1-b43e-476b-8455-396527aec818" class=3D"conflue=
+nceTd">
+<p local-id=3D"b211b0dff93c">Consommation =C3=A9lectrique germoir G2</p>
+</td>
+<td data-local-id=3D"1d15f19c-d354-40f0-867d-33c6cfebb581" class=3D"conflue=
+nceTd">
+<p local-id=3D"00fc50eb41db">consumption_elec_germ_g2_kwh</p>
+</td>
+<td data-local-id=3D"01b284a4-18bc-4f6b-afa7-8b3b31e44050" class=3D"conflue=
+nceTd">
+<p local-id=3D"9833df9d1ae5">RO1.RO1_ENE_CPT_GR2_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"2c808fa8-674e-4b83-b316-9c0ac3b5b472">
+<td data-local-id=3D"3d79a785-08b0-4eb3-b1b6-9ae2cd81b560" class=3D"conflue=
+nceTd">
+<p local-id=3D"cc44782de98f">Consommation =C3=A9lectrique germoir G3</p>
+</td>
+<td data-local-id=3D"9594426d-2e6f-4abe-bd1c-5b9dd3704fce" class=3D"conflue=
+nceTd">
+<p local-id=3D"6773dd9a16e1">consumption_elec_germ_g3_kwh</p>
+</td>
+<td data-local-id=3D"3aaa2eb2-2c2b-4763-8f13-e82157e6c6ac" class=3D"conflue=
+nceTd">
+<p local-id=3D"5b42bf03105c">RO1.RO1_ENE_CPT_GR3_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"0c4d930f-a4a4-4d75-a09a-a164f6e1fe92">
+<td data-local-id=3D"50c72e6e-b649-41ad-b2a0-76ed0c9da67e" class=3D"conflue=
+nceTd">
+<p local-id=3D"e8b0cd201de1">Consommation =C3=A9lectrique germoir G4</p>
+</td>
+<td data-local-id=3D"c2b43fc9-448c-40fe-b509-b4eadd0eb5b0" class=3D"conflue=
+nceTd">
+<p local-id=3D"cfaf1eb56eae">consumption_elec_germ_g4_kwh</p>
+</td>
+<td data-local-id=3D"7c6b7b56-2f0d-4e8b-adc8-5f51a16fbf26" class=3D"conflue=
+nceTd">
+<p local-id=3D"7e967a653f63">RO1.RO1_ENE_CPT_GR4_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"b19ee0d6-fc17-441b-bf0b-ec074b7a01b7">
+<td data-local-id=3D"45deaba0-cdac-4e61-9a67-4dc2d4388f2f" class=3D"conflue=
+nceTd">
+<p local-id=3D"85c88d35f3d7">Consommation =C3=A9lectrique germoir G5</p>
+</td>
+<td data-local-id=3D"396df1ef-bdcc-47d0-9495-d9407024a40a" class=3D"conflue=
+nceTd">
+<p local-id=3D"243f66fd0081">consumption_elec_germ_g5_kwh</p>
+</td>
+<td data-local-id=3D"972742d2-0df5-4be1-852c-cfa3d88f255d" class=3D"conflue=
+nceTd">
+<p local-id=3D"0ac365178aff">RO1.RO1_ENE_CPT_GR5_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"dcd589d3-56be-40cd-a785-3d99abb217fa">
+<td data-local-id=3D"1bc202a3-4945-4bec-9c8f-1bb4c8ecc5ac" class=3D"conflue=
+nceTd">
+<p local-id=3D"8d903bdd682f">Consommation =C3=A9lectrique germination</p>
+</td>
+<td data-local-id=3D"47227a84-94f4-4273-94c2-16cd7d46cbcf" class=3D"conflue=
+nceTd">
+<p local-id=3D"aadb9ed8f246">consumption_elec_germ_kwh</p>
+</td>
+<td data-local-id=3D"30badf6b-010d-44e2-bd92-87d91dd2a101" class=3D"conflue=
+nceTd">
+<p local-id=3D"0abdc1c27068">Consommation =C3=A9lectrique germoir G1 + Cons=
+ommation =C3=A9lectrique germoir G2 + Consommation =C3=A9lectrique germoir =
+G3 + Consommation =C3=A9lectrique germoir G4 + Consommation =C3=A9lectrique=
+ germoir G5</p>
+</td>
+</tr>
+<tr data-local-id=3D"23a86d5b-2bbe-4c30-ae46-ef4ca55da207">
+<td data-local-id=3D"3b914702-c0d6-456a-ba12-728a27044427" class=3D"conflue=
+nceTd">
+<p local-id=3D"400b11ecff36">Consommation =C3=A9lectrique ventilateur toura=
+ille T1</p>
+</td>
+<td data-local-id=3D"1ecb35b8-d2f0-4bc6-b20e-842777f9cfe1" class=3D"conflue=
+nceTd">
+<p local-id=3D"38a4d0abbd4e">consumption_elec_kiln_t1_fan_kwh</p>
+</td>
+<td data-local-id=3D"614bb5c9-2c7b-44ce-8238-e7fca1cfc524" class=3D"conflue=
+nceTd">
+<p local-id=3D"895c05ca524d">RO1.RO1_ENE_CPT_VT1_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"72816eed-53dc-4f28-b969-86998d3529d2">
+<td data-local-id=3D"e622b385-3de0-4c58-b189-2554291ca5ff" class=3D"conflue=
+nceTd">
+<p local-id=3D"c24d332a0fff">Consommation =C3=A9lectrique manutention toura=
+ille T1</p>
+</td>
+<td data-local-id=3D"4d86322d-1e49-4361-b706-079b9a404534" class=3D"conflue=
+nceTd">
+<p local-id=3D"2d49f76b8a9c">consumption_elec_kiln_t1_handling_kwh</p>
+</td>
+<td data-local-id=3D"f6799e7b-86fd-4680-808a-78ab4451f2f5" class=3D"conflue=
+nceTd">
+<p local-id=3D"762bb11478d0">RO1.RO1_ENE_CPT_T1_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"512dd164-7bed-44e5-80b0-ef9cbc746c50">
+<td data-local-id=3D"d000cede-88ca-4c4e-a54e-c11d1ec447ad" class=3D"conflue=
+nceTd">
+<p local-id=3D"384d62c2383b">Consommation =C3=A9lectrique touraille T1</p>
+</td>
+<td data-local-id=3D"2a98e6ab-d226-4197-9ee4-d610de01c90d" class=3D"conflue=
+nceTd">
+<p local-id=3D"935c53433a8e">consumption_elec_kiln_t1_kwh</p>
+</td>
+<td data-local-id=3D"801c01dd-341d-40a6-b806-2822ca4f2a58" class=3D"conflue=
+nceTd">
+<p local-id=3D"a97f35eb8e1e">Consommation =C3=A9lectrique ventilateur toura=
+ille T1 + Consommation =C3=A9lectrique manutention touraille T1</p>
+</td>
+</tr>
+<tr data-local-id=3D"f28beba6-9226-42ac-ad95-c426506eeaf9">
+<td data-local-id=3D"cb3fa5ac-f648-4a20-8344-3ad74bbf64f5" class=3D"conflue=
+nceTd">
+<p local-id=3D"0ae0b2dcc76c">Consommation =C3=A9lectrique ventilateur toura=
+ille T2</p>
+</td>
+<td data-local-id=3D"ae52c73f-c5da-4bb3-b37b-996690ec1f53" class=3D"conflue=
+nceTd">
+<p local-id=3D"55822643a967">consumption_elec_kiln_t2_fan_kwh</p>
+</td>
+<td data-local-id=3D"f3cfe3b2-6c64-421a-8897-8ee77a16dedd" class=3D"conflue=
+nceTd">
+<p local-id=3D"6f6bc6645928">RO1.RO1_ENE_CPT_VT2_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"a73297bf-76cf-4d1a-8c3f-00a9454c8fe3">
+<td data-local-id=3D"cd15a30f-7472-4cc1-b7f1-d033cfdec39a" class=3D"conflue=
+nceTd">
+<p local-id=3D"b645ef9861b3">Consommation =C3=A9lectrique manutention toura=
+ille T2</p>
+</td>
+<td data-local-id=3D"c91cba91-d465-4f88-930f-32c18381d066" class=3D"conflue=
+nceTd">
+<p local-id=3D"49d093d43d3e">consumption_elec_kiln_t2_handling_kwh</p>
+</td>
+<td data-local-id=3D"b2006900-1bb6-489a-bb3b-bbf628616a65" class=3D"conflue=
+nceTd">
+<p local-id=3D"cd8cc35cbd8f">RO1.RO1_ENE_CPT_T2_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"d262e408-416c-418b-a88f-450b64bb2c01">
+<td data-local-id=3D"0aaf9d67-9ca4-4bf9-996f-5696f4705436" class=3D"conflue=
+nceTd">
+<p local-id=3D"35f19b866362">Consommation =C3=A9lectrique touraille T2</p>
+</td>
+<td data-local-id=3D"1c5bae0d-1057-4b32-a4d3-d0bc67ccbb28" class=3D"conflue=
+nceTd">
+<p local-id=3D"e32f78e622ec">consumption_elec_kiln_t2_kwh</p>
+</td>
+<td data-local-id=3D"d0c2efed-97fd-45c5-8f80-4cf588758689" class=3D"conflue=
+nceTd">
+<p local-id=3D"3ee28b94bcf4">Consommation =C3=A9lectrique ventilateur toura=
+ille T2 + Consommation =C3=A9lectrique manutention touraille T2</p>
+</td>
+</tr>
+<tr data-local-id=3D"e1fa451a-85b9-4022-9785-819ff9e0eb98">
+<td data-local-id=3D"b96c08c7-3109-4ffd-9d37-e56e823faa66" class=3D"conflue=
+nceTd">
+<p local-id=3D"a3d53b76ac60">Consommation =C3=A9lectrique tourailles</p>
+</td>
+<td data-local-id=3D"ccb35185-ecb4-44e0-91a1-4d6372f6f2ff" class=3D"conflue=
+nceTd">
+<p local-id=3D"f60f387432e9">consumption_elec_kiln_kwh</p>
+</td>
+<td data-local-id=3D"612fbd54-31bb-41ed-b768-3c7b67ed7018" class=3D"conflue=
+nceTd">
+<p local-id=3D"deba5e347f23">Consommation =C3=A9lectrique touraille T1 + Co=
+nsommation =C3=A9lectrique touraille T2</p>
+</td>
+</tr>
+<tr data-local-id=3D"01824bcb-7836-4c82-af18-2f7c6049695b">
+<td data-local-id=3D"e4e5f8f3-0a5b-4120-baa9-d7cc1bebc5eb" class=3D"conflue=
+nceTd">
+<p local-id=3D"2bb7c11e4fad">Consommation =C3=A9lectrique manutention</p>
+</td>
+<td data-local-id=3D"58b34520-741e-4928-8fdf-6763d2604cc9" class=3D"conflue=
+nceTd">
+<p local-id=3D"a3048000af58">consumption_elec_handling_kwh</p>
+</td>
+<td data-local-id=3D"4fa363e8-af33-4b77-9aec-e283a152ffde" class=3D"conflue=
+nceTd">
+<p local-id=3D"a60b9ebaf0cf">Consommation =C3=A9lectrique manutention toura=
+ille T1 + Consommation =C3=A9lectrique manutention touraille T2</p>
+</td>
+</tr>
+<tr data-local-id=3D"2e96411e-119f-4176-b744-7d671a61f9b8">
+<td data-local-id=3D"4747ad03-4995-424c-9555-b187aefa4fa5" class=3D"conflue=
+nceTd">
+<p local-id=3D"f7759dd3c8bd">Consommation =C3=A9lectrique production</p>
+</td>
+<td data-local-id=3D"3d0a04c2-18a3-4320-a0bd-3f61d092edd8" class=3D"conflue=
+nceTd">
+<p local-id=3D"26f7d277f77c">consumption_elec_production_kwh</p>
+</td>
+<td data-local-id=3D"49f50f69-6bf6-4d8b-a4f0-73dd5029c224" class=3D"conflue=
+nceTd">
+<p local-id=3D"ede188626e70">Consommation =C3=A9lectrique trempe + Consomma=
+tion =C3=A9lectrique germination + Consommation =C3=A9lectrique tourailles<=
+/p>
+</td>
+</tr>
+<tr data-local-id=3D"21f5728a-8d8c-426d-acbb-f2dfaacaa301">
+<td data-local-id=3D"53edb83a-98df-4786-9f0f-abd1e1d472d7" class=3D"conflue=
+nceTd">
+<p local-id=3D"2885091dec65">Consommation =C3=A9lectrique presse</p>
+</td>
+<td data-local-id=3D"ff36477a-1432-4a90-a6f5-f3cbbfe104c6" class=3D"conflue=
+nceTd">
+<p local-id=3D"8cb8f0a86c39">consumption_elec_press_kwh</p>
+</td>
+<td data-local-id=3D"1a350af9-d216-457d-8509-c47039abfc34" class=3D"conflue=
+nceTd">
+<p local-id=3D"c16be04c6367">RO1.RO1_ENE_CPT_PRS_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"e1a5c689-49ea-4fd5-9108-ac3ff2723721">
+<td data-local-id=3D"587340f8-06de-4043-a88d-e268839da3ab" class=3D"conflue=
+nceTd">
+<p local-id=3D"2022839bfbf2">Consommation =C3=A9lectrique transfert</p>
+</td>
+<td data-local-id=3D"7fb395fd-9492-4b2e-b71f-460f25e8c781" class=3D"conflue=
+nceTd">
+<p local-id=3D"8c93a6db0b5f">consumption_elec_transfer_kwh</p>
+</td>
+<td data-local-id=3D"c9cb2cee-8201-4159-9a3a-5683b7bead0a" class=3D"conflue=
+nceTd">
+<p local-id=3D"30f6b1058249">RO1.RO1_ENE_CPT_MAN_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"7f38bab8-33da-44b1-bcfa-e65d194fe9c0">
+<td data-local-id=3D"e6cb8ef0-1c71-49f6-ba93-f6f06c28a74b" class=3D"conflue=
+nceTd">
+<p local-id=3D"efe97fa5a2b6">Consommation =C3=A9lectrique PAC machine</p>
+</td>
+<td data-local-id=3D"c96ba0b3-98cb-4bff-a311-f18dab38094c" class=3D"conflue=
+nceTd">
+<p local-id=3D"7f1545491826">consumption_elec_heatpump_machine_kwh</p>
+</td>
+<td data-local-id=3D"1555ceff-d7ec-473f-89c7-b10507c7e5c0" class=3D"conflue=
+nceTd">
+<p local-id=3D"2e84a34136df">RO1.RO1_ENE_CPT_PAC_KWH</p>
+</td>
+</tr>
+<tr data-local-id=3D"ec317f85-56c7-4e78-9024-4c9a7e293518">
+<td data-local-id=3D"4297e934-2ff3-476b-ae69-f2bb14656efb" class=3D"conflue=
+nceTd">
+<p local-id=3D"8d51c2ec405d">Consommation =C3=A9lectrique PAC pompe auxilia=
+ire 1</p>
+</td>
+<td data-local-id=3D"401af082-06e1-4121-a6ec-e940f1793b01" class=3D"conflue=
+nceTd">
+<p local-id=3D"d227a158dbab">consumption_elec_heatpump_aux_pump1_kwh</p>
+</td>
+<td data-local-id=3D"ea24861e-21ad-4663-bc74-76fe5e1cbb25" class=3D"conflue=
+nceTd">
+<p local-id=3D"e283e1b384c8">RO1.RO1_CPT_ENE_PUISSANCE_ELEC_1 (kW) =C3=97 d=
+ur=C3=A9e (h)</p>
+</td>
+</tr>
+<tr data-local-id=3D"27cb0b33-3788-4373-8605-f2a20b4b4469">
+<td data-local-id=3D"46b9e26c-efdb-43cf-a112-8c19d7857f1e" class=3D"conflue=
+nceTd">
+<p local-id=3D"e892ffd12d20">Consommation =C3=A9lectrique PAC pompe auxilia=
+ire 2</p>
+</td>
+<td data-local-id=3D"6afce380-724f-4d9f-bb4f-5a14478c893c" class=3D"conflue=
+nceTd">
+<p local-id=3D"e4865e9c3560">consumption_elec_heatpump_aux_pump2_kwh</p>
+</td>
+<td data-local-id=3D"8b9c3b0f-9c9b-4de2-ac02-5f9cd910ee8f" class=3D"conflue=
+nceTd">
+<p local-id=3D"b0c05214f430">RO1.RO1_CPT_ENE_PUISSANCE_ELEC_2 (kW) =C3=97 d=
+ur=C3=A9e (h)</p>
+</td>
+</tr>
+<tr data-local-id=3D"a1b924f6-282d-4f25-adf9-a9052636a9be">
+<td data-local-id=3D"f3f9ad42-7cb1-44e2-91fe-26c7ce0e8b8c" class=3D"conflue=
+nceTd">
+<p local-id=3D"6553a4954457">Consommation =C3=A9lectrique PAC pompe auxilia=
+ire 3</p>
+</td>
+<td data-local-id=3D"6d7db104-b3b3-445b-ada6-23c30c62b5d9" class=3D"conflue=
+nceTd">
+<p local-id=3D"e15328ed7f12">consumption_elec_heatpump_aux_pump3_kwh</p>
+</td>
+<td data-local-id=3D"d8b9ca02-d42d-4e94-acf2-1dae0e7effa8" class=3D"conflue=
+nceTd">
+<p local-id=3D"ac577a1f1462">RO1.RO1_CPT_ENE_PUISSANCE_ELEC_3 (kW) =C3=97 d=
+ur=C3=A9e (h)</p>
+</td>
+</tr>
+<tr data-local-id=3D"d8ac1c1f-883c-419e-9cae-043ddd93308e">
+<td data-local-id=3D"06da9196-878f-47de-a2e4-d504ed969940" class=3D"conflue=
+nceTd">
+<p local-id=3D"75218718fb87">Consommation =C3=A9lectrique PAC pompes auxili=
+aires</p>
+</td>
+<td data-local-id=3D"38bb429c-e44a-42ba-a450-dc17b4ae28a1" class=3D"conflue=
+nceTd">
+<p local-id=3D"43db26aada5b">consumption_elec_heatpump_aux_kwh</p>
+</td>
+<td data-local-id=3D"82dbb6f7-bd39-4ade-bb19-34f67ce90410" class=3D"conflue=
+nceTd">
+<p local-id=3D"1afc0c9ff5c4">Consommation =C3=A9lectrique PAC pompe auxilia=
+ire 1 + Consommation =C3=A9lectrique PAC pompe auxiliaire 2 + Consommation =
+=C3=A9lectrique PAC pompe auxiliaire 3</p>
+</td>
+</tr>
+<tr data-local-id=3D"e0b34ca3-b61a-4f6f-9cf2-9f2dfe530d67">
+<td data-local-id=3D"7294d64f-3d14-440a-821b-bee3f58f81f6" class=3D"conflue=
+nceTd">
+<p local-id=3D"89b067fbefee">Consommation =C3=A9lectrique PAC</p>
+</td>
+<td data-local-id=3D"c5d13328-fc40-4d13-8057-90f80303e1a9" class=3D"conflue=
+nceTd">
+<p local-id=3D"5c479dd92a42">consumption_elec_heatpump_kwh</p>
+</td>
+<td data-local-id=3D"bd52d594-f024-4a4d-bc11-310509d16715" class=3D"conflue=
+nceTd">
+<p local-id=3D"4b56f0323ec8">Consommation =C3=A9lectrique PAC machine + Con=
+sommation =C3=A9lectrique PAC pompes auxiliaires</p>
+</td>
+</tr>
+<tr data-local-id=3D"b90e6358-ebd5-4cac-9898-7a3c52550e4e">
+<td data-local-id=3D"734e0cc1-3fab-4d12-9cb7-a796613ebd4a" class=3D"conflue=
+nceTd">
+<p local-id=3D"e977fc937595">Chaleur produite PAC</p>
+</td>
+<td data-local-id=3D"81ff81b7-1a23-4f4e-9b26-8fb0183aabbe" class=3D"conflue=
+nceTd">
+<p local-id=3D"e384db830a7b">production_heat_heatpump_kwh</p>
+</td>
+<td data-local-id=3D"5860c19a-0298-4037-9a54-af065717a085" class=3D"conflue=
+nceTd">
+<p local-id=3D"6b8791c07063">RO1.RO1_CPT_ENE_PUISSANCE_CHAUD (kW) =C3=97 du=
+r=C3=A9e (h)</p>
+</td>
+</tr>
+<tr data-local-id=3D"4059aef6-1278-4502-aa68-3a0e90222bdf">
+<td data-local-id=3D"59fa5ea8-18d8-489f-a347-6708b4343a0b" class=3D"conflue=
+nceTd">
+<p local-id=3D"cb444bd21ad8">Consommation gaz br=C3=BBleur 1 touraille T1 (=
+m3)</p>
+</td>
+<td data-local-id=3D"b52953e5-8aa0-4cd1-aa13-7db179c9414a" class=3D"conflue=
+nceTd">
+<p local-id=3D"b786523eda21">consumption_gas_kiln_t1_burner1_m3</p>
+</td>
+<td data-local-id=3D"c68f88cd-4eb8-47fb-9e9d-76382378155a" class=3D"conflue=
+nceTd">
+<p local-id=3D"c4bb75df1298">RO1.RO1_TOU_TL1_COMPT_ENERGIE_ANOX_1_1</p>
+</td>
+</tr>
+<tr data-local-id=3D"938e6ca7-b565-4277-8f55-ea0ebb766e1c">
+<td data-local-id=3D"9c132914-6152-4472-b097-06ca80a23019" class=3D"conflue=
+nceTd">
+<p local-id=3D"edd559241da8">Consommation gaz br=C3=BBleur 2 touraille T1 (=
+m3)</p>
+</td>
+<td data-local-id=3D"cf243935-4441-42d7-b556-c58b4fdf40e9" class=3D"conflue=
+nceTd">
+<p local-id=3D"acaa26e55ba9">consumption_gas_kiln_t1_burner2_m3</p>
+</td>
+<td data-local-id=3D"e3c40f26-65e6-4ba7-aa8b-51c8b7ece596" class=3D"conflue=
+nceTd">
+<p local-id=3D"9140fbc8ad61">RO1.RO1_TOU_TL1_COMPT_ENERGIE_ANOX_1_2</p>
+</td>
+</tr>
+<tr data-local-id=3D"27cbb843-7d2c-4871-b820-0863fb3784aa">
+<td data-local-id=3D"eb1d023e-71f5-4a0a-b068-7750b453c819" class=3D"conflue=
+nceTd">
+<p local-id=3D"7ccf55d6bb65">Consommation gaz touraille T1 (m3)</p>
+</td>
+<td data-local-id=3D"1a2aa464-b344-49d1-98cb-a2549e24e1bb" class=3D"conflue=
+nceTd">
+<p local-id=3D"ce43754a3703">consumption_gas_kiln_t1_m3</p>
+</td>
+<td data-local-id=3D"3d3e1db3-2474-4900-9f9b-7adcbda31934" class=3D"conflue=
+nceTd">
+<p local-id=3D"ebd34ddce67e">Consommation gaz br=C3=BBleur 1 touraille T1 (=
+m3) + Consommation gaz br=C3=BBleur 2 touraille T1 (m3)</p>
+</td>
+</tr>
+<tr data-local-id=3D"cef2e9dc-b41a-48c5-b843-e5302a63ad1e">
+<td data-local-id=3D"00caae67-1cfe-4b23-b71d-fd3eed2b6c93" class=3D"conflue=
+nceTd">
+<p local-id=3D"34a257d46456">Consommation gaz br=C3=BBleur 1 touraille T2 (=
+m3)</p>
+</td>
+<td data-local-id=3D"aca5ae11-f282-4c1b-84f3-197522b7fb46" class=3D"conflue=
+nceTd">
+<p local-id=3D"f99cd70871ea">consumption_gas_kiln_t2_burner1_m3</p>
+</td>
+<td data-local-id=3D"625928c5-4a75-4686-971b-f02bb4f52a91" class=3D"conflue=
+nceTd">
+<p local-id=3D"73a041a62969">RO1.RO1_TOU_TL2_COMPT_ENERGIE_ANOX_2_1</p>
+</td>
+</tr>
+<tr data-local-id=3D"37e37182-83d3-4b22-a08b-2efcb1d3402e">
+<td data-local-id=3D"85338d09-dbd6-4ad6-9573-6cf6bea87ae2" class=3D"conflue=
+nceTd">
+<p local-id=3D"8bb524c1e31f">Consommation gaz br=C3=BBleur 2 touraille T2 (=
+m3)</p>
+</td>
+<td data-local-id=3D"e3b28493-89a7-42ac-a85d-e3b0d6f2f962" class=3D"conflue=
+nceTd">
+<p local-id=3D"f4b9b14dde88">consumption_gas_kiln_t2_burner2_m3</p>
+</td>
+<td data-local-id=3D"a8e1a058-5aa8-47a5-8aaf-52f9ee0b28ad" class=3D"conflue=
+nceTd">
+<p local-id=3D"08c1126b4f3f">RO1.RO1_TOU_TL2_COMPT_ENERGIE_ANOX_2_2</p>
+</td>
+</tr>
+<tr data-local-id=3D"61eb415f-e398-4453-b645-af0148def650">
+<td data-local-id=3D"b9e6354b-308a-45de-9be7-0e5436e85901" class=3D"conflue=
+nceTd">
+<p local-id=3D"6615bba36e28">Consommation gaz touraille T2 (m3)</p>
+</td>
+<td data-local-id=3D"566668ae-220e-44fb-b077-68266df8116e" class=3D"conflue=
+nceTd">
+<p local-id=3D"bce331f02069">consumption_gas_kiln_t2_m3</p>
+</td>
+<td data-local-id=3D"7de9cfa2-be13-4643-be8e-473770d1682d" class=3D"conflue=
+nceTd">
+<p local-id=3D"95a300b981ef">Consommation gaz br=C3=BBleur 1 touraille T2 (=
+m3) + Consommation gaz br=C3=BBleur 2 touraille T2 (m3)</p>
+</td>
+</tr>
+<tr data-local-id=3D"7094e83e-1db1-4e77-aaf7-f900247452f3">
+<td data-local-id=3D"692e6a67-01fa-4d6b-ab65-dae1800894ed" class=3D"conflue=
+nceTd">
+<p local-id=3D"b994917a3e31">Consommation gaz tourailles (m3)</p>
+</td>
+<td data-local-id=3D"8d5124e6-185d-49de-8b2b-a42c8dd79f59" class=3D"conflue=
+nceTd">
+<p local-id=3D"5373d0b0779d">consumption_gas_kiln_m3</p>
+</td>
+<td data-local-id=3D"234c066f-02bb-4654-82c3-d7b200384fd9" class=3D"conflue=
+nceTd">
+<p local-id=3D"922ef524d95e">Consommation gaz touraille T1 (m3) + Consommat=
+ion gaz touraille T2 (m3)</p>
+</td>
+</tr>
+<tr data-local-id=3D"c18980d3-16da-4b51-aa6e-1b5ca3c03993">
+<td data-local-id=3D"ab4dce54-9cbe-44e2-96c8-bfbe88257be6" class=3D"conflue=
+nceTd">
+<p local-id=3D"385853edb44f">Consommation gaz br=C3=BBleur 1 touraille T1</=
+p>
+</td>
+<td data-local-id=3D"c6c56b03-5fce-4312-8527-7c6ca7fe7194" class=3D"conflue=
+nceTd">
+<p local-id=3D"39ba35ebe56b">consumption_gas_kiln_t1_burner1_kwh_pci</p>
+</td>
+<td data-local-id=3D"1bc73015-2c42-49d0-becc-915498099500" class=3D"conflue=
+nceTd">
+<p local-id=3D"7c12e5450ed9">Consommation gaz br=C3=BBleur 1 touraille T1 (=
+m3) =C3=97 10,35</p>
+</td>
+</tr>
+<tr data-local-id=3D"c4b5375d-94dc-4f24-af77-d55c78f04062">
+<td data-local-id=3D"992bbeef-4d80-4f0b-a36e-86a03baeb8ad" class=3D"conflue=
+nceTd">
+<p local-id=3D"3ba500aab823">Consommation gaz br=C3=BBleur 2 touraille T1</=
+p>
+</td>
+<td data-local-id=3D"1cea6e18-626d-426f-8377-3fe84f1987d7" class=3D"conflue=
+nceTd">
+<p local-id=3D"a5a638e1a149">consumption_gas_kiln_t1_burner2_kwh_pci</p>
+</td>
+<td data-local-id=3D"7f84a75d-e410-406c-8317-6fba7941ae7c" class=3D"conflue=
+nceTd">
+<p local-id=3D"b47d3e73ff87">Consommation gaz br=C3=BBleur 2 touraille T1 (=
+m3) =C3=97 10,35</p>
+</td>
+</tr>
+<tr data-local-id=3D"ec249eba-35a6-4b75-b12a-51f42dfaa4ae">
+<td data-local-id=3D"bdc4ac01-27be-4651-83a7-a97a3e410022" class=3D"conflue=
+nceTd">
+<p local-id=3D"ccb6aedc16d4">Consommation gaz touraille T1</p>
+</td>
+<td data-local-id=3D"7d1341ed-f1c6-4637-9a07-f40d6a2cf2e7" class=3D"conflue=
+nceTd">
+<p local-id=3D"3cacf146698f">consumption_gas_kiln_t1_kwh_pci</p>
+</td>
+<td data-local-id=3D"eb4583d3-26d5-4405-b305-c5a2cc20fba4" class=3D"conflue=
+nceTd">
+<p local-id=3D"4e236c1bfd5f">Consommation gaz br=C3=BBleur 1 touraille T1 +=
+ Consommation gaz br=C3=BBleur 2 touraille T1</p>
+</td>
+</tr>
+<tr data-local-id=3D"bee4c87c-5e57-4827-9774-a161bb6e5aae">
+<td data-local-id=3D"8469b1ac-b322-4f44-ad24-ebfc8aa7c133" class=3D"conflue=
+nceTd">
+<p local-id=3D"c7faa4e31267">Consommation gaz br=C3=BBleur 1 touraille T2</=
+p>
+</td>
+<td data-local-id=3D"1ea0a47b-d7bb-4be5-b2b7-f7cf30817ac4" class=3D"conflue=
+nceTd">
+<p local-id=3D"e5202912d6db">consumption_gas_kiln_t2_burner1_kwh_pci</p>
+</td>
+<td data-local-id=3D"9d58b47b-e441-44b1-b824-85a4f0d34d44" class=3D"conflue=
+nceTd">
+<p local-id=3D"b4c14fd46292">Consommation gaz br=C3=BBleur 1 touraille T2 (=
+m3) =C3=97 10,35</p>
+</td>
+</tr>
+<tr data-local-id=3D"b321e0d5-ed08-46fa-9e13-1b5fac206bf4">
+<td data-local-id=3D"c54c0d3b-b1e9-48a7-9264-46aed1dda3a2" class=3D"conflue=
+nceTd">
+<p local-id=3D"5267bb6c3f47">Consommation gaz br=C3=BBleur 2 touraille T2</=
+p>
+</td>
+<td data-local-id=3D"06e78871-9aa7-46e1-afd4-43c50f1519e3" class=3D"conflue=
+nceTd">
+<p local-id=3D"f7b03b4ada4b">consumption_gas_kiln_t2_burner2_kwh_pci</p>
+</td>
+<td data-local-id=3D"e70be3f0-38f5-44e9-bbae-085fbf10a2bf" class=3D"conflue=
+nceTd">
+<p local-id=3D"9ebffc7e2341">Consommation gaz br=C3=BBleur 2 touraille T2 (=
+m3) =C3=97 10,35</p>
+</td>
+</tr>
+<tr data-local-id=3D"bd7ae25f-a1bc-4154-8f38-3dbf81aa5653">
+<td data-local-id=3D"71564d5a-b3cb-4164-a44d-1d02eedb62c2" class=3D"conflue=
+nceTd">
+<p local-id=3D"669bd72c5534">Consommation gaz touraille T2</p>
+</td>
+<td data-local-id=3D"9cd45b42-0f0c-4e2a-873d-b212b945f295" class=3D"conflue=
+nceTd">
+<p local-id=3D"a949279ee7f8">consumption_gas_kiln_t2_kwh_pci</p>
+</td>
+<td data-local-id=3D"2b748b75-047c-4e4b-a533-7aa9ad0da279" class=3D"conflue=
+nceTd">
+<p local-id=3D"719ba51e3cc7">Consommation gaz br=C3=BBleur 1 touraille T2 +=
+ Consommation gaz br=C3=BBleur 2 touraille T2</p>
+</td>
+</tr>
+<tr data-local-id=3D"2543f5fd-2d87-4e68-93f5-e7bcff13cfb8">
+<td data-local-id=3D"a6d29113-a1fd-40df-a16f-8a6cc99278a9" class=3D"conflue=
+nceTd">
+<p local-id=3D"f76fef103970">Consommation gaz tourailles</p>
+</td>
+<td data-local-id=3D"7d79dd51-9c2a-47f1-b19d-f24672571a5e" class=3D"conflue=
+nceTd">
+<p local-id=3D"247e09535a87">consumption_gas_kiln_kwh_pci</p>
+</td>
+<td data-local-id=3D"71545a32-51e3-4ba6-9960-9800301829c6" class=3D"conflue=
+nceTd">
+<p local-id=3D"d0a55eec211b">Consommation gaz touraille T1 + Consommation g=
+az touraille T2</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<hr local-id=3D"bfd6947463b4" data-layout=3D"wide" data-width=3D"4000">
+<h2 local-id=3D"0201fadb3719" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-1.Objectifetoriginedubesoin">1. Objectif et origine du b=
+esoin</h2>
+<p local-id=3D"43888a11d025">MS Rouen (Deyann Borkov) ne suit aujourd'hui l=
+'=C3=A9nergie que par batch. Le dashboard doit aussi donner la consommation=
+ de l'usine <strong>par jour et par mois, sans lien avec un batch</strong> =
+(silos, b=C3=A2timents administratifs, utilit=C3=A9s dont PAC, eau), pour r=
+ep=C3=A9rer une d=C3=A9rive sans attendre la fin d'un batch. D=C3=A9cision =
+du 23/11 : un seul dashboard =C2=AB Dashboard =E2=80=94 Consommation =C2=BB=
+, avec 4 onglets, dont le nouvel onglet <strong>Par p=C3=A9riode</strong> (=
+ex =C2=AB Jour / mois =C2=BB), prioritaire sur Q4.</p>
+<p local-id=3D"9585a1a3003f">Ordre de livraison :</p>
+<ul local-id=3D"7ff1423415e6">
+<li local-id=3D"53864e987fb9">
+<p local-id=3D"48cde361076e">Par p=C3=A9riode d'abord sur Q4,</p>
+</li>
+<li local-id=3D"3cbede1f3423">
+<p local-id=3D"3c554ecdf755">KPI par batch existe d=C3=A9j=C3=A0 (rapport P=
+ower BI actuel) =E2=86=92 =C3=A0 nommer lors de la cr=C3=A9ation du 2e ongl=
+et en Q4</p>
+</li>
+<li local-id=3D"9a7c4776e8f4">
+<p local-id=3D"1c7381eba5af">puis D=C3=A9rives par batch et Pareto en Q1.</=
+p>
+</li>
+</ul>
+<h2 local-id=3D"10623c63e899" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-2.Structurecommune">2. Structure commune</h2>
+<div class=3D"table-wrap">
+<table data-table-width=3D"942" data-layout=3D"center" data-local-id=3D"d77=
+0a584d511" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 150.0px;">
+<col style=3D"width: 792.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"cf40576dbd18">
+<th data-local-id=3D"30a09ab58545" class=3D"confluenceTh">
+<p local-id=3D"44304926edb4">=C3=89l=C3=A9ment</p>
+</th>
+<th data-local-id=3D"f604f5533b96" class=3D"confluenceTh">
+<p local-id=3D"cb81504930d9">Attendu</p>
+</th>
+</tr>
+<tr data-local-id=3D"1a8a257ebeb3">
+<td data-local-id=3D"f968236e19c0" class=3D"confluenceTd">
+<p local-id=3D"81b258fb17de">Entr=C3=A9e de menu</p>
+</td>
+<td data-local-id=3D"96cd188e6b16" class=3D"confluenceTd">
+<p local-id=3D"c2cf25424c45">=C2=AB Dashboard =C2=BB dans la barre lat=C3=
+=A9rale de Maltimize. Une seule entr=C3=A9e et un seul rapport =C3=A0 activ=
+er par ligne de production.</p>
+</td>
+</tr>
+<tr data-local-id=3D"a4ba2ddbd7cb">
+<td data-local-id=3D"33f416272a56" class=3D"confluenceTd">
+<p local-id=3D"e40fc88fe013">Titre et onglets</p>
+</td>
+<td data-local-id=3D"bf83969d3d8f" class=3D"confluenceTd">
+<p local-id=3D"25cc39876de8">Titre =C2=AB Dashboard =E2=80=94 Consommation =
+=C2=BB. 4 onglets en haut, en majuscules, comme les autres dashboards embar=
+qu=C3=A9s : <strong>KPI par batch</strong>, <strong>D=C3=A9rives par batch<=
+/strong>, <strong>Par p=C3=A9riode</strong>, <strong>Pareto</strong>. Un se=
+ul onglet affich=C3=A9 =C3=A0 la fois.</p>
+</td>
+</tr>
+<tr data-local-id=3D"a4d67376776f">
+<td data-local-id=3D"78f2add8f827" class=3D"confluenceTd">
+<p local-id=3D"49f859f5ff0d">Filtres</p>
+</td>
+<td data-local-id=3D"15bc1b9ec4f6" class=3D"confluenceTd">
+<p local-id=3D"d0e03df56aee">Chaque onglet a ses filtres, au-dessus de ses =
+graphiques. Un contr=C3=B4le qui ne pilote qu'un graphique reste dans la ca=
+rte de ce graphique.</p>
+</td>
+</tr>
+<tr data-local-id=3D"8b84020f4a6f">
+<td data-local-id=3D"ffec2b396358" class=3D"confluenceTd">
+<p local-id=3D"34148679f963">Donn=C3=A9es</p>
+</td>
+<td data-local-id=3D"af7a14eabb8c" class=3D"confluenceTd">
+<p local-id=3D"43efe3e70d02">Compteurs AVEVA expos=C3=A9s par le DE. Repli =
+sur un dashboard s=C3=A9par=C3=A9 si le DE ne peut pas exposer les compteur=
+s journaliers dans le m=C3=AAme mod=C3=A8le de donn=C3=A9es (=C3=A0 v=C3=A9=
+rifier avec Noura et Freddy).</p>
+</td>
+</tr>
+<tr data-local-id=3D"2ca05612f02b">
+<td data-local-id=3D"527e05646da9" class=3D"confluenceTd">
+<p local-id=3D"0739cb23e141">Libell=C3=A9s et unit=C3=A9s</p>
+</td>
+<td data-local-id=3D"e65cafccfdfc" class=3D"confluenceTd">
+<p local-id=3D"674614e84231">D=C3=A9tail de chaque donn=C3=A9e en infobulle=
+ (d=C3=A9finition, calcul, source). Unit=C3=A9 sur l'axe de chaque graphiqu=
+e.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 local-id=3D"8e10ed316a70" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-3.Onglet=C2=ABParp=C3=A9riode=C2=BB(prioritairesurQ4)">3=
+. Onglet =C2=AB Par p=C3=A9riode =C2=BB (prioritaire sur Q4)</h2>
+<p local-id=3D"29d556e35c1a">Trois blocs : filtres du haut, histogramme =C2=
+=AB Consommation par mois =C2=BB, courbe =C2=AB Consommation par jour =C2=
+=BB. Onglet ouvert par d=C3=A9faut dans la maquette.</p>
+<h3 local-id=3D"41daf05d4ef1" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-3.1Filtresduhaut">3.1 Filtres du haut</h3>
+<div class=3D"table-wrap">
+<table data-table-width=3D"962" data-layout=3D"center" data-local-id=3D"e4b=
+d1dab7532" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 173.0px;">
+<col style=3D"width: 789.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"e6eedb864754">
+<th data-local-id=3D"6effce726fd5" class=3D"confluenceTh">
+<p local-id=3D"3aa8a06a74b9">Filtre</p>
+</th>
+<th data-local-id=3D"2ab485cfb844" class=3D"confluenceTh">
+<p local-id=3D"25018219042a">R=C3=A8gles</p>
+</th>
+</tr>
+<tr data-local-id=3D"c1eeaf26109f">
+<td data-local-id=3D"ce19e33cd5e5" class=3D"confluenceTd">
+<p local-id=3D"345e4e54f527">Ligne de production</p>
+</td>
+<td data-local-id=3D"2b96c198a4c7" class=3D"confluenceTd">
+<p local-id=3D"b5c38918c79c">Tout, Nogent 1 (d=C3=A9faut dans la maquette),=
+ Nogent 2, ROUEN1. Changer de ligne retire de la s=C3=A9lection les indicat=
+eurs qui n'existent pas sur la nouvelle ligne. ROUEN1 n'affiche que les ind=
+icateurs de Rouen ; les autres lignes n'affichent que ceux de Nogent.</p>
+</td>
+</tr>
+<tr data-local-id=3D"c14862e67e47">
+<td data-local-id=3D"af98b84897f4" class=3D"confluenceTd">
+<p local-id=3D"abf857e03775">Indicateurs (tree select multi)</p>
+</td>
+<td data-local-id=3D"99efd95945f2" class=3D"confluenceTd">
+<p local-id=3D"cd49f121a3f0">Bouton qui r=C3=A9sume la s=C3=A9lection : =C2=
+=AB N s=C3=A9lectionn=C3=A9s =C2=B7 unit=C3=A9 =C2=BB (ou =C2=AB Aucun indi=
+cateur s=C3=A9lectionn=C3=A9 =C2=BB). Ouvre un panneau, ferm=C3=A9 par =C3=
+=89chap ou un clic =C3=A0 l'ext=C3=A9rieur.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 local-id=3D"508ad85a1e49" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-Panneau=C2=ABIndicateurs=C2=BB">Panneau =C2=AB Indicateu=
+rs =C2=BB</h4>
+<ul local-id=3D"419aa83a6aff">
+<li local-id=3D"788d2b591ed0">
+<p local-id=3D"fd6d0cf4502f"><strong>Arborescence</strong> fournie par Muri=
+el (fichier =C2=AB Nogent - Workflow NRJ IDF V1 =C2=BB, onglet =C2=AB Hi=C3=
+=A9rarchisation des consos =C2=BB) : Global usine =E2=80=BA Service =E2=80=
+=BA Unit=C3=A9 =E2=80=BA Zone =E2=80=BA =C3=89quipement =E2=80=BA Mat=C3=A9=
+riel. N=C5=93uds d=C3=A9pliables, une case =C3=A0 cocher par n=C5=93ud.</p>
+</li>
+</ul>
+<p local-id=3D"a66e05098c71" style=3D"margin-left: 30.0px;"><img height=3D"=
+250" style=3D"margin: 2px; border: 1px solid #ddd; box-sizing: border-box; =
+vertical-align: text-bottom;" src=3D"2f9607b5aa1d53cc3aded289fbc9d1a1fb52b6=
+ec9aeedfea65bda35e71dc1327" width=3D"250"></p>
+<ul local-id=3D"4c6afa3ddc28">
+<li local-id=3D"cd8a7ae33490">
+<p local-id=3D"388b56ed0c75"><strong>Familles racines :</strong> =C3=A9lect=
+ricit=C3=A9 (global usine hors PAC, silo, conditionnement, services g=C3=A9=
+n=C3=A9raux, production), PAC (=C3=A9lectricit=C3=A9, marqu=C3=A9e =C2=AB h=
+ors global =C2=BB), chaleur PAC, chaleur biomasse, gaz, eau, tonnage de mal=
+t, COP de la PAC. L'unit=C3=A9 (kWh, m=C2=B3, t) est affich=C3=A9e sur chaq=
+ue racine.</p>
+</li>
+<li local-id=3D"e4b503b49186">
+<p local-id=3D"d6a4aa2c7529"><strong>Zones par ligne :</strong> Trempe, Ger=
+moir et Touraille (et leurs =C3=A9quipements) existent dans Nogent 1 et dan=
+s Nogent 2 ; le filtre Ligne les s=C3=A9pare. Silo, conditionnement, servic=
+es g=C3=A9n=C3=A9raux et PAC ne sont rattach=C3=A9s =C3=A0 aucune ligne et =
+n'apparaissent que pour =C2=AB Tout =C2=BB.</p>
+</li>
+<li local-id=3D"aa67163d2e12">
+<p local-id=3D"c94eb88caea4"><strong>Recherche</strong> par zone, =C3=A9qui=
+pement ou tag ; l'arbre se d=C3=A9plie sur les r=C3=A9sultats. Message =C2=
+=AB Aucun r=C3=A9sultat. =C2=BB sinon.</p>
+</li>
+<li local-id=3D"dcad9715b3a0">
+<p local-id=3D"dd9ec797c7d6"><strong>Limites :</strong> 5 indicateurs au ma=
+ximum, <strong>uniquement de m=C3=AAme unit=C3=A9</strong> (les autres sont=
+ gris=C3=A9s, avec l'infobulle =C2=AB autre unit=C3=A9 : d=C3=A9cocher la s=
+=C3=A9lection pour changer =C2=BB). Des =C3=A9nergies diff=C3=A9rentes de m=
+=C3=AAme unit=C3=A9 peuvent donc se superposer (ex. =C3=A9lectricit=C3=A9 e=
+t gaz en kWh). Compteur =C2=AB n/5 max =C2=B7 une seule unit=C3=A9 =C3=A0 l=
+a fois =C2=BB.</p>
+</li>
+<li local-id=3D"e5596b7af9ff">
+<p local-id=3D"1dbfdef510e0"><strong>Libell=C3=A9 complet</strong> de chaqu=
+e indicateur partout dans la page : =C2=AB Touraille =E2=80=BA T21 =E2=80=
+=BA Volets =C2=B7 Nogent 2 =C2=BB ; pr=C3=A9fix=C3=A9 du nom de l'=C3=A9ner=
+gie quand la s=C3=A9lection m=C3=A9lange plusieurs =C3=A9nergies. Le tag te=
+chnique s'affiche en infobulle.</p>
+</li>
+<li local-id=3D"8adb4ab64ca5">
+<p local-id=3D"309b352d"><strong>Case =C2=AB Ramener =C3=A0 la tonne de mal=
+t (kWh/t, m=C2=B3/t) =C2=BB</strong> en bas du panneau : convertit les indi=
+cateurs en valeur par tonne de malt. Pour le ratio =C3=A0 la tonne, chaque =
+mesure rattach=C3=A9e =C3=A0 une ligne est divis=C3=A9e par les tonnes de s=
+a ligne (N1 ou N2) ; les mesures communes non rattach=C3=A9es =C3=A0 une li=
+gne (PAC, silo, conditionnement) sont divis=C3=A9es par les tonnes de N1 + =
+N2. D=C3=A9sactiv=C3=A9e pour Rouen, le tonnage et le COP. Les valeurs par =
+tonne se <strong>moyennent</strong>, elles ne s'additionnent pas.</p>
+</li>
+<li local-id=3D"7fa54da67fcf">
+<p local-id=3D"0e6953a5965f"><strong>Boutons :</strong> =C2=AB Tout d=C3=A9=
+cocher =C2=BB ; =C2=AB R=C3=A9initialiser =C2=BB (retour =C3=A0 Nogent 1 av=
+ec Trempe, Germoir et Touraille, qui est la s=C3=A9lection par d=C3=A9faut)=
+.</p>
+</li>
+</ul>
+<h3 local-id=3D"9f98c27eabb9" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-3.2Histogramme=C2=ABConsommationparmois=C2=BB">3.2 Histo=
+gramme =C2=AB Consommation par mois =C2=BB</h3>
+<ul local-id=3D"53ab2f905901">
+<li local-id=3D"05d720945188">
+<p local-id=3D"73d9ea2a47bb"><strong>Un seul histogramme</strong>, sur 1 an=
+ glissant avec une barre par mois de l=E2=80=99ann=C3=A9e courante et une b=
+arre par mois de l=E2=80=99ann=C3=A9e pr=C3=A9c=C3=A9dente. Le titre porte =
+une infobulle =C2=AB i =C2=BB qui rappelle la r=C3=A8gle ci-dessous.</p>
+</li>
+<li local-id=3D"a7fdfa0de774">
+<p local-id=3D"d96a9d0534f1"><strong>R=C3=A8gles d'agr=C3=A9gation :</stron=
+g></p>
+<ul local-id=3D"38538331e0dc">
+<li local-id=3D"002ae0e3f3d2">
+<p local-id=3D"916a68b5de17">si un parent est coch=C3=A9 avec un de ses des=
+cendants, seul le parent est affich=C3=A9 (le descendant est d=C3=A9j=C3=A0=
+ compris).</p>
+</li>
+<li local-id=3D"b19a13acdbdf">
+<p local-id=3D"4164461b4a55">Sinon, les indicateurs coch=C3=A9s s'additionn=
+ent.</p>
+</li>
+<li local-id=3D"922057b99faa">
+<p local-id=3D"1848f2849531">Si un parent n=E2=80=99est pas une variable li=
+=C3=A9e =C3=A0 des donn=C3=A9es alors il est la somme de ses enfants ;</p>
+</li>
+<li local-id=3D"19a30f1129c0">
+<p local-id=3D"a65d0aafb8ad">si un enfant n'a pas de donn=C3=A9e un jour do=
+nn=C3=A9, le parent calcul=C3=A9 ou la somme calcul=C3=A9e est aussi indiqu=
+=C3=A9 comme manquant ce jour-l=C3=A0.</p>
+</li>
+</ul>
+</li>
+<li local-id=3D"3993a8aae28d">
+<p local-id=3D"3ddb1e81d5f5"><strong>Rappel sous le titre :</strong></p>
+<ul local-id=3D"3346a638512f">
+<li local-id=3D"ae2096580d82">
+<p local-id=3D"b0a33c3da190">=C2=AB Affich=C3=A9 =C2=BB avec l=E2=80=99indi=
+cateur affich=C3=A9,</p>
+</li>
+<li local-id=3D"1b63125bfd18">
+<p local-id=3D"dc4dcfc048fb">=C2=AB Parent affich=C3=A9 =C2=BB avec l=E2=80=
+=99indicateur parent uniquement affich=C3=A9,</p>
+</li>
+<li local-id=3D"86b8b770cb4a">
+<p local-id=3D"7c142f014bd8">ou la liste des indicateurs additionn=C3=A9s s=
+=C3=A9par=C3=A9s par =C2=AB + =C2=BB</p>
+</li>
+</ul>
+</li>
+<li local-id=3D"0f2e7c8d3fda">
+<p local-id=3D"62cc61f4d0e0"><strong>Barres :</strong> ann=C3=A9e courante =
+(bleu) et ann=C3=A9e pr=C3=A9c=C3=A9dente N-1 (bleu clair) c=C3=B4te =C3=A0=
+ c=C3=B4te, pour comparer.</p>
+</li>
+<li local-id=3D"f1c57eb8d2ac">
+<p local-id=3D"01fdda9b54bc"><strong>Donn=C3=A9es manquantes :</strong> un =
+mois qui a au moins un jour manquant est en jaune ; m=C3=AAme rep=C3=A8re e=
+n jaune clair pour N-1.</p>
+</li>
+</ul>
+<p local-id=3D"71b7b4974c23" style=3D"margin-left: 30.0px;">La l=C3=A9gende=
+ l'explique (4 entr=C3=A9es : Ann=C3=A9e courante, Ann=C3=A9e pr=C3=A9c=C3=
+=A9dente, Mois avec donn=C3=A9es manquantes, Ann=C3=A9e pr=C3=A9c=C3=A9dent=
+e avec donn=C3=A9es manquantes).</p>
+<ul local-id=3D"be21e5b77402">
+<li local-id=3D"4f7bf9a7e291">
+<p local-id=3D"5a57e2be83a1"><strong>Ligne de moyenne</strong> en pointill=
+=C3=A9s, =C3=A9tiquet=C3=A9e =C2=AB Moyenne X unit=C3=A9 =C2=BB : calcul=C3=
+=A9e sur les <strong>mois complets sans donn=C3=A9e manquante uniquement</s=
+trong> (mois partiel et mois avec trou exclus).</p>
+</li>
+<li local-id=3D"04044fd8ff25">
+<p local-id=3D"fd2dbf89e559"><strong>Infobulle au survol ou au focus :</str=
+ong> nom du mois, valeur et unit=C3=A9, valeur par jour (sauf ratios), =C2=
+=AB mois partiel (n j) =C2=BB si le mois est en cours, =C2=AB Donn=C3=A9es =
+manquantes : n j =C2=BB, valeur de N-1 avec l'=C3=A9cart en % (=C3=A9cart n=
+on affich=C3=A9 pour un mois partiel) et nombre de jours manquants de N-1.<=
+/p>
+</li>
+<li local-id=3D"75c25b254780">
+<p local-id=3D"5ed9256a1b7d"><strong>Aucun indicateur coch=C3=A9 :</strong>=
+ message =C2=AB Aucun indicateur s=C3=A9lectionn=C3=A9. Ouvrir la liste =C2=
+=AB Indicateurs =C2=BB pour en cocher. =C2=BB</p>
+</li>
+</ul>
+<h3 local-id=3D"5fda91c819e3" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-3.3Courbe=C2=ABConsommationparjour=C2=BB(ou=C2=ABparheur=
+e=C2=BB)">3.3 Courbe =C2=AB Consommation par jour =C2=BB (ou =C2=AB par heu=
+re =C2=BB)</h3>
+<div class=3D"table-wrap">
+<table data-table-width=3D"898" data-layout=3D"center" data-local-id=3D"0c4=
+dbb070e5c" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 210.0px;">
+<col style=3D"width: 687.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"4ef0a907da08">
+<th data-local-id=3D"3fb0290b6b0e" class=3D"confluenceTh">
+<p local-id=3D"e3b50c150582">Contr=C3=B4le ou =C3=A9l=C3=A9ment</p>
+</th>
+<th data-local-id=3D"958df61b468b" class=3D"confluenceTh">
+<p local-id=3D"cb56acf39740">R=C3=A8gles</p>
+</th>
+</tr>
+<tr data-local-id=3D"1446166b8b89">
+<td data-local-id=3D"a989bedf1ca4" class=3D"confluenceTd">
+<p local-id=3D"57ae01a3860c">P=C3=A9riodes calendaires</p>
+</td>
+<td data-local-id=3D"0a3ce7a777a3" class=3D"confluenceTd">
+<p local-id=3D"d9ed8fa44e6a">Pastilles <strong>Jour</strong>, <strong>Semai=
+ne</strong> (lundi au dimanche), <strong>Mois</strong> (du 01 =C3=A0 la fin=
+ du mois), <strong>Ann=C3=A9e</strong> (du 01/01 au 31/12). P=C3=A9riode pa=
+r d=C3=A9faut : le mois du dernier jour de donn=C3=A9es. La p=C3=A9riode en=
+ cours est tronqu=C3=A9e au dernier jour de donn=C3=A9es.</p>
+</td>
+</tr>
+<tr data-local-id=3D"4c1944995783">
+<td data-local-id=3D"2f194f93cf3b" class=3D"confluenceTd">
+<p local-id=3D"af506bb7f4b5">Dates de d=C3=A9but et de fin</p>
+</td>
+<td data-local-id=3D"a6b67c022405" class=3D"confluenceTd">
+<p local-id=3D"267771326a04">Deux champs date modifiables, born=C3=A9s au p=
+remier et au dernier jour de donn=C3=A9es. Saisir une date passe en p=C3=A9=
+riode personnalis=C3=A9e et d=C3=A9s=C3=A9lectionne les pastilles ; dates i=
+nvers=C3=A9es =3D =C3=A9chang=C3=A9es.</p>
+</td>
+</tr>
+<tr data-local-id=3D"29c2a37264be">
+<td data-local-id=3D"da57b67f674a" class=3D"confluenceTd">
+<p local-id=3D"b4a477942fd2">Fl=C3=A8ches =E2=80=B9 =E2=80=BA</p>
+</td>
+<td data-local-id=3D"4fe20ddf0505" class=3D"confluenceTd">
+<p local-id=3D"8aef2728a59e">D=C3=A9calent d'un jour, d'une semaine, d'un m=
+ois ou d'un an selon la pastille ; en p=C3=A9riode personnalis=C3=A9e, d=C3=
+=A9calent de la dur=C3=A9e choisie (p=C3=A9riode glissante). D=C3=A9sactiv=
+=C3=A9es aux bornes de l'historique.</p>
+</td>
+</tr>
+<tr data-local-id=3D"6af896b05006">
+<td data-local-id=3D"dfd8e091885d" class=3D"confluenceTd">
+<p local-id=3D"1e83d4deb318">Bouton =C2=AB Aujourd'hui =C2=BB</p>
+</td>
+<td data-local-id=3D"c28c5c2ba146" class=3D"confluenceTd">
+<p local-id=3D"9147d034f667">Ram=C3=A8ne =C3=A0 la p=C3=A9riode en cours (m=
+=C3=AAme dur=C3=A9e en personnalis=C3=A9). D=C3=A9sactiv=C3=A9 si la p=C3=
+=A9riode contient d=C3=A9j=C3=A0 le dernier jour.</p>
+</td>
+</tr>
+<tr data-local-id=3D"2965e73f6b33">
+<td data-local-id=3D"430a8a0b330a" class=3D"confluenceTd">
+<p local-id=3D"07e504405818">Pas de temps</p>
+</td>
+<td data-local-id=3D"d5f7db6a8547" class=3D"confluenceTd">
+<p local-id=3D"33a17abc1cd8"><strong>Journalier / Horaire</strong>. Choisir=
+ Jour ou Semaine passe en horaire, Mois ou Ann=C3=A9e en journalier ; modif=
+iable ensuite. Le titre devient =C2=AB Consommation par heure =C2=BB. La so=
+mme des heures redonne le total journalier.</p>
+</td>
+</tr>
+<tr data-local-id=3D"d21aea7823ab">
+<td data-local-id=3D"952ac6f318b8" class=3D"confluenceTd">
+<p local-id=3D"8f619722c414">Courbes</p>
+</td>
+<td data-local-id=3D"a6d5543098a4" class=3D"confluenceTd">
+<p local-id=3D"ca562b474c25">Une courbe par indicateur coch=C3=A9 (couleur =
+propre, m=C3=AAme couleur que dans le panneau). <em><span class=3D"inline-c=
+omment-marker" data-ref=3D"0a59c79f-71f5-44d9-841b-31f5cb9f430d">Aire teint=
+=C3=A9e sous la courbe quand il n'y a qu'un indicateur. </span></em>Point s=
+ur la derni=C3=A8re valeur. <strong>Donn=C3=A9e manquante =3D trou</strong>=
+ : la courbe est coup=C3=A9e, jamais ramen=C3=A9e =C3=A0 0.</p>
+</td>
+</tr>
+<tr data-local-id=3D"dee41da348aa">
+<td data-local-id=3D"1fc80904393c" class=3D"confluenceTd">
+<p local-id=3D"0ea752013416">Rep=C3=A8res de l'axe</p>
+</td>
+<td data-local-id=3D"3873aee9b562" class=3D"confluenceTd">
+<p local-id=3D"94b914e50855">Vue Mois : barres verticales en pointill=C3=A9=
+s =C3=A0 chaque lundi, =C3=A9tiquette =C2=AB S47 =C2=BB.
+<br>
+Vue Ann=C3=A9e : axe du 01/01 au 31/12 (la courbe s'arr=C3=AAte au dernier =
+jour de donn=C3=A9es), barre =C3=A0 chaque d=C3=A9but de mois et nom du moi=
+s sous la courbe.
+<br>
+Vue Jour en horaire : graduations toutes les 3 h (0h =C3=A0 23h) et date en=
+ haut =C3=A0 droite. Semaine et plages libres : quelques dates, sans rep=C3=
+=A8re.</p>
+</td>
+</tr>
+<tr data-local-id=3D"cc41e112f0c5">
+<td data-local-id=3D"a7330ff19ea6" class=3D"confluenceTd">
+<p local-id=3D"236f1f31de06">Infobulle au survol</p>
+</td>
+<td data-local-id=3D"87d29c3a6229" class=3D"confluenceTd">
+<p local-id=3D"bbc5339a83ff">Date (et =C2=AB HH:00 =C2=BB en horaire) ; val=
+eur et unit=C3=A9 de chaque indicateur (nom de l'indicateur en plus s'il y =
+en a plusieurs) ; =C2=AB Donn=C3=A9e manquante =C2=BB ; variation en % vs l=
+a veille quand un seul indicateur est affich=C3=A9 en journalier ; temp=C3=
+=A9rature et humidit=C3=A9 si activ=C3=A9es.</p>
+</td>
+</tr>
+<tr data-local-id=3D"1bff35a272da">
+<td data-local-id=3D"7754963dc1f5" class=3D"confluenceTd">
+<p local-id=3D"eac50676e81e">Totaux de la zone</p>
+</td>
+<td data-local-id=3D"f2155ab24a28" class=3D"confluenceTd">
+<p local-id=3D"e2c837f51ee0">Une carte par indicateur au-dessus de la courb=
+e : total sur la p=C3=A9riode (jours manquants ignor=C3=A9s). Pour un ratio=
+ ou le COP : la <strong>moyenne</strong>, =C3=A9tiquet=C3=A9e =C2=AB moyenn=
+e =C2=BB. Le pic, le creux et les donn=C3=A9es absentes ne sont pas rep=C3=
+=A9r=C3=A9s sur la courbe (d=C3=A9cision du 07/12).</p>
+</td>
+</tr>
+<tr data-local-id=3D"03e3bee4e362">
+<td data-local-id=3D"09ac529ba729" class=3D"confluenceTd">
+<p local-id=3D"6a9dc5c8e2fd">M=C3=A9t=C3=A9o</p>
+</td>
+<td data-local-id=3D"08e444346cd4" class=3D"confluenceTd">
+<p local-id=3D"95e57c38ec0a">Deux interrupteurs sous la courbe : =C2=AB Tem=
+p=C3=A9rature ext=C3=A9rieure (T=C2=B0) =C2=BB et =C2=AB Humidit=C3=A9 de l=
+'air (%) =C2=BB. Chacun superpose une courbe en pointill=C3=A9s avec son ax=
+e =C3=A0 droite (=C2=B0C, %), =C3=A0 l'heure en pas horaire.</p>
+</td>
+</tr>
+<tr data-local-id=3D"866042ff4a3e">
+<td data-local-id=3D"280b4f3c5293" class=3D"confluenceTd">
+<p local-id=3D"96744a7c0c23">Aucun indicateur coch=C3=A9</p>
+</td>
+<td data-local-id=3D"6776875e0d21" class=3D"confluenceTd">
+<p local-id=3D"d82452b82d0f">M=C3=AAme message que pour l'histogramme.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 local-id=3D"4f7dd78fcdd4" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-3.4Indicateursattendus=C3=A0Rouen(p=C3=A9rim=C3=A8tredel=
+ademandedeMS)">3.4 Indicateurs attendus =C3=A0 Rouen (p=C3=A9rim=C3=A8tre d=
+e la demande de MS)</h3>
+<p local-id=3D"a1b3a74f88d4">La maquette ne montre pour Rouen que les 4 pre=
+miers. Les autres sont =C3=A0 ajouter d=C3=A8s que les tags sont connus.</p=
+>
+<div class=3D"table-wrap">
+<table data-table-width=3D"988" data-layout=3D"center" data-local-id=3D"27f=
+4fb0227b2" class=3D"confluenceTable">
+<colgroup>
+<col style=3D"width: 93.0px;">
+<col style=3D"width: 311.0px;">
+<col style=3D"width: 358.0px;">
+<col style=3D"width: 86.0px;">
+<col style=3D"width: 140.0px;">
+</colgroup>
+<tbody>
+<tr data-local-id=3D"0726f5c74c39">
+<th data-local-id=3D"5f5334f8b19f" class=3D"confluenceTh">
+<p local-id=3D"363efed34208">N=C2=B0</p>
+</th>
+<th data-local-id=3D"88be19a46f8a" class=3D"confluenceTh">
+<p local-id=3D"425f7820763c">Indicateur</p>
+</th>
+<th data-local-id=3D"049fae52e613" class=3D"confluenceTh">
+<p local-id=3D"2599c08f9b88">Tag AVEVA</p>
+</th>
+<th data-local-id=3D"309f62943c22" class=3D"confluenceTh">
+<p local-id=3D"4c2c19252c8c">Unit=C3=A9</p>
+</th>
+<th data-local-id=3D"da29164336aa" class=3D"confluenceTh">
+<p local-id=3D"b2c478271678"><strong>Prendre en compte</strong></p>
+</th>
+</tr>
+<tr data-local-id=3D"29312af463f3">
+<td data-local-id=3D"f25d66e9375f" class=3D"confluenceTd">
+<p local-id=3D"586b5e972a21">1</p>
+</td>
+<td data-local-id=3D"f36b5e9acd79" class=3D"confluenceTd">
+<p local-id=3D"f1b15966f4a2">=C3=89lectricit=C3=A9 g=C3=A9n=C3=A9rale usine=
+</p>
+</td>
+<td data-local-id=3D"9b7b58495f99" class=3D"confluenceTd">
+<p local-id=3D"afc1edbd4450"><code>RO1_ENE_CPT_GEN_ELEC_MALT</code></p>
+</td>
+<td data-local-id=3D"e5185afba533" class=3D"confluenceTd">
+<p local-id=3D"49d9129f451f">kWh</p>
+</td>
+<td data-local-id=3D"2e5b594b18ad" class=3D"confluenceTd">
+<p local-id=3D"47ccfa0d6209">Oui</p>
+</td>
+</tr>
+<tr data-local-id=3D"33c4283321ab">
+<td data-local-id=3D"ded43e102efd" class=3D"confluenceTd">
+<p local-id=3D"86e4a54d078a">10</p>
+</td>
+<td data-local-id=3D"cb2381ac3f7f" class=3D"confluenceTd">
+<p local-id=3D"fe9c8815e3f7">=C3=89lectricit=C3=A9 silo</p>
+</td>
+<td data-local-id=3D"714984489bc8" class=3D"confluenceTd">
+<p local-id=3D"99658137e275"><code>RO1_ENE_CPT_SI_KWH</code></p>
+</td>
+<td data-local-id=3D"8e9ab8c592fd" class=3D"confluenceTd">
+<p local-id=3D"98afd37ebe61">kWh</p>
+</td>
+<td data-local-id=3D"f643fac2931e" class=3D"confluenceTd">
+<p local-id=3D"5165a5956ea6">Oui</p>
+</td>
+</tr>
+<tr data-local-id=3D"5aa46501ec91">
+<td data-local-id=3D"9460b1a469d8" class=3D"confluenceTd">
+<p local-id=3D"6982725a8e7b">8</p>
+</td>
+<td data-local-id=3D"76948497dfc9" class=3D"confluenceTd">
+<p local-id=3D"0c5a3bbbd375">Eau de ville</p>
+</td>
+<td data-local-id=3D"94991c71b80d" class=3D"confluenceTd">
+<p local-id=3D"0aad36ce4994"><code>RO1_ACW_MR4_EAU_VILLE_M3</code></p>
+</td>
+<td data-local-id=3D"69d47c69690f" class=3D"confluenceTd">
+<p local-id=3D"cd8c6df4e58b">m=C2=B3</p>
+</td>
+<td data-local-id=3D"6d9bc3f26d96" class=3D"confluenceTd">
+<p local-id=3D"373587530ef0">Oui</p>
+</td>
+</tr>
+<tr data-local-id=3D"9be9361cf4d0">
+<td data-local-id=3D"03bedc6d2226" class=3D"confluenceTd">
+<p local-id=3D"21182f88a7be">9</p>
+</td>
+<td data-local-id=3D"a019347de4c3" class=3D"confluenceTd">
+<p local-id=3D"b352288c5896"><span class=3D"inline-comment-marker" data-ref=
+=3D"d328be92-2681-472c-bce4-cf374190a25e">Eau rejet=C3=A9e aux =C3=A9gouts<=
+/span></p>
+</td>
+<td data-local-id=3D"76577d904c23" class=3D"confluenceTd">
+<p local-id=3D"54186b36bc10"><code>?</code><span style=3D"color: rgb(224,10=
+8,0);"> (pas de tag)</span></p>
+</td>
+<td data-local-id=3D"6bb3ce8abc71" class=3D"confluenceTd">
+<p local-id=3D"db4d0f6b832e">m=C2=B3</p>
+</td>
+<td data-local-id=3D"f782250702e8" class=3D"confluenceTd">
+<p local-id=3D"4f95af2360d4">en attente de Deyann</p>
+</td>
+</tr>
+<tr data-local-id=3D"f0ede4c7698d">
+<td data-local-id=3D"7b86a15e9e98" class=3D"confluenceTd">
+<p local-id=3D"a5b5f470f372">15</p>
+</td>
+<td data-local-id=3D"6b1f67a0bb4d" class=3D"confluenceTd">
+<p local-id=3D"3576db1f7dc3">Eau de <span class=3D"inline-comment-marker" d=
+ata-ref=3D"de97ce34-3099-46ed-b50b-88f447d82dfb">forage</span></p>
+</td>
+<td data-local-id=3D"3ec7f6d627cf" class=3D"confluenceTd">
+<p local-id=3D"c1aed788586f"><code>RO1_CEA_CEx_INDIC_COMPTEUR_EAU_PROPRE</c=
+ode></p>
+</td>
+<td data-local-id=3D"60bd0e58d400" class=3D"confluenceTd">
+<p local-id=3D"8e83a53dcd9b">m=C2=B3</p>
+</td>
+<td data-local-id=3D"8db2a90b1dca" class=3D"confluenceTd">
+<p local-id=3D"a05b4c24096c"><span style=3D"color: rgb(224,108,0);">Oui</sp=
+an></p>
+</td>
+</tr>
+<tr data-local-id=3D"4490c89d2309">
+<td data-local-id=3D"32dd92dadf94" class=3D"confluenceTd">
+<p local-id=3D"917331f0dd2d">11, 12, 13</p>
+</td>
+<td data-local-id=3D"1522b3d925d4" class=3D"confluenceTd">
+<p local-id=3D"01508e8c2d6d">=C3=89lectricit=C3=A9 production (hors batch),=
+ =C2=AB QG =C2=BB (p=C3=A9rim=C3=A8tre =C3=A0 confirmer), b=C3=A2timents ad=
+ministratifs</p>
+</td>
+<td data-local-id=3D"ffb1cc8ea68b" class=3D"confluenceTd">
+<p local-id=3D"6363e61565e1">tags =C3=A0 fournir (non maquett=C3=A9s)</p>
+</td>
+<td data-local-id=3D"f2a6ec86a112" class=3D"confluenceTd">
+<p local-id=3D"625c9ad8764c">kWh</p>
+</td>
+<td data-local-id=3D"1de666ed62d5" class=3D"confluenceTd">
+<p local-id=3D"8389b015e33d">Non</p>
+</td>
+</tr>
+<tr data-local-id=3D"ff38779971f0">
+<td data-local-id=3D"47f0003e1079" class=3D"confluenceTd">
+<p local-id=3D"dc6eea3ada43">14</p>
+</td>
+<td data-local-id=3D"a791fbbe5da8" class=3D"confluenceTd">
+<p local-id=3D"420240915f47">Gaz</p>
+</td>
+<td data-local-id=3D"66ecc4e20a72" class=3D"confluenceTd">
+<p local-id=3D"9c59912e66e1">compteur, unit=C3=A9 et p=C3=A9rim=C3=A8tre =
+=C3=A0 obtenir (probl=C3=A8me gaz li=C3=A9 =C3=A0 ANOXE)</p>
+</td>
+<td data-local-id=3D"287355ef2b86" class=3D"confluenceTd">
+<p local-id=3D"4ec064453cc1">?</p>
+</td>
+<td data-local-id=3D"0611c880cb96" class=3D"confluenceTd">
+<p local-id=3D"19d90335a7b6">Non</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 local-id=3D"12fb06b98c16" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-3.5Crit=C3=A8resd'acceptationderecette">3.5 Crit=C3=A8re=
+s d'acceptation de recette</h3>
+<ul local-id=3D"9fab5e2942b0">
+<li local-id=3D"2638b0afd243">
+<p local-id=3D"646de004f7a9">CA-01 : chaque indicateur du p=C3=A9rim=C3=A8t=
+re est disponible par jour et par mois, sans affectation =C3=A0 un batch.</=
+p>
+</li>
+<li local-id=3D"c3846350a8ce">
+<p local-id=3D"85d336b8f41b">CA-02 : les valeurs concordent avec les compte=
+urs AVEVA.</p>
+</li>
+<li local-id=3D"bfeea82e5ba8">
+<p local-id=3D"6adefb131bec">CA-03 : un jour sans donn=C3=A9e appara=C3=AEt=
+ comme un trou sur la courbe et signale le mois concern=C3=A9 sur l'histogr=
+amme ; il n'est jamais compt=C3=A9 comme 0.</p>
+</li>
+<li local-id=3D"2c4ae6b4f5cb">
+<p local-id=3D"0acc3f82d819">CA-04 : la somme des valeurs horaires d'un jou=
+r est =C3=A9gale =C3=A0 son total journalier.</p>
+</li>
+<li local-id=3D"152a079d96d1">
+<p local-id=3D"c93c59f5946f">CA-05 : un parent coch=C3=A9 avec un de ses de=
+scendants n'est pas compt=C3=A9 deux fois.</p>
+</li>
+</ul>
+<p local-id=3D"cde75bc7a8fa"></p>
+<hr local-id=3D"bd8e7465961a" data-layout=3D"wide" data-width=3D"4000">
+<h2 local-id=3D"8a94b87dd0d2" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-4.Onglet=C2=ABKPIparbatch=C2=BBQ1">4. Onglet =C2=AB KPI =
+par batch =C2=BB Q1</h2>
+<p local-id=3D"b94ce887f2fd">Reprise =C3=A0 l'identique du rapport Power BI=
+ actuel (inchang=C3=A9). Seul changement attendu : correctif de la consomma=
+tion =C3=A9lectrique production au 14/12/2026 (G=C3=A9n=C3=A9ral Trempe 1 +=
+ G=C3=A9n=C3=A9ral Trempe 2 + Germoir + Touraille).</p>
+<ul local-id=3D"63a9b8c89ef5">
+<li local-id=3D"38be33f170fb">
+<p local-id=3D"61db8d9e6317"><strong>Filtres :</strong> Ligne de production=
+, Ann=C3=A9e, Mois, Semaine, Batch, Sp=C3=A9cifications, Vari=C3=A9t=C3=A9 =
+(chacun avec =C2=AB Tout =C2=BB), et =C2=AB Colonnes =C3=A0 afficher =C2=BB=
+ (Tout, Production, =C3=89nergie).</p>
+</li>
+<li local-id=3D"551ab6f86554">
+<p local-id=3D"bb04b068c550"><strong>L=C3=A9gende :</strong> colonnes en <e=
+m>Somme</em> (bleu) ou en <em>Moyenne</em> (orange).</p>
+</li>
+<li local-id=3D"0832d846717d">
+<p local-id=3D"0766e647f33e"><strong>Ligne =C2=AB Somme ou moyenne =C2=BB</=
+strong> fig=C3=A9e sous l'en-t=C3=AAte, recalcul=C3=A9e selon les filtres. =
+En-t=C3=AAte fig=C3=A9 au d=C3=A9filement.</p>
+</li>
+<li local-id=3D"8470536a86b7">
+<p local-id=3D"5adc05d3606a"><strong>Colonnes :</strong> Batch, Date de fin=
+ de d=C3=A9chargement touraille, Sp=C3=A9cifications, Vari=C3=A9t=C3=A9 ; Q=
+uantit=C3=A9 de malt d=C3=A9germ=C3=A9 (t, somme), Quantit=C3=A9 d'orge mis=
+ en trempe (t, somme), R2 humide (% , moyenne), Consommation =C3=A9lectriqu=
+e production (kWh, somme), Consommation =C3=A9lectrique production (kWh/t, =
+moyenne), Consommation =C3=A9lectrique totale trempe (kWh, somme).</p>
+</li>
+<li local-id=3D"6cfbbcef4d00">
+<p local-id=3D"a0518625698d"><strong>Batch en cours :</strong> les valeurs =
+pas encore calcul=C3=A9es restent vides (cellule blanche).</p>
+</li>
+<li local-id=3D"f162eb682f05">
+<p local-id=3D"6df4bc14be0e">Aucun r=C3=A9sultat : =C2=AB Aucun batch pour =
+ces filtres. =C2=BB</p>
+</li>
+</ul>
+<h2 local-id=3D"3d9892041265" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-5.Onglet=C2=ABD=C3=A9rivesparbatch=C2=BB">5. Onglet =C2=
+=AB D=C3=A9rives par batch =C2=BB</h2>
+<p local-id=3D"c46cdac4276f">Comparer la puissance de plusieurs couches pou=
+r rep=C3=A9rer celle qui d=C3=A9rive.</p>
+<ul local-id=3D"9baf22265bb9">
+<li local-id=3D"9a99cd47770d">
+<p local-id=3D"9085b2152e9a"><strong>Filtres :</strong> Ligne de production=
+ (Nogent 1, Nogent 2) ; Couches en s=C3=A9lection multiple, 5 au maximum, a=
+vec recherche par num=C3=A9ro ou par date et bouton =C2=AB Aucune =C2=BB. T=
+rois couches propos=C3=A9es par d=C3=A9faut. Le batch en cours est exclu (c=
+ycle incomplet).</p>
+</li>
+<li local-id=3D"d1378d6c0127">
+<p local-id=3D"01effaf99c50"><strong>3 graphiques, un par localisation :</s=
+trong> Trempe (34 h), Germination (124 h), Touraille (38 h). Axe X : temps =
+du cycle en heures depuis le d=C3=A9but ; axe Y : puissance en kW ; une cou=
+rbe par couche, couleur propre, l=C3=A9gende des couches au-dessus.</p>
+</li>
+<li local-id=3D"36586f9e5edb">
+<p local-id=3D"a519789e0c1e"><strong>Changement de jour de cycle</strong> :=
+ barre verticale en pointill=C3=A9s pour chaque couche, =C3=A0 sa couleur (=
+la fin du jour 1, 2=E2=80=A6).</p>
+</li>
+<li local-id=3D"f5025c0abb24">
+<p local-id=3D"fc739c90f7fe"><strong>Infobulle :</strong> heure du cycle, p=
+uis chaque couche avec sa puissance et son jour de cycle (J1, J2=E2=80=A6),=
+ tri=C3=A9es par valeur d=C3=A9croissante.</p>
+</li>
+<li local-id=3D"6648ff49296b">
+<p local-id=3D"941562f331c7">Aucune couche : =C2=AB S=C3=A9lectionne au moi=
+ns une couche. =C2=BB</p>
+</li>
+</ul>
+<h2 local-id=3D"361c0bd72b55" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-6.Onglet=C2=ABPareto=C2=BB">6. Onglet =C2=AB Pareto =C2=
+=BB</h2>
+<p local-id=3D"d86fc493e374">O=C3=B9 va l'=C3=A9nergie ? Arbre de d=C3=A9co=
+mposition en 3 colonnes : <strong>Consommation totale</strong> =E2=86=92 <s=
+trong>Cycle</strong> =E2=86=92 <strong>=C3=89nergie</strong>.</p>
+<ul local-id=3D"5d22db02d34d">
+<li local-id=3D"4ec99ac6db1c">
+<p local-id=3D"75a36e5925ed"><strong>Filtres :</strong> Ligne de production=
+ (Tout, Nogent 1, Nogent 2), Ann=C3=A9e, Mois en s=C3=A9lection multiple (=
+=C2=AB Tout =C2=BB / =C2=AB Aucun =C2=BB ; le dernier mois par d=C3=A9faut =
+; historique depuis mars 2026). Le Pareto cumule les mois coch=C3=A9s. Aucu=
+n mois : =C2=AB S=C3=A9lectionne au moins un mois. =C2=BB</p>
+</li>
+<li local-id=3D"48946c842a3f">
+<p local-id=3D"89ccff3444fb"><strong>Cycles</strong> tri=C3=A9s par ordre d=
+=C3=A9croissant : Touraille, Germoir, Trempe, puis Silo, Conditionnement, S=
+ervices g=C3=A9n=C3=A9raux et PAC (=C3=A9lectricit=C3=A9), ces quatre derni=
+ers uniquement pour =C2=AB Tout =C2=BB (non rattach=C3=A9s =C3=A0 une ligne=
+).</p>
+</li>
+<li local-id=3D"5e564871ed01">
+<p local-id=3D"d7bbe20a253c"><strong>=C3=89nergies</strong> d'un cycle, tri=
+=C3=A9es : =C3=A9lectricit=C3=A9, gaz naturel, chaleur biomasse. Gaz et cha=
+leur biomasse n'existent que sur la touraille.</p>
+</li>
+<li local-id=3D"f7e9b0a0a74a">
+<p local-id=3D"448270c31f51"><strong>Chaque n=C5=93ud :</strong> barre de p=
+roportion, nom, valeur en kWh et part (en % du total pour un cycle, en % du=
+ cycle pour une =C3=A9nergie). Infobulle : valeur, % du cycle, % du total.<=
+/p>
+</li>
+<li local-id=3D"c57309adea80">
+<p local-id=3D"c3833cd4fc9f"><strong>Interaction :</strong> un clic sur un =
+cycle d=C3=A9plie ses =C3=A9nergies (premier cycle ouvert par d=C3=A9faut) =
+; un clic sur une =C3=A9nergie la met en =C3=A9vidence. Les liens entre col=
+onnes sont surlign=C3=A9s sur le chemin choisi.</p>
+</li>
+<li local-id=3D"179631d5e4cd">
+<p local-id=3D"b054fd3170b2"><strong>Total</strong> =3D =C3=A9lectricit=C3=
+=A9 (global usine + PAC) + gaz + chaleur biomasse, sans la chaleur produite=
+ par la PAC (d=C3=A9j=C3=A0 comprise dans son =C3=A9lectricit=C3=A9). Hypot=
+h=C3=A8se =C3=A0 valider.</p>
+</li>
+</ul>
+<h2 local-id=3D"a2d15a310d71" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-7.Points=C3=A0trancher">7. Points =C3=A0 trancher</h2>
+<div class=3D"table-wrap">
+<table data-table-width=3D"4000" data-layout=3D"default" data-local-id=3D"b=
+06ade912ccc" class=3D"confluenceTable">
+<tbody>
+<tr data-local-id=3D"a71437ddaeab">
+<th data-local-id=3D"33ca572d8a50" class=3D"confluenceTh">
+<p local-id=3D"a843c027c849">Sujet</p>
+</th>
+<th data-local-id=3D"4402c0ac25ce" class=3D"confluenceTh">
+<p local-id=3D"0faa078f1824">Question</p>
+</th>
+<th data-local-id=3D"c6f7b34f3720" class=3D"confluenceTh">
+<p local-id=3D"d89e8aac16ff">Avec qui</p>
+</th>
+</tr>
+<tr data-local-id=3D"b7816a080c3f">
+<td data-local-id=3D"85aace2ad878" class=3D"confluenceTd">
+<p local-id=3D"8403a564039b">Eau de forage</p>
+</td>
+<td data-local-id=3D"6d04375bbd01" class=3D"confluenceTd">
+<p local-id=3D"dad99e1df98b">Quel compteur et quel tag AVEVA ? L'eau rejet=
+=C3=A9e aux =C3=A9gouts mesure-t-elle bien un rejet ?</p>
+</td>
+<td data-local-id=3D"83995ca21645" class=3D"confluenceTd">
+<p local-id=3D"5b34ebae362a">Deyann</p>
+</td>
+</tr>
+<tr data-local-id=3D"03f171c2055c">
+<td data-local-id=3D"27fc300c52c6" class=3D"confluenceTd">
+<p local-id=3D"9e6f92fd7606">Sous-compteurs Rouen</p>
+</td>
+<td data-local-id=3D"586f236b82bb" class=3D"confluenceTd">
+<p local-id=3D"3f6541b02f84">Tags production, =C2=AB QG =C2=BB (que recouvr=
+e-t-il ?) et b=C3=A2timents administratifs</p>
+</td>
+<td data-local-id=3D"81896d505294" class=3D"confluenceTd">
+<p local-id=3D"f4de419a1d59">Deyann</p>
+</td>
+</tr>
+<tr data-local-id=3D"1dbdd3b8b821">
+<td data-local-id=3D"cf0c595e68f9" class=3D"confluenceTd">
+<p local-id=3D"705633b8a198">Gaz</p>
+</td>
+<td data-local-id=3D"2427c59bbf6a" class=3D"confluenceTd">
+<p local-id=3D"9b8badecd80d">Quel compteur, quelle unit=C3=A9 (kWh retenu),=
+ quel probl=C3=A8me avec ANOXE ?</p>
+</td>
+<td data-local-id=3D"a2e241240972" class=3D"confluenceTd">
+<p local-id=3D"0ef363e93947">Deyann, DE</p>
+</td>
+</tr>
+<tr data-local-id=3D"dfe1c5669f28">
+<td data-local-id=3D"a75bd113f2e8" class=3D"confluenceTd">
+<p local-id=3D"b9b6043f2520">Mod=C3=A8le de donn=C3=A9es</p>
+</td>
+<td data-local-id=3D"ce1053499739" class=3D"confluenceTd">
+<p local-id=3D"c21d6a85aa95">Les compteurs journaliers entrent-ils dans le =
+mod=C3=A8le du rapport actuel, sinon dashboard s=C3=A9par=C3=A9 ?</p>
+</td>
+<td data-local-id=3D"cfd7dd1cf122" class=3D"confluenceTd">
+<p local-id=3D"2ac4d1639652">Noura, Freddy</p>
+</td>
+</tr>
+<tr data-local-id=3D"cfeb9f33aa46">
+<td data-local-id=3D"aa145e4c4abb" class=3D"confluenceTd">
+<p local-id=3D"0a7e6c339c0b">Pas horaire</p>
+</td>
+<td data-local-id=3D"1f22ce32d2be" class=3D"confluenceTd">
+<p local-id=3D"60aaeebae4fb">Les compteurs horaires existent-ils c=C3=B4t=
+=C3=A9 AVEVA / DE ? La maquette g=C3=A9n=C3=A8re des valeurs horaires.</p>
+</td>
+<td data-local-id=3D"57614d605b3b" class=3D"confluenceTd">
+<p local-id=3D"361fa2ef7971">Freddy, Noura</p>
+</td>
+</tr>
+<tr data-local-id=3D"cd8b6d76e8f0">
+<td data-local-id=3D"a0f4162c1429" class=3D"confluenceTd">
+<p local-id=3D"0e8ea391abb5">Ratios =C2=AB par tonne =C2=BB</p>
+</td>
+<td data-local-id=3D"8b2b97725a08" class=3D"confluenceTd">
+<p local-id=3D"2daf0dcf">Sur l'histogramme : pour le ratio =C3=A0 la tonne,=
+ diviser chaque mesure par les tonnes de sa ligne (N1 ou N2) ; pour les mes=
+ures communes (PAC, silo, conditionnement), diviser par les tonnes de N1 + =
+N2. Confirmer le calcul agr=C3=A9g=C3=A9 : moyenne des jours (actuel) ou so=
+mme des kWh =C3=B7 somme des tonnes ? Case =C3=A0 cocher plut=C3=B4t que n=
+=C5=93uds =C2=AB =E2=80=A6 / T =C2=BB d=C3=A9doubl=C3=A9s : valid=C3=A9 ?</=
+p>
+</td>
+<td data-local-id=3D"abc3b3c73541" class=3D"confluenceTd">
+<p local-id=3D"3256b0015b9a">Sarah, Deyann</p>
+</td>
+</tr>
+<tr data-local-id=3D"e4489fc6c878">
+<td data-local-id=3D"dd633f05d752" class=3D"confluenceTd">
+<p local-id=3D"328d59ecc20b">Histogramme</p>
+</td>
+<td data-local-id=3D"95c659bce9c7" class=3D"confluenceTd">
+<p local-id=3D"6eba464af7c2">Production coch=C3=A9 avec Trempe, Germoir et =
+Touraille : afficher Production seule avec les noms list=C3=A9s, ou des bar=
+res empil=C3=A9es ?</p>
+</td>
+<td data-local-id=3D"15bc885e5d1b" class=3D"confluenceTd">
+<p local-id=3D"8fa494f37c8f">Sarah</p>
+</td>
+</tr>
+<tr data-local-id=3D"c601788d74f6">
+<td data-local-id=3D"b87ca75b8573" class=3D"confluenceTd">
+<p local-id=3D"42948d4561cb">Superposition</p>
+</td>
+<td data-local-id=3D"339c0f17c0d2" class=3D"confluenceTd">
+<p local-id=3D"ea15b9d8cdee">Plusieurs =C3=A9nergies de m=C3=AAme unit=C3=
+=A9 sur un m=C3=AAme graphique : valid=C3=A9 ou une seule =C3=A9nergie par =
+graphique ?</p>
+</td>
+<td data-local-id=3D"b9c180a0b87f" class=3D"confluenceTd">
+<p local-id=3D"5e9e5cf352aa">Sarah, Deyann</p>
+</td>
+</tr>
+<tr data-local-id=3D"7072aad1d037">
+<td data-local-id=3D"d14ac5563dd7" class=3D"confluenceTd">
+<p local-id=3D"01dda7ad8f89">Pareto</p>
+</td>
+<td data-local-id=3D"937d05ffb687" class=3D"confluenceTd">
+<p local-id=3D"8a17979aca32">Total hors chaleur PAC ; gaz et biomasse seule=
+ment sur la touraille ; silo, conditionnement, services g=C3=A9n=C3=A9raux =
+et PAC seulement pour =C2=AB Tout =C2=BB ; unit=C3=A9 du gaz et de la chale=
+ur (kWh retenu)</p>
+</td>
+<td data-local-id=3D"2610e75ee4bc" class=3D"confluenceTd">
+<p local-id=3D"7a78f4902482">Muriel, Deyann</p>
+</td>
+</tr>
+<tr data-local-id=3D"a2d7e849dc9f">
+<td data-local-id=3D"d1718c3604bf" class=3D"confluenceTd">
+<p local-id=3D"3229a5c7fd4c">Pr=C3=A9cision</p>
+</td>
+<td data-local-id=3D"9f0ffb3ba1c7" class=3D"confluenceTd">
+<p local-id=3D"c82feb1a5b3c">Seuil d'=C3=A9cart acceptable avec les compteu=
+rs AVEVA (CA-02)</p>
+</td>
+<td data-local-id=3D"ebc43c6a39df" class=3D"confluenceTd">
+<p local-id=3D"7aa29bfd2869">Deyann, DE</p>
+</td>
+</tr>
+<tr data-local-id=3D"689c36347d25">
+<td data-local-id=3D"0b5619a40093" class=3D"confluenceTd">
+<p local-id=3D"265c73c840d3">Vue par batch ou par cycle</p>
+</td>
+<td data-local-id=3D"e8cc209cc69e" class=3D"confluenceTd">
+<p local-id=3D"34f628e112a7">Demande de MS d'additionner et comparer les ba=
+tchs sur un m=C3=AAme graphique : reportable au Q1</p>
+</td>
+<td data-local-id=3D"75404584b97e" class=3D"confluenceTd">
+<p local-id=3D"fcada34b4af5">Sarah, Norman</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p local-id=3D"f40bfdc5357b">D=C3=A9j=C3=A0 tranch=C3=A9s (07/12) : p=C3=A9=
+riode glissante : oui ; indicateur par tonne : oui, via la case =C2=AB Rame=
+ner =C3=A0 la tonne =C2=BB ; pic, creux et donn=C3=A9es absentes rep=C3=A9r=
+=C3=A9s sur la courbe : non.</p>
+<h2 local-id=3D"9ed5171c63e7" id=3D"Specs-Dash=C3=89nergieparp=C3=A9riodeet=
+ongletsdudashboard-8.Prochaines=C3=A9tapes">8. Prochaines =C3=A9tapes</h2>
+<ul local-id=3D"837282e9b841">
+<li local-id=3D"b2c963d84afb">
+<p local-id=3D"ae06fbd768d2">Obtenir de Deyann les tags (sous-compteurs, ga=
+z, eau de forage).</p>
+</li>
+<li local-id=3D"586ead20383e">
+<p local-id=3D"b76803badde9">Relire la maquette avec Noura ; envoyer le doc=
+ument de Muriel (arborescence) ; valider l'ordre Par p=C3=A9riode, puis D=
+=C3=A9rives par batch et Pareto.</p>
+</li>
+<li local-id=3D"79c63c58eb98">
+<p local-id=3D"084f65530c36">Voir avec Noura si une livraison de Par p=C3=
+=A9riode fin d=C3=A9cembre / d=C3=A9but janvier est possible (6 j c=C3=B4t=
+=C3=A9 DA, attendu par Norman).</p>
+</li>
+<li local-id=3D"ef39200eae72">
+<p local-id=3D"e13d2e8be1a5">Suivre l'int=C3=A9gration du compteur g=C3=A9n=
+=C3=A9ral =C3=A9lectrique (DIRIS M70) par IDF, sans lequel la consommation =
+g=C3=A9n=C3=A9rale usine n'est pas r=C3=A9cup=C3=A9rable par p=C3=A9riode.<=
+/p>
+</li>
+<li local-id=3D"966a46c019ce">
+<p local-id=3D"08e20ad81809">D=C3=A9finir le KR du Dash =C3=89nergie par p=
+=C3=A9riode avec Norman.</p>
+</li>
+</ul>
+    </div>
+</body>
+</html>
+------=_Part_24_762565798.1797589698281
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Location: file:///C:/232144bb796c48766ff767de8a153c0477a280b03151cd48baac8378934c02bc
+
+iVBORw0KGgoAAAANSUhEUgAAAPoAAAD6CAMAAAC/MqoPAAADAFBMVEX19fXv7+98fHx1dXV9fX23
+t7eenp5wcHDn5+f09PTz8/Pd3d2SkpLY2Njt7e3Q0NCioqJycnKqqqq7u7uurq6CgoKGhobOzs7D
+w8PR0dGNjY3Hx8fj4+PGxsbS0tKoqKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAABYhwFnAAAGYklEQVR4Xu3ci3aaShQG4AEHhnghWrylMQ3v/1Knp0lXTdLURK0G
+jHBmD4wi2qR2LaEe/69RYe8R2VzTMMgYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAADAETDygcNwoqiSj/3C0jRf8rEj5nDLycd+xbHM3257BGwrH3mLZecjB2HmAwfx21u7
+UonykSMm8oG37dn8DxWz1v9KJ1z6XjvhH+PLfMTt24HZ7sRBPkG2mx9CSaU3ZpV5GLPltLGr9q3m
+Ryx/3OqJi2TgQjQ2M0q++THL1eLyT3rwvOJmM4liSi/lMNdqftGDz+etbKZIPB8owmy+Hg5KmYPi
+5LbgSuY/TS4daHP5/+8Gf8bj9ci4tLVeRul/CZR+ilD6KSqt9GJOYG8prfTyofRThNJPEUo/RSj9
+FKH08lSr1XyoIKWUTsUu0ivJFWvGzkqpvozS58+OXNnNZKQRMRY/bzYoRhmls+o5mzVHfUZ/kX+c
+MXZeylov5cJTbL6wcbVSM9ujRixLt+abV9SLufBUSun1SXXBQtao/DQnC8Zq8+rmlbdiSi9G/u8S
+VyLTXcYxL9cjSr75MduqxeM1PdgQXjZDtpofse1arsxmzzk7c3pNnl/nu5ofrx21uFadixavWzt6
+7u1ofrT2rGXP5n+olPP63wGlH9hyr66fTjGn9WJKN/cqZlnQTOUDB2HG+3QPLqj0HaeWQzjdTuEA
+AAAAAAAAAAAAcBzsnZcf/XyAbcTEu194kfx1/CrgvGdQrw7L4tyMshHXCzlvztcpp7Xk/EP0uo74
+TfKUTNGfiwW9pKPvyDcTnSm99BdL+bhSSXdph4wZdYNz/nG8aqk/LysTq0bvfeNFcqHjvm507mZy
+4NKsi7rZy0SMYMHD5jSTihkPuXxeR9hnoie56OihP9B/UC8PfcZG3SRks4mcDfvFDnn9PtP0bZM9
+btd1aLOqUG82O71QoiKrrW2VUv1gKLeK+GkTxR+oBhS7FrG4phgNtCniCSHqVZmlAdNhPlm/V67i
+dOrq1u4kU2mz7EbfaAnRcpIkTaWt2/nqpyFDqotKW1/uSRsliYGg600Gfcr68pb66hjVd0mky0tF
+DH2T9Sr16taqtcYi21hOtJLejM/Y7dlrMmANW+etoZwNb9g978pVxy6nbWEvKD1tiY6xYJ9pg9Fv
+JGOXttPIXW/YjNN9zwbVr4T1UFjJDf/etC56uSuZYWyILu00+hZp3ShJ3DJaLB57yZY+o3tsX9Qy
+yUbYa7qiVqnac6fbGdczkW9d0Wn9WPUGCiu0E8hpR8PxMJKzMa3fjG/kG9j35tfxpENvcYbj24td
+m6SpJrpxwVGtvkc9FtzE45dkyUyjx/GXkU6kui/jGzpG6SpWjZJERKtgQst39Rk2z89IEnmZ2KG9
+SHt1KoI9/vu40ekjuBnffm+p4xOZtZ+S7o80z2q+f6YPNozjmNPVRDoS3q42lIw7dsl68vmXai3h
+f0gvSO64hOk9dNqDjUjaKE28soH8l26Xip3sXeqrIxqqLB2h6QxEJrUdUdx0wJcP3qSX1UEhGaCI
+nilqpPfOnGuTddQBQifVx4hVPyvxcVA1fJXUve98eqomMfbJrqgTm56xVRe9NNGxma0OxOlabxtC
+bUOvtIgCWiarSNIgm9odOc9k+FzVSH3j1K5IA6qj3NZq+mere+zIGow3NuJXqiH+vhqf3s70Ekz3
+8280rr/m6ku45LSxCz1j+mCQJmxjY3/q60VzKTzXE71MpCcaRkN8zKQ6KtLJRER/IAc+JG/w6ena
+lC+WuHKv6GjrqQGfptp2HE9k1rroU+00qh9y+vrsqEZZm0o3BG9UB/RWYbs9mpZPnS4995NcmpXK
+IJm+/BGe417TO+ionm20TqRni6T+0UVfnmRksV+j6fM0ustE7uqhHVrfMqnAkxEvyERao4dgWv+h
+JpV4oHWw6N8/3/fl8emRBmpyGsPuJI6n2S/miEY//cwoMS+SmfJ9+mHUmVau9dAJlw9Teap3jODp
+LGl5E02DOzk1K34I7ukwKrWmcUDfhNDQB0bdSCdYHGS+NKEQl/qgsLfdv8i+4/1fZGmvODxz8HT2
+FIf5cLmKKb0tT6Yxp9+LAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgGP8B
+yRGeCga4g7QAAAAASUVORK5CYII=
+------=_Part_24_762565798.1797589698281
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Location: file:///C:/1a3fbdb5a6f321273183ef25f693d3e579fdceb82fe8536d06015840fb2eda30
+
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAA3NCSVQICAjb4U/gAAAAFVBMVEX/
+//9wcHBwcHBwcHBwcHBwcHBwcHA3RenHAAAAB3RSTlMAZoiZzN3/SzZomQAAAAlwSFlzAAALEgAA
+CxIB0t1+/AAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTNui8sowAAAAUdEVYdENy
+ZWF0aW9uIFRpbWUANi8xLzEzOKlF0AAAACFJREFUCJljYCATsCgwqIAZTMnMyRAhsTABCIMxkVxT
+GQCLcwHyUKXpLgAAAABJRU5ErkJggg==
+------=_Part_24_762565798.1797589698281
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Location: file:///C:/2f9607b5aa1d53cc3aded289fbc9d1a1fb52b6ec9aeedfea65bda35e71dc1327
+
+iVBORw0KGgoAAAANSUhEUgAAAPoAAAD6CAMAAAC/MqoPAAADAFBMVEX19fXv7+98fHx1dXV9fX23
+t7eenp5wcHDn5+f09PTz8/Pd3d2SkpLY2Njt7e3Q0NCioqJycnKqqqq7u7uurq6CgoKGhobOzs7D
+w8PR0dGNjY3Hx8fj4+PGxsbS0tKoqKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAABYhwFnAAAGI0lEQVR4Xu3cDXeaOhgH8AhIqArVoZYe7cb3/1K3W7tb+zbrS7Vo
+lZsnKMRoe9eeI8z5/51pw5NI85QEuhJlDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAA4ACU9MB+OMulqcfesDCMFz12wByr7Oixtzhl47fbHgC7rEfeU7b1yF4YemAvfnu0
+S+ZSjxwwrgfe98Hmn5TPUf8jHXHqH5qEn2Yt9IgX2JHRbMWRXkG2m+9DQam7E3M6i9li7O7Kfav5
+AdPPW2f8PCmcc3ezRtKbHzItF8/6ui6emp5ak8gn9UJOc436j3VxcNpQa/Jk6YE8TKZZOSqkB/nR
+RrCp/KfJoxOtVv/3DvgTK842hoUd9SJS/0Mg9WOE1I9RYanncwF7T2GpFw+pHyOkfoyQ+jFC6scI
+qRenUqnooZwUkjolO1/dSTbLE3ZSSPZFpD4dOOJg15MNd8lYPNhskI8iUmeVUzap9wNGf5F/nDB2
+WshRL+TGU2y8sGHFrBrNvhuL1MvTzTvq+dx4KiT12qgyZzPmms/GaM5YdVrZvPOWT+r50P8uccGV
+5TKO0ck2JL35IdvKxbeq66LLfbWGbDU/YNu5XBj1M+fkxDmrW/ox39X8cO3IxSvXLN6wauUdK/d2
+ND9YH8zlg80/qZDr+p8Bqe/Z4kNLP518Luv5pG58KJlFTp3SA3thxB9ZHpxT6jsuLftwvIvCAQAA
+AAAAAAAAAOBvYas3KLn2URfh5mYqe4PdxR1j/ngoSmWDseVcjXi1R8bosa5yXBH2Ri9ZJJQ7uUz2
+Fd6YE/qy2vwfW81EIGTsRuzYmm7smTd69CXoR+JxLkPEi+yIdXoW9WbI7FlJeQvh27LU72rPzRu6
+I9F5qM3L47PbLFKKuDVpPylVMbMmFfGcRdZZJ+bBd3XzEy5ZqTIzlpTFZRoMruWX++531m+nUWZH
+I8YeGtG4ciKOyIhb86zudzk0cExa0WavbpbISDqe0iq5Fobq0ki4aiKFXdmAYt94zL9RjApNivic
+81pF1FLBcFhIstcy+bokUKHBmxQlb/V95Ru/s7jZXJdkd5uy7x7/Ip6/8FJIi1YEP42sW6tceqV8
+N70spRFa4kbSKrNdrVRbhhIJxc7N1RvyRa/qNJxCMQJ54AW0WsbnF94FF5EO73iuTElUdU39p0bC
+NNahPSs1LZrHdkuWszhfLcypVNuU9arvVX7BzniX2nHbEd88jSQ27+xNaJK80E9l/ZOREfa6OlBp
+VXXQareGNSVy0+atxq90RdDMPJNfjWVv2FuOGRvXroZX4gXsof5zOGrRS5ze8Pr8/XfzjuhJGRaG
+/HZbtyOTIRq2WwP67J9V35/bd52nejJF2i/Dq2gjoqVuW3pHksjLyJ7Z89XKTomzx++PGws/oqvh
+9UNjvN6cNJ+SJZDUK9mz59WD9eI4tuiOIs3I6/VAecclSYq3rMPOxPNOl3dLNlO2r4LrZdLUv281
+6WBnEY2dzCFlwK8j9LIuV6q2I5K3KoTiYdXlUFufFJICRdYDjhqpgzuTxfQBz74ZrCVPHRsDPv3A
+C+pS1p1aTPMjFI+vtimveUkkoRz1ZonThYy90kGKXtXIuklWtTtyqtRYU5kjTUO5sIAKck5u3W3+
+580lspUH/TLVL3eHfS0m5uO6JKv4qjv+vF5azcAfs4VV2oioqQejksyTBVPf80tNJdK8d0vuva9U
+eTLiKREedD3/Ll0IKGZJ8K94Xo7F2c0Qc7xGBZoPjV7TcXx1rjge5R4qD6nSLS/kpFANvXsv6ZSi
+QacEHjhe55USG9HHX4SsOm4O6mPZI+47nuijEmFq6v3zQJxNxLD8uRwPxjQl0shtbWbPyjdKVeSL
+iB8pkUb/PhrXfqW7E1dfOuXMg7vBXSB+GXqkQlXso9cexfFY/XCOZf85VDYTYbi4N1xDP+rMOE+6
+HIb0LzFjLnUgjh6q4rC77JGC3mv8k926rzRlG+M4GlpqJHc0dffh3V9k31LSA3tjdJ9OnmL1DFyw
+/FJvigkZW/SrPQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7N9/7ZSamNjs
+IfsAAAAASUVORK5CYII=
+------=_Part_24_762565798.1797589698281--
