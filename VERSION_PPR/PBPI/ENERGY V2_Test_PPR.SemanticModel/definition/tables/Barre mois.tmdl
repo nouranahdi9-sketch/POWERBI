@@ -1,0 +1,34 @@
+table 'Barre mois'
+	lineageTag: 8eb3bd9e-feb2-57e0-99b8-a089998da300
+
+	column Barre
+		dataType: string
+		lineageTag: 4a20f352-599b-5340-b651-9257067af299
+		summarizeBy: none
+		sourceColumn: [Barre]
+		sortByColumn: Ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9a04b5f6-3c12-5866-a564-8845d42d6e5d
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Barre mois' = calculated
+		mode: import
+		source =
+				// 2e niveau de l'axe de l'histogramme : la barre de l'annee precedente puis celle de l'annee courante
+				DATATABLE(
+				    "Barre", STRING, "Ordre", INTEGER,
+				    {{"N-1", 1}, {"N", 2}}
+				)
+
+	annotation PBI_Id = 9a19c4399033583a85b9ea245a40a52a

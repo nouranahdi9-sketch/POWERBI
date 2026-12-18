@@ -30,6 +30,22 @@
               "nativeQueryRef": "Mois court",
               "active": true,
               "displayName": "Mois"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Barre mois"
+                    }
+                  },
+                  "Property": "Barre"
+                }
+              },
+              "queryRef": "Barre mois.Barre",
+              "nativeQueryRef": "Barre",
+              "active": true,
+              "displayName": "Barre"
             }
           ]
         },
@@ -43,27 +59,12 @@
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Mois - Annee precedente"
+                  "Property": "Mois - Valeur"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Mois - Annee precedente",
-              "nativeQueryRef": "Mois - Annee precedente",
-              "displayName": "Année précédente"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Mois - Annee courante"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Mois - Annee courante",
-              "nativeQueryRef": "Mois - Annee courante",
-              "displayName": "Année courante"
+              "queryRef": "fact_utilities_hourly.Mois - Valeur",
+              "nativeQueryRef": "Mois - Valeur",
+              "displayName": "Consommation"
             }
           ]
         },
@@ -96,27 +97,12 @@
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Infobulle mois"
+                  "Property": "Infobulle barre"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Infobulle mois",
-              "nativeQueryRef": "Infobulle mois",
+              "queryRef": "fact_utilities_hourly.Infobulle barre",
+              "nativeQueryRef": "Infobulle barre",
               "displayName": "Détail"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Infobulle mois N-1"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Infobulle mois N-1",
-              "nativeQueryRef": "Infobulle mois N-1",
-              "displayName": "N-1"
             }
           ]
         }
@@ -154,7 +140,7 @@
                           "Entity": "fact_utilities_hourly"
                         }
                       },
-                      "Property": "Mois - Couleur courante"
+                      "Property": "Mois - Couleur"
                     }
                   }
                 }
@@ -169,37 +155,7 @@
                 }
               }
             ],
-            "metadata": "fact_utilities_hourly.Mois - Annee courante"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fact_utilities_hourly"
-                        }
-                      },
-                      "Property": "Mois - Couleur precedente"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "fact_utilities_hourly.Mois - Annee precedente"
+            "metadata": "fact_utilities_hourly.Mois - Valeur"
           }
         },
         {
@@ -307,6 +263,13 @@
         {
           "properties": {
             "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "concatenateLabels": {
               "expr": {
                 "Literal": {
                   "Value": "false"

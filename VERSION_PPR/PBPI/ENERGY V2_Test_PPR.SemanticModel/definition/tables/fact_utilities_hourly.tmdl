@@ -268,6 +268,34 @@ table fact_utilities_hourly
 			    )
 		lineageTag: 387aba99-99e5-5c32-8c95-84cd56588510
 
+	measure 'Mois - Valeur' =
+			// Barre du mois : N = annee courante, N-1 = meme mois un an plus tot (axe : mois > 'Barre mois')
+			SWITCH(
+			    SELECTEDVALUE('Barre mois'[Barre]),
+			    "N", [Mois - Annee courante],
+			    "N-1", [Mois - Annee precedente]
+			)
+		formatString: #,0
+		lineageTag: 0c67e893-c332-57db-abe0-a3a4855f9228
+
+	measure 'Mois - Couleur' =
+			// Couleur de chaque barre : bleu / jaune pour N, bleu clair / jaune clair pour N-1
+			SWITCH(
+			    SELECTEDVALUE('Barre mois'[Barre]),
+			    "N", [Mois - Couleur courante],
+			    "N-1", [Mois - Couleur precedente]
+			)
+		lineageTag: 9870da90-2919-5d34-93b9-a69a35693e08
+
+	measure 'Infobulle barre' =
+			// Infobulle de la barre survolee
+			SWITCH(
+			    SELECTEDVALUE('Barre mois'[Barre]),
+			    "N", [Infobulle mois],
+			    "N-1", [Infobulle mois N-1]
+			)
+		lineageTag: bf86039b-a669-53dd-bd01-15f1278dbb6e
+
 	measure Rappel =
 			// Sous le titre de l'histogramme : « Affiche : X », « Parent affiche : X » ou « A  +  B ».
 			// Energie en prefixe quand la selection melange plusieurs energies.
