@@ -1,0 +1,140 @@
+table fact_weather_hourly
+	lineageTag: 35a204df-f8f4-4bc8-a34e-2b0096d373d3
+
+	measure Temperature =
+			// Temperature exterieure en degres C (prevision meteo) de la ligne choisie, sur la periode de la courbe.
+			// Au pas horaire : la valeur de l'heure ; au pas journalier : la moyenne du jour.
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR Lignes = VALUES(Ligne[production_line])
+			RETURN
+			    IF(
+			        ISFILTERED(fact_utilities_hourly[hour_local]),
+			        CALCULATE(
+			            AVERAGE(fact_weather_hourly[temperature]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            TREATAS(Lignes, fact_weather_hourly[production_line]),
+			            TREATAS(FILTERS(fact_utilities_hourly[hour_local]), fact_weather_hourly[hour_local])
+			        ),
+			        CALCULATE(
+			            AVERAGE(fact_weather_hourly[temperature]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            TREATAS(Lignes, fact_weather_hourly[production_line])
+			        )
+			    )
+		formatString: 0.0
+		lineageTag: 96e4daf8-b2cd-4ff5-a7c4-6d90ede619e3
+
+	measure Humidite =
+			// Humidite de l'air en % (prevision meteo) de la ligne choisie, sur la periode de la courbe.
+			// Au pas horaire : la valeur de l'heure ; au pas journalier : la moyenne du jour.
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR Lignes = VALUES(Ligne[production_line])
+			RETURN
+			    IF(
+			        ISFILTERED(fact_utilities_hourly[hour_local]),
+			        CALCULATE(
+			            AVERAGE(fact_weather_hourly[humidity]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            TREATAS(Lignes, fact_weather_hourly[production_line]),
+			            TREATAS(FILTERS(fact_utilities_hourly[hour_local]), fact_weather_hourly[hour_local])
+			        ),
+			        CALCULATE(
+			            AVERAGE(fact_weather_hourly[humidity]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            TREATAS(Lignes, fact_weather_hourly[production_line])
+			        )
+			    )
+		formatString: 0
+		lineageTag: b6a91ba3-1f69-40f1-be50-527c06292576
+
+	measure 'Temperature affichee' =
+			// Seulement si « Temperature exterieure (T°) » est cochee sous la courbe
+			IF(ISFILTERED(Meteo[Meteo]) && 1 IN VALUES(Meteo[Ordre]), [Temperature])
+		formatString: 0.0
+		lineageTag: f564272f-f918-43c9-9b11-0fb48536c03d
+
+	measure 'Humidite affichee' =
+			// Seulement si « Humidite de l'air (%) » est cochee sous la courbe
+			IF(ISFILTERED(Meteo[Meteo]) && 2 IN VALUES(Meteo[Ordre]), [Humidite])
+		formatString: 0
+		lineageTag: fc7cdc14-27d4-4cdf-8cee-5eacb054e69f
+
+	measure 'Infobulle meteo' =
+			// Infobulle de la courbe : temperature et humidite, si elles sont cochees
+			VAR T = [Temperature affichee]
+			VAR H = [Humidite affichee]
+			VAR TxtT = IF(NOT ISBLANK(T), "Température : " & FORMAT(T, "0.0") & " °C")
+			VAR TxtH = IF(NOT ISBLANK(H), "Humidité : " & FORMAT(H, "0") & " %")
+			RETURN
+			    IF(NOT ISBLANK(TxtT) && NOT ISBLANK(TxtH), TxtT & "   ·   " & TxtH, TxtT & TxtH)
+		lineageTag: ae4677e8-6a23-4a70-926a-0f25ba5778b9
+
+	column production_line
+		dataType: string
+		isHidden
+		lineageTag: f9e37366-3d9e-471b-89b7-e096b7f1988e
+		summarizeBy: none
+		sourceColumn: production_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_local
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e555d82f-06c7-4bec-8a54-eb464c951d5f
+		summarizeBy: none
+		sourceColumn: hour_local
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_local
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: d2e3fed9-fb74-41ce-842a-228a3d9066ff
+		summarizeBy: none
+		sourceColumn: date_local
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column temperature
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 09a213d4-7f91-4cf5-b5cc-ef1cc7425688
+		summarizeBy: none
+		sourceColumn: temperature
+
+		annotation SummarizationSetBy = Automatic
+
+	column humidity
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: a285a69d-d228-4d24-92f0-0c071bedabe9
+		summarizeBy: none
+		sourceColumn: humidity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_weather_hourly = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    fact_weather_hourly_Table = energy_Schema{[Name="fact_weather_hourly",Kind="Table"]}[Data],
+				    #"Colonnes conservees" = Table.SelectColumns(fact_weather_hourly_Table, {"production_line", "hour_local", "date_local", "temperature", "humidity"})
+				in
+				    #"Colonnes conservees"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

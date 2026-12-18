@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "14325126b6d417ac3786",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "23a411f0a787f8aad1fe",
   "position": {
-    "x": 20,
-    "y": 540,
-    "z": 14,
-    "height": 75,
-    "width": 1240,
-    "tabOrder": 14
+    "x": 1020,
+    "y": 576,
+    "z": 27,
+    "height": 26,
+    "width": 240,
+    "tabOrder": 27
   },
   "visual": {
     "visualType": "multiRowCard",
@@ -17,35 +17,17 @@
           "projections": [
             {
               "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_indicator"
-                    }
-                  },
-                  "Property": "Libelle ligne"
-                }
-              },
-              "queryRef": "dim_indicator.Libelle ligne",
-              "nativeQueryRef": "Libelle ligne",
-              "active": true,
-              "displayName": "Indicateur"
-            },
-            {
-              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Total periode texte"
+                  "Property": "Nom courbe 5"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Total periode texte",
-              "nativeQueryRef": "Total periode texte",
-              "active": false,
-              "displayName": "Total"
+              "queryRef": "fact_utilities_hourly.Nom courbe 5",
+              "nativeQueryRef": "Nom courbe 5"
             }
           ]
         }
@@ -53,50 +35,6 @@
     },
     "objects": {
       "dataLabels": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#111827'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "cardTitle": [
         {
           "properties": {
             "fontSize": {
@@ -111,9 +49,29 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7280'"
+                      "Value": "'#DB2777'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -46,7 +46,7 @@ table fact_utilities_hourly
 		lineageTag: e1087344-cc49-41d8-8e60-22ac74ce3487
 
 	measure 'Selection valide' =
-			// 1 si au moins un indicateur est coche et si tous ont la meme unite
+			// 1 si au moins un indicateur est coche, 5 au maximum, tous de la meme unite
 			VAR Selection =
 			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
 			VAR Hauts =
@@ -57,7 +57,7 @@ table fact_utilities_hourly
 			VAR Unites =
 			    FILTER(DISTINCT(SELECTCOLUMNS(Hauts, "u", dim_indicator[unit])), NOT ISBLANK([u]) && [u] <> "")
 			RETURN
-			    IF([Indicateurs coches] = 1 && COUNTROWS(Unites) = 1, 1, 0)
+			    IF([Indicateurs coches] = 1 && COUNTROWS(Unites) = 1 && COUNTROWS(Hauts) <= 5, 1, 0)
 		formatString: 0
 		isHidden
 		lineageTag: 21068572-e9d3-4d69-b6e9-1e34abae597c
@@ -68,11 +68,387 @@ table fact_utilities_hourly
 			    [Indicateurs coches] = 0,
 			    "Aucun indicateur sélectionné. Ouvrir la liste « Indicateurs » pour en cocher.",
 			    IF(
-			        [Selection valide] = 0,
-			        "Une seule unité à la fois (" & [Unites choisies] & ") : décocher la sélection pour changer d'unité."
+			        [Nb indicateurs choisis] > 5,
+			        "5 indicateurs au maximum (" & [Nb indicateurs choisis] & " cochés) : décocher la sélection pour en choisir d'autres.",
+			        IF(
+			            [Selection valide] = 0,
+			            "Une seule unité à la fois (" & [Unites choisies] & ") : décocher la sélection pour changer d'unité."
+			        )
 			    )
 			)
 		lineageTag: 8e61ec7f-c349-45f1-8428-31c5ef0dcc89
+
+	measure 'Nb indicateurs choisis' =
+			// Nombre d'indicateurs coches (un parent coche avec ses enfants compte pour 1)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			RETURN
+			    IF([Indicateurs coches] = 1, COUNTROWS(Hauts), 0)
+		formatString: 0
+		isHidden
+		lineageTag: 378d6d73-7afa-4cf0-81aa-746e485e57d4
+
+	measure 'Code courbe 1' =
+			// Code du 1e indicateur coche, dans l'ordre de l'arbre (vide s'il y en a moins de 1)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Premiers = TOPN(1, Hauts, dim_indicator[display_order], ASC)
+			RETURN
+			    IF(COUNTROWS(Hauts) >= 1, MAXX(TOPN(1, Premiers, dim_indicator[display_order], DESC), dim_indicator[indicator_code]))
+		isHidden
+		lineageTag: 50b37d8d-390b-47d1-844d-60111e89323b
+
+	measure 'Courbe 1' =
+			// Courbe du 1e indicateur coche (couleur bleu), sur la periode choisie.
+			// Pas de donnee = pas de valeur : la courbe est coupee, jamais ramenee a 0.
+			VAR Code = [Code courbe 1]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        CALCULATE(
+			            SUM(fact_utilities_hourly[value]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            dim_indicator[indicator_code] = Code
+			        )
+			    )
+		formatString: #,0
+		lineageTag: e90ca97a-f201-4cc1-bae6-8dcda88e1c11
+
+	measure 'Nom courbe 1' =
+			// Nom du 1e indicateur coche, pour sa carte au-dessus de la courbe
+			VAR Code = [Code courbe 1]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        "●  " & CALCULATE(MAX(dim_indicator[Libelle ligne]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			    )
+		lineageTag: 85396537-1d7b-48b6-8bb7-ad92342d9ebc
+
+	measure 'Total courbe 1' =
+			// Total du 1e indicateur coche sur la periode (jours manquants ignores), avec son unite
+			VAR Code = [Code courbe 1]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR v =
+			    CALCULATE(
+			        SUM(fact_utilities_hourly[value]),
+			        DATESBETWEEN(dim_calendar[day_date], D, F),
+			        dim_indicator[indicator_code] = Code
+			    )
+			VAR u = CALCULATE(MAX(dim_indicator[unit]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        IF(ISBLANK(v), "Donnée manquante", FORMAT(v, "#,0") & " " & u)
+			    )
+		lineageTag: a9362754-0345-4069-bfc9-fa87ff47e750
+
+	measure 'Code courbe 2' =
+			// Code du 2e indicateur coche, dans l'ordre de l'arbre (vide s'il y en a moins de 2)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Premiers = TOPN(2, Hauts, dim_indicator[display_order], ASC)
+			RETURN
+			    IF(COUNTROWS(Hauts) >= 2, MAXX(TOPN(1, Premiers, dim_indicator[display_order], DESC), dim_indicator[indicator_code]))
+		isHidden
+		lineageTag: 0f185cb7-92e3-417f-9b09-73e03f462c1a
+
+	measure 'Courbe 2' =
+			// Courbe du 2e indicateur coche (couleur or), sur la periode choisie.
+			// Pas de donnee = pas de valeur : la courbe est coupee, jamais ramenee a 0.
+			VAR Code = [Code courbe 2]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        CALCULATE(
+			            SUM(fact_utilities_hourly[value]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            dim_indicator[indicator_code] = Code
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 81036e8c-80f7-44b9-9803-42b18d27b996
+
+	measure 'Nom courbe 2' =
+			// Nom du 2e indicateur coche, pour sa carte au-dessus de la courbe
+			VAR Code = [Code courbe 2]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        "●  " & CALCULATE(MAX(dim_indicator[Libelle ligne]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			    )
+		lineageTag: 7e198d72-7c9b-488b-b639-52f52f214c51
+
+	measure 'Total courbe 2' =
+			// Total du 2e indicateur coche sur la periode (jours manquants ignores), avec son unite
+			VAR Code = [Code courbe 2]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR v =
+			    CALCULATE(
+			        SUM(fact_utilities_hourly[value]),
+			        DATESBETWEEN(dim_calendar[day_date], D, F),
+			        dim_indicator[indicator_code] = Code
+			    )
+			VAR u = CALCULATE(MAX(dim_indicator[unit]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        IF(ISBLANK(v), "Donnée manquante", FORMAT(v, "#,0") & " " & u)
+			    )
+		lineageTag: 9a088005-856d-46ce-acfd-f50aafb4fd4a
+
+	measure 'Code courbe 3' =
+			// Code du 3e indicateur coche, dans l'ordre de l'arbre (vide s'il y en a moins de 3)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Premiers = TOPN(3, Hauts, dim_indicator[display_order], ASC)
+			RETURN
+			    IF(COUNTROWS(Hauts) >= 3, MAXX(TOPN(1, Premiers, dim_indicator[display_order], DESC), dim_indicator[indicator_code]))
+		isHidden
+		lineageTag: b695b5cd-a7cf-4ec5-bafd-7433745325d8
+
+	measure 'Courbe 3' =
+			// Courbe du 3e indicateur coche (couleur vert), sur la periode choisie.
+			// Pas de donnee = pas de valeur : la courbe est coupee, jamais ramenee a 0.
+			VAR Code = [Code courbe 3]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        CALCULATE(
+			            SUM(fact_utilities_hourly[value]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            dim_indicator[indicator_code] = Code
+			        )
+			    )
+		formatString: #,0
+		lineageTag: b43ef3c0-8376-462c-a78c-cc330d52430e
+
+	measure 'Nom courbe 3' =
+			// Nom du 3e indicateur coche, pour sa carte au-dessus de la courbe
+			VAR Code = [Code courbe 3]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        "●  " & CALCULATE(MAX(dim_indicator[Libelle ligne]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			    )
+		lineageTag: c10a16a6-709c-4f10-bf9e-67338013e643
+
+	measure 'Total courbe 3' =
+			// Total du 3e indicateur coche sur la periode (jours manquants ignores), avec son unite
+			VAR Code = [Code courbe 3]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR v =
+			    CALCULATE(
+			        SUM(fact_utilities_hourly[value]),
+			        DATESBETWEEN(dim_calendar[day_date], D, F),
+			        dim_indicator[indicator_code] = Code
+			    )
+			VAR u = CALCULATE(MAX(dim_indicator[unit]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        IF(ISBLANK(v), "Donnée manquante", FORMAT(v, "#,0") & " " & u)
+			    )
+		lineageTag: c5c3ade0-ef7b-4247-aa34-2d41b279ba44
+
+	measure 'Code courbe 4' =
+			// Code du 4e indicateur coche, dans l'ordre de l'arbre (vide s'il y en a moins de 4)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Premiers = TOPN(4, Hauts, dim_indicator[display_order], ASC)
+			RETURN
+			    IF(COUNTROWS(Hauts) >= 4, MAXX(TOPN(1, Premiers, dim_indicator[display_order], DESC), dim_indicator[indicator_code]))
+		isHidden
+		lineageTag: 589a374c-33c4-42d3-8879-ce7459ba9ea9
+
+	measure 'Courbe 4' =
+			// Courbe du 4e indicateur coche (couleur violet), sur la periode choisie.
+			// Pas de donnee = pas de valeur : la courbe est coupee, jamais ramenee a 0.
+			VAR Code = [Code courbe 4]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        CALCULATE(
+			            SUM(fact_utilities_hourly[value]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            dim_indicator[indicator_code] = Code
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 665ef108-b2d5-494f-b496-ebdcdfe395a2
+
+	measure 'Nom courbe 4' =
+			// Nom du 4e indicateur coche, pour sa carte au-dessus de la courbe
+			VAR Code = [Code courbe 4]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        "●  " & CALCULATE(MAX(dim_indicator[Libelle ligne]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			    )
+		lineageTag: 05471593-4c14-45e5-b571-53bd0e21670d
+
+	measure 'Total courbe 4' =
+			// Total du 4e indicateur coche sur la periode (jours manquants ignores), avec son unite
+			VAR Code = [Code courbe 4]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR v =
+			    CALCULATE(
+			        SUM(fact_utilities_hourly[value]),
+			        DATESBETWEEN(dim_calendar[day_date], D, F),
+			        dim_indicator[indicator_code] = Code
+			    )
+			VAR u = CALCULATE(MAX(dim_indicator[unit]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        IF(ISBLANK(v), "Donnée manquante", FORMAT(v, "#,0") & " " & u)
+			    )
+		lineageTag: 68eb9228-a872-4a16-89f3-bb0f6a813b65
+
+	measure 'Code courbe 5' =
+			// Code du 5e indicateur coche, dans l'ordre de l'arbre (vide s'il y en a moins de 5)
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR Hauts =
+			    FILTER(
+			        CALCULATETABLE(dim_indicator, ALLSELECTED(dim_indicator)),
+			        NOT (dim_indicator[parent_code] IN Selection)
+			    )
+			VAR Premiers = TOPN(5, Hauts, dim_indicator[display_order], ASC)
+			RETURN
+			    IF(COUNTROWS(Hauts) >= 5, MAXX(TOPN(1, Premiers, dim_indicator[display_order], DESC), dim_indicator[indicator_code]))
+		isHidden
+		lineageTag: 4253efae-71f2-4468-918a-8610cf3f9513
+
+	measure 'Courbe 5' =
+			// Courbe du 5e indicateur coche (couleur rose), sur la periode choisie.
+			// Pas de donnee = pas de valeur : la courbe est coupee, jamais ramenee a 0.
+			VAR Code = [Code courbe 5]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        CALCULATE(
+			            SUM(fact_utilities_hourly[value]),
+			            KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], D, F)),
+			            dim_indicator[indicator_code] = Code
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 3dcc4639-ad78-48d0-a4d4-f26dc5ec23ca
+
+	measure 'Nom courbe 5' =
+			// Nom du 5e indicateur coche, pour sa carte au-dessus de la courbe
+			VAR Code = [Code courbe 5]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        "●  " & CALCULATE(MAX(dim_indicator[Libelle ligne]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			    )
+		lineageTag: dd1e9327-21e6-4cf0-8e6b-faffd014ab68
+
+	measure 'Total courbe 5' =
+			// Total du 5e indicateur coche sur la periode (jours manquants ignores), avec son unite
+			VAR Code = [Code courbe 5]
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR v =
+			    CALCULATE(
+			        SUM(fact_utilities_hourly[value]),
+			        DATESBETWEEN(dim_calendar[day_date], D, F),
+			        dim_indicator[indicator_code] = Code
+			    )
+			VAR u = CALCULATE(MAX(dim_indicator[unit]), REMOVEFILTERS(dim_indicator), dim_indicator[indicator_code] = Code)
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code),
+			        IF(ISBLANK(v), "Donnée manquante", FORMAT(v, "#,0") & " " & u)
+			    )
+		lineageTag: 7a1b0088-8fdb-4e97-823d-f5ae6a8760f7
+
+	measure 'Infobulle date' =
+			// Infobulle de la courbe : jour survole (et heure en pas horaire)
+			IF(
+			    ISFILTERED(fact_utilities_hourly[hour_local]),
+			    VAR h = MINX(FILTERS(fact_utilities_hourly[hour_local]), fact_utilities_hourly[hour_local])
+			    RETURN FORMAT(h, "dddd dd/mm/yyyy") & " · " & FORMAT(h, "HH") & ":00",
+			    FORMAT(MIN(dim_calendar[day_date]), "dddd dd/mm/yyyy")
+			)
+		lineageTag: 9d0c2083-0baf-4cdf-bcc9-a2a8d6368c69
+
+	measure 'Infobulle valeur' =
+			// Infobulle de la courbe : valeur et unite de chaque indicateur coche au point survole
+			VAR Code = SELECTEDVALUE(dim_indicator[indicator_code])
+			VAR Parent = SELECTEDVALUE(dim_indicator[parent_code])
+			VAR Selection =
+			    CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator))
+			VAR v = [Valeur periode]
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Code) && NOT (Parent IN Selection),
+			        IF(ISBLANK(v), "Donnée manquante", FORMAT(v, "#,0") & " " & SELECTEDVALUE(dim_indicator[unit]))
+			    )
+		lineageTag: 58a1349f-775c-4710-bae5-810a17d3ea99
+
+	measure 'Infobulle variation' =
+			// Infobulle de la courbe : variation par rapport a la veille,
+			// quand un seul indicateur est affiche au pas journalier
+			VAR Code = [Code courbe 1]
+			VAR d = MIN(dim_calendar[day_date])
+			VAR Jour =
+			    CALCULATE(SUM(fact_utilities_hourly[value]), dim_indicator[indicator_code] = Code)
+			VAR Veille =
+			    CALCULATE(
+			        SUM(fact_utilities_hourly[value]),
+			        REMOVEFILTERS(dim_calendar),
+			        dim_calendar[day_date] = d - 1,
+			        dim_indicator[indicator_code] = Code
+			    )
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && [Nb indicateurs choisis] = 1
+			            && NOT ISFILTERED(fact_utilities_hourly[hour_local]) && HASONEVALUE(dim_calendar[day_date])
+			            && NOT ISBLANK(Jour) && NOT ISBLANK(Veille) && Veille <> 0,
+			        FORMAT(DIVIDE(Jour - Veille, Veille), "+0.0 %;-0.0 %") & " par rapport à la veille"
+			    )
+		lineageTag: fed9255f-b177-46d0-bc7c-35de256f9019
 
 	measure 'Tonnes de malt' =
 			// Tonnes de malt des lignes des mesures choisies (N1, N2, SITE = N1 + N2, R1)

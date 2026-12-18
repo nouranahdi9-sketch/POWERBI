@@ -43,3 +43,7 @@ relationship 040eed0f-9742-5c53-a5fe-53694a65b6ac
 	fromColumn: Periode.Fenetre
 	toColumn: Fenetre.Fenetre
 
+relationship a064af35-159a-4b18-a88c-21beb5081fd5
+	fromColumn: fact_weather_hourly.date_local
+	toColumn: dim_calendar.day_date
+

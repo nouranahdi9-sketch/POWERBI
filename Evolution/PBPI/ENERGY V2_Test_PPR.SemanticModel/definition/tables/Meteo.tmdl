@@ -1,0 +1,35 @@
+table Meteo
+	lineageTag: 3205e012-4734-43e7-8d69-f07e487e053e
+
+	column Meteo
+		dataType: string
+		lineageTag: b51ea39c-4269-49be-8e5d-ba4ec5e36af7
+		summarizeBy: none
+		sourceColumn: [Meteo]
+		sortByColumn: Ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 012140e0-4d36-44da-ac87-2a981c598ed3
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Meteo = calculated
+		mode: import
+		source =
+				// Les 2 cases a cocher sous la courbe
+				DATATABLE(
+				    "Meteo", STRING, "Ordre", INTEGER,
+				    {{"Température extérieure (T°)", 1}, {"Humidité de l'air (%)", 2}}
+				)
+
+	annotation PBI_Id = 6bcd9a400d8b1c882b5e0f3f9adfa466
+

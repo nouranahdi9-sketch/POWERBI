@@ -42,32 +42,106 @@
                       "Entity": "fact_utilities_hourly"
                     }
                   },
-                  "Property": "Valeur periode"
+                  "Property": "Courbe 1"
                 }
               },
-              "queryRef": "fact_utilities_hourly.Valeur periode",
-              "nativeQueryRef": "Valeur periode",
-              "displayName": "Consommation"
+              "queryRef": "fact_utilities_hourly.Courbe 1",
+              "nativeQueryRef": "Courbe 1",
+              "displayName": "Indicateur 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Courbe 2"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Courbe 2",
+              "nativeQueryRef": "Courbe 2",
+              "displayName": "Indicateur 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Courbe 3"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Courbe 3",
+              "nativeQueryRef": "Courbe 3",
+              "displayName": "Indicateur 3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Courbe 4"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Courbe 4",
+              "nativeQueryRef": "Courbe 4",
+              "displayName": "Indicateur 4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Courbe 5"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Courbe 5",
+              "nativeQueryRef": "Courbe 5",
+              "displayName": "Indicateur 5"
             }
           ]
         },
-        "Series": {
+        "Y2": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_indicator"
+                      "Entity": "fact_weather_hourly"
                     }
                   },
-                  "Property": "Libelle ligne"
+                  "Property": "Temperature affichee"
                 }
               },
-              "queryRef": "dim_indicator.Libelle ligne",
-              "nativeQueryRef": "Libelle ligne",
-              "active": true,
-              "displayName": "Indicateur"
+              "queryRef": "fact_weather_hourly.Temperature affichee",
+              "nativeQueryRef": "Temperature affichee",
+              "displayName": "Température (°C)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_weather_hourly"
+                    }
+                  },
+                  "Property": "Humidite affichee"
+                }
+              },
+              "queryRef": "fact_weather_hourly.Humidite affichee",
+              "nativeQueryRef": "Humidite affichee",
+              "displayName": "Humidité (%)"
             }
           ]
         }
@@ -96,6 +170,20 @@
                   "Value": "false"
                 }
               }
+            },
+            "secShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "secShowAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -113,6 +201,134 @@
           }
         }
       ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A4FD6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_utilities_hourly.Courbe 1"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C9A227'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_utilities_hourly.Courbe 2"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#059669'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_utilities_hourly.Courbe 3"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7C3AED'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_utilities_hourly.Courbe 4"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DB2777'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_utilities_hourly.Courbe 5"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DC2626'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_weather_hourly.Temperature affichee"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0891B2'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_weather_hourly.Humidite affichee"
+          }
+        }
+      ],
       "lineStyles": [
         {
           "properties": {
@@ -123,6 +339,48 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_weather_hourly.Temperature affichee"
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_weather_hourly.Humidite affichee"
           }
         }
       ]
@@ -148,6 +406,33 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'b9392d82c3e71df1f458'"
                 }
               }
             }
