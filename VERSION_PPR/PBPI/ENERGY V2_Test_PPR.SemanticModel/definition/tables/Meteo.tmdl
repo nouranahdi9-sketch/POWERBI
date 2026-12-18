@@ -1,0 +1,34 @@
+table Meteo
+	lineageTag: 92c649f7-908f-5035-af3a-836d02012c23
+
+	column Meteo
+		dataType: string
+		lineageTag: fbb3a5c5-cc7b-5935-8239-8abe3dd1c85e
+		summarizeBy: none
+		sourceColumn: [Meteo]
+		sortByColumn: Ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9920141e-7097-5a66-90c6-5ca3b4734f82
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Meteo = calculated
+		mode: import
+		source =
+				// Pastilles sous la courbe : courbes meteo a afficher
+				DATATABLE(
+				    "Meteo", STRING, "Ordre", INTEGER,
+				    {{"Température extérieure (T°)", 1}, {"Humidité de l'air (%)", 2}}
+				)
+
+	annotation PBI_Id = 4a1f2a01b6e55afb92f6f03c11fe71ea

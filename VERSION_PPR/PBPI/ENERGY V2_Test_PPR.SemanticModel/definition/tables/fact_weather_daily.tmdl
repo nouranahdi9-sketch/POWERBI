@@ -1,0 +1,68 @@
+table fact_weather_daily
+	lineageTag: cae6f728-0995-5259-a4a6-dcded7066a3f
+
+	column production_line
+		dataType: string
+		isHidden
+		lineageTag: fdfb5b0c-5318-5021-b8df-507acde83258
+		summarizeBy: none
+		sourceColumn: production_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_site
+		dataType: string
+		isHidden
+		lineageTag: 4e4ec719-8229-50d4-bc62-e64af20dda9f
+		summarizeBy: none
+		sourceColumn: weather_site
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: c25b6298-f230-5736-8e8a-0259f7a5a83f
+		summarizeBy: none
+		sourceColumn: day_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column temperature
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 90616b10-c662-58a5-af1c-77b8c1e5c433
+		summarizeBy: none
+		sourceColumn: temperature
+
+		annotation SummarizationSetBy = Automatic
+
+	column humidity
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: ee35206a-6920-5fd9-a432-606fb7e7b6d9
+		summarizeBy: none
+		sourceColumn: humidity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_weather_daily = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    fact_weather_daily_Table = energy_Schema{[Name="fact_weather_daily",Kind="Table"]}[Data],
+				    #"Colonnes conservees" = Table.SelectColumns(fact_weather_daily_Table, {"production_line", "weather_site", "day_date", "temperature", "humidity"})
+				in
+				    #"Colonnes conservees"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

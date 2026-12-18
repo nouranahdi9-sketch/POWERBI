@@ -440,8 +440,130 @@ table fact_utilities_hourly
 			            FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
 			                & IF(NOT ISBLANK(Variation), "   (" & FORMAT(Variation, "+0.0 %;-0.0 %;0 %") & " vs veille)")
 			        )
+			            & IF([Texte meteo] <> "", "   ·   " & [Texte meteo])
 			    )
 		lineageTag: e8cf34cc-5981-5a91-9ac6-e1dd05b91fbd
+
+	measure 'Temperature exterieure' =
+			// Temperature de la ville des indicateurs coches (une seule ville, sinon vide).
+			// Pas journalier : table jour du DE. Pas horaire : table heure du DE.
+			VAR Lignes = CALCULATETABLE(VALUES(dim_indicator[production_line]), ALLSELECTED(dim_indicator))
+			VAR NbVilles = CALCULATE(DISTINCTCOUNT(fact_weather_daily[weather_site]), TREATAS(Lignes, fact_weather_daily[production_line]))
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR h = SELECTEDVALUE(fact_utilities_hourly[hour_local])
+			RETURN
+			    IF(
+			        NbVilles = 1,
+			        IF(
+			            Horaire,
+			            CALCULATE(
+			                AVERAGE(fact_weather_hourly[temperature]),
+			                TREATAS(Lignes, fact_weather_hourly[production_line]),
+			                fact_weather_hourly[hour_local] = h
+			            ),
+			            CALCULATE(
+			                AVERAGE(fact_weather_daily[temperature]),
+			                TREATAS(Lignes, fact_weather_daily[production_line]),
+			                TREATAS(VALUES(dim_calendar[day_date]), fact_weather_daily[day_date])
+			            )
+			        )
+			    )
+		formatString: 0.0
+		lineageTag: 294e74da-7a9d-5374-b15c-3496cc365fc6
+
+	measure 'Humidite air' =
+			// Humidite de l'air (%) de la ville des indicateurs coches, comme la temperature
+			VAR Lignes = CALCULATETABLE(VALUES(dim_indicator[production_line]), ALLSELECTED(dim_indicator))
+			VAR NbVilles = CALCULATE(DISTINCTCOUNT(fact_weather_daily[weather_site]), TREATAS(Lignes, fact_weather_daily[production_line]))
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR h = SELECTEDVALUE(fact_utilities_hourly[hour_local])
+			RETURN
+			    IF(
+			        NbVilles = 1,
+			        IF(
+			            Horaire,
+			            CALCULATE(
+			                AVERAGE(fact_weather_hourly[humidity]),
+			                TREATAS(Lignes, fact_weather_hourly[production_line]),
+			                fact_weather_hourly[hour_local] = h
+			            ),
+			            CALCULATE(
+			                AVERAGE(fact_weather_daily[humidity]),
+			                TREATAS(Lignes, fact_weather_daily[production_line]),
+			                TREATAS(VALUES(dim_calendar[day_date]), fact_weather_daily[day_date])
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: 5bcd42fa-b7ec-5285-86eb-107e78fd0dec
+
+	measure 'Meteo jour dans periode' =
+			// 1 si le jour (ou l'heure) est dans la periode de la courbe et la selection valide
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR Jour = IF(Horaire, MAX(fact_utilities_hourly[date_local]), MAX(dim_calendar[day_date]))
+			RETURN IF([Selection valide] = 1 && NOT ISBLANK(Jour) && Jour >= D && Jour <= F, 1, 0)
+		formatString: 0
+		lineageTag: 04f4fa1e-f2d7-5ff8-b1de-271c09ffd38a
+
+	measure 'Courbe temperature' =
+			// Courbe en pointilles du graphique meteo, si la pastille « Temperature exterieure » est cochee
+			IF([Meteo jour dans periode] = 1 && ISFILTERED(Meteo[Meteo]) && "Température extérieure (T°)" IN VALUES(Meteo[Meteo]), [Temperature exterieure])
+		formatString: 0.0
+		lineageTag: edc7dfd6-056f-530e-913b-7ca1d97f2055
+
+	measure 'Courbe humidite' =
+			// Courbe en pointilles du graphique meteo, si la pastille « Humidite de l'air » est cochee
+			IF([Meteo jour dans periode] = 1 && ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo]), [Humidite air])
+		formatString: 0
+		lineageTag: 402db8b3-ea69-5cca-9d64-b6caa9d4946d
+
+	measure 'Texte meteo' =
+			// « T° 12,3 °C · Humidite 80 % » selon les pastilles cochees ; vide si rien de coche
+			VAR TOn = ISFILTERED(Meteo[Meteo]) && "Température extérieure (T°)" IN VALUES(Meteo[Meteo])
+			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo])
+			VAR T = [Temperature exterieure]
+			VAR Hu = [Humidite air]
+			RETURN
+			    IF(TOn, "T° " & IF(ISBLANK(T), "–", FORMAT(T, "0.0") & " °C"))
+			        & IF(TOn && HOn, "   ·   ")
+			        & IF(HOn, "Humidité " & IF(ISBLANK(Hu), "–", FORMAT(Hu, "0") & " %"))
+		lineageTag: 8cbb8b90-e469-5269-9e0c-2d6712204def
+
+	measure 'Infobulle meteo' =
+			// Infobulle du graphique meteo. Non vide sur chaque jour de la periode : memes dates que la courbe.
+			IF(
+			    [Meteo jour dans periode] = 1 && [Texte meteo] <> "",
+			    IF(ISBLANK([Temperature exterieure]) && ISBLANK([Humidite air]), "Pas de donnée météo", [Texte meteo])
+			)
+		lineageTag: 4129633d-e628-5ff2-a135-6eb2080c8b43
+
+	measure 'Titre meteo' =
+			// Titre du graphique meteo : consigne, ville, ou absence de donnees sur la periode
+			VAR TOn = ISFILTERED(Meteo[Meteo]) && "Température extérieure (T°)" IN VALUES(Meteo[Meteo])
+			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo])
+			VAR Lignes = CALCULATETABLE(VALUES(dim_indicator[production_line]), ALLSELECTED(dim_indicator))
+			VAR Ville = CALCULATE(SELECTEDVALUE(fact_weather_daily[weather_site]), TREATAS(Lignes, fact_weather_daily[production_line]))
+			VAR Derniere = CALCULATE(MAX(fact_weather_daily[day_date]), TREATAS(Lignes, fact_weather_daily[production_line]))
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR NbJours =
+			    CALCULATE(
+			        COUNTROWS(fact_weather_daily),
+			        TREATAS(Lignes, fact_weather_daily[production_line]),
+			        fact_weather_daily[day_date] >= D,
+			        fact_weather_daily[day_date] <= F
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        NOT (TOn || HOn), "Météo : cocher « Température extérieure (T°) » ou « Humidité de l'air (%) »",
+			        ISBLANK(Ville), "Météo : non disponible pour cette sélection",
+			        NbJours = 0, "Météo " & Ville & " : pas de donnée sur la période (dernière donnée : " & FORMAT(Derniere, "dd/mm/yyyy") & ")",
+			        "Météo " & Ville
+			    )
+		lineageTag: d52ca83b-0db8-5a36-bb7a-6be6450ee215
 
 	measure 'Total periode' =
 			// Carte au-dessus de la courbe : total de l'indicateur sur la periode (jours manquants ignores).

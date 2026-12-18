@@ -1,0 +1,78 @@
+table fact_weather_hourly
+	lineageTag: f07c4c3f-d115-572f-8ea4-efa6cb17cdf7
+
+	column production_line
+		dataType: string
+		isHidden
+		lineageTag: c4954149-0d92-5214-a125-0c47643053a6
+		summarizeBy: none
+		sourceColumn: production_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_site
+		dataType: string
+		isHidden
+		lineageTag: b347c9e3-ab61-553c-a32c-55736ee2b98d
+		summarizeBy: none
+		sourceColumn: weather_site
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_local
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		isHidden
+		lineageTag: 1e51262b-5872-574e-a62b-17030162f9a2
+		summarizeBy: none
+		sourceColumn: hour_local
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_local
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 33f78d50-eb00-5219-af5a-af2f4fd32afc
+		summarizeBy: none
+		sourceColumn: date_local
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column temperature
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 6dea09db-541b-5542-8927-677b5227acd1
+		summarizeBy: none
+		sourceColumn: temperature
+
+		annotation SummarizationSetBy = Automatic
+
+	column humidity
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 90ee20fa-bc26-55cc-a6c4-3e83a6ef2a8b
+		summarizeBy: none
+		sourceColumn: humidity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_weather_hourly = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    fact_weather_hourly_Table = energy_Schema{[Name="fact_weather_hourly",Kind="Table"]}[Data],
+				    #"Colonnes conservees" = Table.SelectColumns(fact_weather_hourly_Table, {"production_line", "weather_site", "hour_local", "date_local", "temperature", "humidity"})
+				in
+				    #"Colonnes conservees"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
