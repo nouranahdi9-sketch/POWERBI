@@ -357,11 +357,11 @@ table fact_utilities_hourly
 
 	measure 'Debut periode' =
 			// Debut de la periode de la courbe.
-			// Dates choisies (periode personnalisee) : elles priment. Sinon pastille (Jour, Semaine, Mois, Annee)
-			// et decalage (0 = periode en cours, 1 = precedente...) a partir du dernier jour de donnees.
+			// Pastille « Personnalisee » : les dates du segment « Dates ». Sinon (Jour, Semaine, Mois, Annee) :
+			// la periode qui contient le dernier jour de donnees.
 			VAR Dmax = [Dernier jour]
 			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
-			VAR k = SELECTEDVALUE(Decalage[Decalage], 0)
+			VAR k = 0
 			VAR Auto =
 			    SWITCH(
 			        Fen,
@@ -371,7 +371,7 @@ table fact_utilities_hourly
 			        EDATE(DATE(YEAR(Dmax), MONTH(Dmax), 1), -k)
 			    )
 			RETURN
-			    IF(ISFILTERED('Dates choisies'[Date]), MIN('Dates choisies'[Date]), Auto)
+			    IF(Fen = "Personnalisée", MIN('Dates choisies'[Date]), Auto)
 		formatString: dd/mm/yyyy
 		lineageTag: 9fc55769-90bd-54aa-9217-d38d66afd52c
 
@@ -389,7 +389,7 @@ table fact_utilities_hourly
 			        EOMONTH(Debut, 0)
 			    )
 			RETURN
-			    IF(ISFILTERED('Dates choisies'[Date]), MAX('Dates choisies'[Date]), MIN(Auto, Dmax))
+			    IF(Fen = "Personnalisée", MAX('Dates choisies'[Date]), MIN(Auto, Dmax))
 		formatString: dd/mm/yyyy
 		lineageTag: 5055ba3c-14ed-5818-b384-7ce211acee0e
 
@@ -399,7 +399,6 @@ table fact_utilities_hourly
 			    [Selection valide] = 0,
 			    [Rappel],
 			    FORMAT([Debut periode], "dd/mm/yyyy") & "  →  " & FORMAT([Fin periode], "dd/mm/yyyy")
-			        & IF(ISFILTERED('Dates choisies'[Date]), "   (période personnalisée)")
 			)
 		lineageTag: e6e9f71e-aaa5-5503-b3a1-6d2d7ba61cb7
 

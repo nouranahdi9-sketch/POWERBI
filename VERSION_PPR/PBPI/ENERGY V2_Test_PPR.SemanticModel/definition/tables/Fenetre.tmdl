@@ -27,7 +27,7 @@ table Fenetre
 		source =
 				DATATABLE(
 				    "Fenetre", STRING, "Ordre", INTEGER,
-				    {{"Jour", 1}, {"Semaine", 2}, {"Mois", 3}, {"Année", 4}}
+				    {{"Jour", 1}, {"Semaine", 2}, {"Mois", 3}, {"Année", 4}, {"Personnalisée", 5}}
 				)
 
 	annotation PBI_Id = 750e8b1e2d1f57558a41446b4755b7fe
