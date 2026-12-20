@@ -537,7 +537,13 @@ table fact_utilities_hourly
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
 			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
 			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
-			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(o) || [Selection valide] <> 1, " ",
+			        ISBLANK(v), "Pas de donnée sur la période",
+			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			    )
 		lineageTag: 8f5e6716-f7e1-5038-9957-0a9613240d06
 
 	measure 'Carte 1 nom' =
@@ -562,7 +568,13 @@ table fact_utilities_hourly
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
 			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
 			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
-			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(o) || [Selection valide] <> 1, " ",
+			        ISBLANK(v), "Pas de donnée sur la période",
+			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			    )
 		lineageTag: a66f5784-ddf4-580d-a638-3e52f6635533
 
 	measure 'Carte 2 nom' =
@@ -587,7 +599,13 @@ table fact_utilities_hourly
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
 			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
 			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
-			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(o) || [Selection valide] <> 1, " ",
+			        ISBLANK(v), "Pas de donnée sur la période",
+			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			    )
 		lineageTag: 2d2f90a5-7076-544d-98c8-d741784a9400
 
 	measure 'Carte 3 nom' =
@@ -612,7 +630,13 @@ table fact_utilities_hourly
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
 			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
 			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
-			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(o) || [Selection valide] <> 1, " ",
+			        ISBLANK(v), "Pas de donnée sur la période",
+			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			    )
 		lineageTag: ad6eafe6-94ac-573e-9f1d-83e096a819f7
 
 	measure 'Carte 4 nom' =
@@ -637,7 +661,13 @@ table fact_utilities_hourly
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
 			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
 			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
-			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(o) || [Selection valide] <> 1, " ",
+			        ISBLANK(v), "Pas de donnée sur la période",
+			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			    )
 		lineageTag: 957cd330-f731-552b-8a90-f64597d093f0
 
 	measure 'Carte 5 nom' =
@@ -653,6 +683,31 @@ table fact_utilities_hourly
 			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
 			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, "#F5F6F8", "#FFFFFF")
 		lineageTag: 1699dfaa-6d2f-5db6-b587-9cfaf18dd8d7
+
+	measure 'Carte 1 couleur' =
+			// Total en noir ; « Pas de donnee sur la periode » en gris
+			IF([Carte 1 valeur] = "Pas de donnée sur la période", "#9CA3AF", "#111827")
+		lineageTag: 66c040d9-29dd-52d0-973a-235f007dd354
+
+	measure 'Carte 2 couleur' =
+			// Total en noir ; « Pas de donnee sur la periode » en gris
+			IF([Carte 2 valeur] = "Pas de donnée sur la période", "#9CA3AF", "#111827")
+		lineageTag: 4edf4f21-980e-50bb-8c9b-a817b70bad6b
+
+	measure 'Carte 3 couleur' =
+			// Total en noir ; « Pas de donnee sur la periode » en gris
+			IF([Carte 3 valeur] = "Pas de donnée sur la période", "#9CA3AF", "#111827")
+		lineageTag: b67ba12a-2ad5-5f9b-b712-ae2475ac4c98
+
+	measure 'Carte 4 couleur' =
+			// Total en noir ; « Pas de donnee sur la periode » en gris
+			IF([Carte 4 valeur] = "Pas de donnée sur la période", "#9CA3AF", "#111827")
+		lineageTag: 02c8ee9e-9ae8-5634-9d0f-8e7039a38c33
+
+	measure 'Carte 5 couleur' =
+			// Total en noir ; « Pas de donnee sur la periode » en gris
+			IF([Carte 5 valeur] = "Pas de donnée sur la période", "#9CA3AF", "#111827")
+		lineageTag: 9d6fb5de-6f4b-52ce-a8eb-67a4a10c33a9
 
 	measure 'Infobulle courbe' =
 			// Infobulle : valeur et unite, « Donnee manquante », variation vs la veille (un seul indicateur, journalier).
