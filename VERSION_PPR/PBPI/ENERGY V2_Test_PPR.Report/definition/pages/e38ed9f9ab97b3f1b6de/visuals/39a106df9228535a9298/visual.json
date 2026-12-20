@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "39a106df9228535a9298",
   "position": {
-    "x": 1196,
+    "x": 1166,
     "y": 652,
     "z": 12,
     "height": 20,
-    "width": 70,
+    "width": 100,
     "tabOrder": 12
   },
   "visual": {
@@ -42,8 +42,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#EA580C'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_utilities_hourly"
+                        }
+                      },
+                      "Property": "Couleur unite meteo"
                     }
                   }
                 }
