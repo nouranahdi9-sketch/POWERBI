@@ -529,6 +529,131 @@ table fact_utilities_hourly
 			SWITCH([Unite meteo], "HR %", "#0891B2", "T°C", "#EA580C", "#6B7280")
 		lineageTag: 574c342c-7a62-5f21-a6fc-7e0ba0833290
 
+	measure 'Carte 1 valeur' =
+			// Carte n°1 au-dessus de la courbe : total du 1e indicateur coche sur la periode (texte avec l'unite).
+			// Vide (espace) s'il y a moins de 1 indicateurs : la carte reste blanche.
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+		lineageTag: 8f5e6716-f7e1-5038-9957-0a9613240d06
+
+	measure 'Carte 1 nom' =
+			// Titre de la carte n°1 : nom du 1e indicateur coche (couleur de sa ligne dans la courbe)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+		lineageTag: a5f49805-1b2c-5b8d-a443-7eaf0b954636
+
+	measure 'Carte 1 fond' =
+			// Fond gris de la carte n°1 seulement si elle a un indicateur (sinon blanc)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, "#F5F6F8", "#FFFFFF")
+		lineageTag: 80fd0a76-53b4-5ae4-bf49-25003fc8bf03
+
+	measure 'Carte 2 valeur' =
+			// Carte n°2 au-dessus de la courbe : total du 2e indicateur coche sur la periode (texte avec l'unite).
+			// Vide (espace) s'il y a moins de 2 indicateurs : la carte reste blanche.
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+		lineageTag: a66f5784-ddf4-580d-a638-3e52f6635533
+
+	measure 'Carte 2 nom' =
+			// Titre de la carte n°2 : nom du 2e indicateur coche (couleur de sa ligne dans la courbe)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+		lineageTag: 076210c6-88a5-5905-b2d5-029789361106
+
+	measure 'Carte 2 fond' =
+			// Fond gris de la carte n°2 seulement si elle a un indicateur (sinon blanc)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, "#F5F6F8", "#FFFFFF")
+		lineageTag: 66c59419-eec8-5110-bb84-eca87d7d2068
+
+	measure 'Carte 3 valeur' =
+			// Carte n°3 au-dessus de la courbe : total du 3e indicateur coche sur la periode (texte avec l'unite).
+			// Vide (espace) s'il y a moins de 3 indicateurs : la carte reste blanche.
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+		lineageTag: 2d2f90a5-7076-544d-98c8-d741784a9400
+
+	measure 'Carte 3 nom' =
+			// Titre de la carte n°3 : nom du 3e indicateur coche (couleur de sa ligne dans la courbe)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+		lineageTag: 5f6a79c1-2dc1-5069-9d83-80b78d5715a6
+
+	measure 'Carte 3 fond' =
+			// Fond gris de la carte n°3 seulement si elle a un indicateur (sinon blanc)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, "#F5F6F8", "#FFFFFF")
+		lineageTag: 8d78aa55-f399-50c8-b09d-f8c632ec28e4
+
+	measure 'Carte 4 valeur' =
+			// Carte n°4 au-dessus de la courbe : total du 4e indicateur coche sur la periode (texte avec l'unite).
+			// Vide (espace) s'il y a moins de 4 indicateurs : la carte reste blanche.
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+		lineageTag: ad6eafe6-94ac-573e-9f1d-83e096a819f7
+
+	measure 'Carte 4 nom' =
+			// Titre de la carte n°4 : nom du 4e indicateur coche (couleur de sa ligne dans la courbe)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+		lineageTag: 13ac914c-3ad6-5cff-a561-d39e7d3ea89c
+
+	measure 'Carte 4 fond' =
+			// Fond gris de la carte n°4 seulement si elle a un indicateur (sinon blanc)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, "#F5F6F8", "#FFFFFF")
+		lineageTag: f198c405-0a77-5af5-8686-9ac49ae0591d
+
+	measure 'Carte 5 valeur' =
+			// Carte n°5 au-dessus de la courbe : total du 5e indicateur coche sur la periode (texte avec l'unite).
+			// Vide (espace) s'il y a moins de 5 indicateurs : la carte reste blanche.
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			RETURN IF(ISBLANK(v), " ", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u)
+		lineageTag: 957cd330-f731-552b-8a90-f64597d093f0
+
+	measure 'Carte 5 nom' =
+			// Titre de la carte n°5 : nom du 5e indicateur coche (couleur de sa ligne dans la courbe)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+		lineageTag: a3b0fa2f-fb3e-587b-a6c2-d4bc21299d55
+
+	measure 'Carte 5 fond' =
+			// Fond gris de la carte n°5 seulement si elle a un indicateur (sinon blanc)
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, "#F5F6F8", "#FFFFFF")
+		lineageTag: 1699dfaa-6d2f-5db6-b587-9cfaf18dd8d7
+
 	measure 'Infobulle courbe' =
 			// Infobulle : valeur et unite, « Donnee manquante », variation vs la veille (un seul indicateur, journalier).
 			// Non vide sur chaque jour de la periode : le jour existe sur l'axe, donc un jour manquant fait un trou.
