@@ -430,6 +430,103 @@ table fact_utilities_hourly
 		formatString: #,0
 		lineageTag: 13bb4363-1424-5a88-9f1b-d55749778400
 
+	measure 'Courbe 1' =
+			// Ligne n°1 de la courbe : le 1e indicateur coche (ordre de la liste). Pas de champ « Legende »,
+			// pour pouvoir mettre la meteo sur l'axe de droite. Couleur fixe dans le visuel (couleurs de la maquette).
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Courbe], dim_indicator[display_order] = o))
+		formatString: #,0
+		lineageTag: f2fb0886-bc83-52cb-ab32-2b535c0209ba
+
+		formatStringDefinition =
+				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+
+	measure 'Courbe 2' =
+			// Ligne n°2 de la courbe : le 2e indicateur coche (ordre de la liste). Pas de champ « Legende »,
+			// pour pouvoir mettre la meteo sur l'axe de droite. Couleur fixe dans le visuel (couleurs de la maquette).
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Courbe], dim_indicator[display_order] = o))
+		formatString: #,0
+		lineageTag: cc310962-a590-5a6e-bfe1-e30675286326
+
+		formatStringDefinition =
+				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+
+	measure 'Courbe 3' =
+			// Ligne n°3 de la courbe : le 3e indicateur coche (ordre de la liste). Pas de champ « Legende »,
+			// pour pouvoir mettre la meteo sur l'axe de droite. Couleur fixe dans le visuel (couleurs de la maquette).
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Courbe], dim_indicator[display_order] = o))
+		formatString: #,0
+		lineageTag: 05b22606-b204-5e4f-a448-eabbdf2a2f9f
+
+		formatStringDefinition =
+				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+
+	measure 'Courbe 4' =
+			// Ligne n°4 de la courbe : le 4e indicateur coche (ordre de la liste). Pas de champ « Legende »,
+			// pour pouvoir mettre la meteo sur l'axe de droite. Couleur fixe dans le visuel (couleurs de la maquette).
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Courbe], dim_indicator[display_order] = o))
+		formatString: #,0
+		lineageTag: ba7d37c4-a3dd-5f92-a32c-cb64844699ec
+
+		formatStringDefinition =
+				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+
+	measure 'Courbe 5' =
+			// Ligne n°5 de la courbe : le 5e indicateur coche (ordre de la liste). Pas de champ « Legende »,
+			// pour pouvoir mettre la meteo sur l'axe de droite. Couleur fixe dans le visuel (couleurs de la maquette).
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Courbe], dim_indicator[display_order] = o))
+		formatString: #,0
+		lineageTag: 2f1610f1-2c75-5f04-bf2d-09e7a829d8c5
+
+		formatStringDefinition =
+				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+
+	measure 'Couleur indicateur' =
+			// Couleur de l'indicateur dans la courbe (1er bleu, 2e or, 3e vert, 4e rouge, 5e violet), pour le total des cartes
+			VAR o = SELECTEDVALUE(dim_indicator[display_order])
+			VAR r = COUNTROWS(FILTER(CALCULATETABLE(VALUES(dim_indicator[display_order]), ALLSELECTED(dim_indicator)), dim_indicator[display_order] <= o))
+			RETURN SWITCH(r, 1, "#1D4ED8", 2, "#C9A24A", 3, "#059669", 4, "#DC2626", 5, "#7C3AED", "#111827")
+		lineageTag: 78b95885-1497-5f4a-a65d-86350dbeb89e
+
+	measure 'Infobulle courbe groupe' =
+			// Infobulle de la courbe : chaque indicateur coche avec sa valeur (ou « Donnee manquante »), puis la meteo choisie
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR Jour = IF(Horaire, MAX(fact_utilities_hourly[date_local]), MAX(dim_calendar[day_date]))
+			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR Liste =
+			    CONCATENATEX(
+			        VALUES(dim_indicator[display_order]),
+			        VAR o = dim_indicator[display_order]
+			        VAR v = CALCULATE([Courbe], dim_indicator[display_order] = o)
+			        VAR n = CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o)
+			        VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t")
+			        RETURN n & " : " & IF(ISBLANK(v), "Donnée manquante", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u),
+			        "   |   ",
+			        dim_indicator[display_order], ASC
+			    )
+			RETURN
+			    IF(
+			        [Selection valide] = 1 && NOT ISBLANK(Jour) && Jour >= D && Jour <= F,
+			        Liste & IF([Texte meteo] <> "", "   |   " & [Texte meteo])
+			    )
+		lineageTag: ebba0cf4-9848-5b60-895f-b73c24df6074
+
+	measure 'Unite meteo' =
+			// Titre de l'axe de droite de la courbe : unite de la meteo choisie
+			IF(SELECTEDVALUE(Meteo[Meteo]) = "Humidité de l'air (%)", "Humidité (%)", "Température (°C)")
+		lineageTag: 47510ee0-a022-5107-a64f-88ce4a6fbc17
+
 	measure 'Infobulle courbe' =
 			// Infobulle : valeur et unite, « Donnee manquante », variation vs la veille (un seul indicateur, journalier).
 			// Non vide sur chaque jour de la periode : le jour existe sur l'axe, donc un jour manquant fait un trou.
