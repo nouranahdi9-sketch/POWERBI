@@ -19,3 +19,4 @@ table 'Dates choisies'
 				CALENDAR(MIN(fact_utilities_hourly[date_local]), MAX(fact_utilities_hourly[date_local]))
 
 	annotation PBI_Id = b02ee43f96c753db9ec15e5edb0f4e00
+

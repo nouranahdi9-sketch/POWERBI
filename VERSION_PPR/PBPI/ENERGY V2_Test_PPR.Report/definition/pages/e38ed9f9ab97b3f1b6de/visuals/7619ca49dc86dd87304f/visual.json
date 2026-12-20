@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "7619ca49dc86dd87304f",
   "position": {
     "x": 20,
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "dim_calendar.day_date",
-              "nativeQueryRef": "day_date",
-              "active": true
+              "nativeQueryRef": "Journalier",
+              "active": true,
+              "displayName": "Journalier"
             }
           ],
           "fieldParameters": [
@@ -68,25 +69,6 @@
             }
           ]
         },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Courbe"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Courbe",
-              "nativeQueryRef": "Courbe",
-              "displayName": "Consommation"
-            }
-          ]
-        },
         "Tooltips": {
           "projections": [
             {
@@ -103,6 +85,25 @@
               "queryRef": "fact_utilities_hourly.Infobulle courbe",
               "nativeQueryRef": "Infobulle courbe",
               "displayName": "Détail"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Courbe"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Courbe",
+              "nativeQueryRef": "Courbe",
+              "displayName": "Consommation"
             }
           ]
         }

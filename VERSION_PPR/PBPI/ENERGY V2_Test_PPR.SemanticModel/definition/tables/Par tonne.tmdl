@@ -11,7 +11,7 @@ table 'Par tonne'
 
 	partition 'Par tonne' = calculated
 		mode: import
-		source =
-				DATATABLE("Par tonne", STRING, {{"Ramener à la tonne de malt (kWh/t, m³/t)"}})
+		source = DATATABLE("Par tonne", STRING, {{"Ramener à la tonne de malt (kWh/t, m³/t)"}})
 
 	annotation PBI_Id = 8f26c41d557d5d51a279340d9fc957f4
+

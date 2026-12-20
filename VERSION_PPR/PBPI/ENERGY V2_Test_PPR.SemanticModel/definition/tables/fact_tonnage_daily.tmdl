@@ -3,8 +3,8 @@ table fact_tonnage_daily
 
 	column day_date
 		dataType: dateTime
-		formatString: dd/mm/yyyy
 		isHidden
+		formatString: dd/mm/yyyy
 		lineageTag: 665267f0-fc66-58a1-b479-cf4aaf9725da
 		summarizeBy: none
 		sourceColumn: day_date
@@ -24,8 +24,8 @@ table fact_tonnage_daily
 
 	column malt_tonnes
 		dataType: double
-		formatString: #,0.00
 		isHidden
+		formatString: #,0.00
 		lineageTag: d72c70bf-f6b0-5554-9d66-335974d99888
 		summarizeBy: sum
 		sourceColumn: malt_tonnes
@@ -34,8 +34,8 @@ table fact_tonnage_daily
 
 	column nb_batches
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 5cb6c9c3-e4bf-5c7b-9dae-b141a28ed413
 		summarizeBy: sum
 		sourceColumn: nb_batches
@@ -57,3 +57,4 @@ table fact_tonnage_daily
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

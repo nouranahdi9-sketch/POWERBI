@@ -114,8 +114,8 @@ table dim_calendar
 
 	column 'Mois index' = dim_calendar[year] * 12 + dim_calendar[month_num]
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: a738fc5e-47fb-533b-a4dc-f6f3db0fbfea
 		summarizeBy: none
 
@@ -138,8 +138,8 @@ table dim_calendar
 			RETURN
 			    24 - IF(MONTH(d) = 3 && DernierDimanche, 1, 0) + IF(MONTH(d) = 10 && DernierDimanche, 1, 0)
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 28e8f5db-f808-5c13-b88d-62d3b67af081
 		summarizeBy: none
 

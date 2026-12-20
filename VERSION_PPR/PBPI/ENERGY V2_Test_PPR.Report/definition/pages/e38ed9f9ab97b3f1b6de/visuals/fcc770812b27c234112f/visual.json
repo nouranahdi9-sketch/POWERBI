@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "fcc770812b27c234112f",
   "position": {
     "x": 20,
@@ -76,7 +76,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "x",
+                    "Name": "l",
                     "Entity": "Ligne",
                     "Type": 0
                   }
@@ -90,7 +90,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "x"
+                                  "Source": "l"
                                 }
                               },
                               "Property": "Ligne"
@@ -101,7 +101,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Nogent 1'"
+                                "Value": "'Nogent 2'"
                               }
                             }
                           ]

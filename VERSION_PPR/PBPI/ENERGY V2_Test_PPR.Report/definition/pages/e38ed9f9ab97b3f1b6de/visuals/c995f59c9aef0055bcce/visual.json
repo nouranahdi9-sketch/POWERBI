@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c995f59c9aef0055bcce",
   "position": {
     "x": 1085,
@@ -48,7 +48,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "x",
+                    "Name": "p",
                     "Entity": "Pas de temps",
                     "Type": 0
                   }
@@ -62,10 +62,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "x"
+                                  "Source": "p"
                                 }
                               },
-                              "Property": "Pas de temps"
+                              "Property": "Pas de temps Champs"
                             }
                           }
                         ],
@@ -73,10 +73,60 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Journalier'"
+                                "Value": "'''dim_calendar''[day_date]'"
                               }
                             }
                           ]
+                        ]
+                      }
+                    },
+                    "Annotations": {
+                      "filterExpressionMetadata": {
+                        "expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Pas de temps"
+                                }
+                              },
+                              "Property": "Pas de temps"
+                            }
+                          }
+                        ],
+                        "decomposedIdentities": {
+                          "values": [
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'''dim_calendar''[day_date]'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          ],
+                          "columns": [
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Pas de temps"
+                                    }
+                                  },
+                                  "Property": "Pas de temps Champs"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "valueMap": [
+                          {
+                            "0": "Journalier"
+                          }
                         ]
                       }
                     }

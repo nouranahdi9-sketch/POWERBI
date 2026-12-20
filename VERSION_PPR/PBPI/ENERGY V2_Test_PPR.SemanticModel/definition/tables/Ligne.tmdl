@@ -14,8 +14,8 @@ table Ligne
 
 	column ordre
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
 		summarizeBy: none
 		sourceColumn: [ordre]
@@ -46,3 +46,4 @@ table Ligne
 				)
 
 	annotation PBI_Id = 931bc9f3f4cd5780b86bc3507f2440b8
+

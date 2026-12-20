@@ -14,8 +14,8 @@ table Fenetre
 
 	column Ordre
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 38063b83-bf81-5d74-b21c-dd0ce6072af3
 		summarizeBy: none
 		sourceColumn: [Ordre]
@@ -31,3 +31,4 @@ table Fenetre
 				)
 
 	annotation PBI_Id = 750e8b1e2d1f57558a41446b4755b7fe
+

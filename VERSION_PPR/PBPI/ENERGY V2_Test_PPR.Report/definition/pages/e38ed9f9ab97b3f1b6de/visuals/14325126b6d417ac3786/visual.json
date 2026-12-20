@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "14325126b6d417ac3786",
   "position": {
     "x": 20,
@@ -44,6 +44,7 @@
               },
               "queryRef": "fact_utilities_hourly.Total periode",
               "nativeQueryRef": "Total periode",
+              "active": false,
               "displayName": "Total"
             }
           ]

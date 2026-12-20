@@ -14,8 +14,8 @@ table 'Barre mois'
 
 	column Ordre
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 9a04b5f6-3c12-5866-a564-8845d42d6e5d
 		summarizeBy: none
 		sourceColumn: [Ordre]
@@ -47,3 +47,4 @@ table 'Barre mois'
 				)
 
 	annotation PBI_Id = 9a19c4399033583a85b9ea245a40a52a
+

@@ -21,8 +21,8 @@ table fact_weather_daily
 
 	column day_date
 		dataType: dateTime
-		formatString: dd/mm/yyyy
 		isHidden
+		formatString: dd/mm/yyyy
 		lineageTag: c25b6298-f230-5736-8e8a-0259f7a5a83f
 		summarizeBy: none
 		sourceColumn: day_date
@@ -33,8 +33,8 @@ table fact_weather_daily
 
 	column temperature
 		dataType: double
-		formatString: #,0.00
 		isHidden
+		formatString: #,0.00
 		lineageTag: 90616b10-c662-58a5-af1c-77b8c1e5c433
 		summarizeBy: none
 		sourceColumn: temperature
@@ -43,8 +43,8 @@ table fact_weather_daily
 
 	column humidity
 		dataType: double
-		formatString: #,0.00
 		isHidden
+		formatString: #,0.00
 		lineageTag: ee35206a-6920-5fd9-a432-606fb7e7b6d9
 		summarizeBy: none
 		sourceColumn: humidity
@@ -66,3 +66,4 @@ table fact_weather_daily
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

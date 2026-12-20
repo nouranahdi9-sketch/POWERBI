@@ -14,8 +14,8 @@ table 'Couleur barre'
 
 	column Ordre
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: d615f838-dc28-5643-b2ee-5a9a14e88646
 		summarizeBy: none
 		sourceColumn: [Ordre]
@@ -46,3 +46,4 @@ table 'Couleur barre'
 				)
 
 	annotation PBI_Id = bf027eb54cc65e3b84006be22b037f6c
+

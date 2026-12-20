@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "dcac564491bf65c65b31",
   "position": {
     "x": 205,
@@ -76,7 +76,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "x",
+                    "Name": "d",
                     "Entity": "dim_indicator",
                     "Type": 0
                   }
@@ -90,7 +90,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "x"
+                                  "Source": "d"
                                 }
                               },
                               "Property": "Indicateur"
@@ -98,6 +98,13 @@
                           }
                         ],
                         "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'      Trempe​'"
+                              }
+                            }
+                          ],
                           [
                             {
                               "Literal": {
@@ -116,6 +123,13 @@
                             {
                               "Literal": {
                                 "Value": "'      Touraille'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'        TP1'"
                               }
                             }
                           ]

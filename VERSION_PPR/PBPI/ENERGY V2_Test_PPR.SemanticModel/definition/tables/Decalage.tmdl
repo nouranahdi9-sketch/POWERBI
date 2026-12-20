@@ -14,8 +14,8 @@ table Decalage
 
 	column Decalage
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 7b1a8e9e-32c3-57d5-8789-d67bab8d747f
 		summarizeBy: none
 		sourceColumn: [Decalage]
@@ -33,3 +33,4 @@ table Decalage
 				)
 
 	annotation PBI_Id = d9e6da862cf75118b700fc222cbf9391
+

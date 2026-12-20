@@ -14,8 +14,8 @@ table Meteo
 
 	column Ordre
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 9920141e-7097-5a66-90c6-5ca3b4734f82
 		summarizeBy: none
 		sourceColumn: [Ordre]
@@ -32,3 +32,4 @@ table Meteo
 				)
 
 	annotation PBI_Id = 4a1f2a01b6e55afb92f6f03c11fe71ea
+

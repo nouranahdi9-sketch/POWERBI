@@ -21,8 +21,8 @@ table fact_weather_hourly
 
 	column hour_local
 		dataType: dateTime
-		formatString: dd/mm/yyyy hh:nn
 		isHidden
+		formatString: dd/mm/yyyy hh:nn
 		lineageTag: 1e51262b-5872-574e-a62b-17030162f9a2
 		summarizeBy: none
 		sourceColumn: hour_local
@@ -31,8 +31,8 @@ table fact_weather_hourly
 
 	column date_local
 		dataType: dateTime
-		formatString: dd/mm/yyyy
 		isHidden
+		formatString: dd/mm/yyyy
 		lineageTag: 33f78d50-eb00-5219-af5a-af2f4fd32afc
 		summarizeBy: none
 		sourceColumn: date_local
@@ -43,8 +43,8 @@ table fact_weather_hourly
 
 	column temperature
 		dataType: double
-		formatString: #,0.00
 		isHidden
+		formatString: #,0.00
 		lineageTag: 6dea09db-541b-5542-8927-677b5227acd1
 		summarizeBy: none
 		sourceColumn: temperature
@@ -53,8 +53,8 @@ table fact_weather_hourly
 
 	column humidity
 		dataType: double
-		formatString: #,0.00
 		isHidden
+		formatString: #,0.00
 		lineageTag: 90ee20fa-bc26-55cc-a6c4-3e83a6ef2a8b
 		summarizeBy: none
 		sourceColumn: humidity
@@ -76,3 +76,4 @@ table fact_weather_hourly
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

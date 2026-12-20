@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "5d3d0a1f6b686c327167",
   "position": {
     "x": 20,
@@ -69,25 +69,6 @@
             }
           ]
         },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Mois - Barre"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Mois - Barre",
-              "nativeQueryRef": "Mois - Barre",
-              "displayName": "Consommation"
-            }
-          ]
-        },
         "Tooltips": {
           "projections": [
             {
@@ -104,6 +85,25 @@
               "queryRef": "fact_utilities_hourly.Infobulle barre",
               "nativeQueryRef": "Infobulle barre",
               "displayName": "Détail"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Mois - Barre"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Mois - Barre",
+              "nativeQueryRef": "Mois - Barre",
+              "displayName": "Consommation"
             }
           ]
         }
@@ -123,8 +123,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -306,13 +305,8 @@
             },
             "displayName": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Moyenne etiquette"
+                "Literal": {
+                  "Value": "'Moyenne'"
                 }
               }
             },
@@ -377,7 +371,7 @@
             "dataLabelText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Name'"
+                  "Value": "'ValueAndName'"
                 }
               }
             },
@@ -466,14 +460,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'​'"
+                  "Value": "false"
                 }
               }
             },

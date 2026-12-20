@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["dim_batch","dim_calendar","dim_parameter","dim_site","fact_batch_measures","dim_report_parameter_mapping","dim_report_parameter_site","dim_indicator","fact_utilities_hourly","fact_tonnage_daily","Ligne","Fenetre","Decalage","Dates choisies","Barre mois","Couleur barre","Meteo","fact_weather_hourly","fact_weather_daily","Par tonne","Pas de temps"]
+annotation PBI_QueryOrder = ["dim_batch","dim_calendar","dim_parameter","dim_site","fact_batch_measures","dim_report_parameter_mapping","dim_report_parameter_site","dim_indicator","fact_utilities_hourly","fact_tonnage_daily","fact_weather_hourly","fact_weather_daily"]
 
 annotation __TEdtr = 1
 

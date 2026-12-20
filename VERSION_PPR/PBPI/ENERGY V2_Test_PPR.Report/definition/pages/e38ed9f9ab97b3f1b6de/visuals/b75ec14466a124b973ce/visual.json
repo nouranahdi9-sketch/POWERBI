@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "b75ec14466a124b973ce",
   "position": {
     "x": 20,
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "dim_calendar.day_date",
-              "nativeQueryRef": "day_date",
-              "active": true
+              "nativeQueryRef": "Journalier",
+              "active": true,
+              "displayName": "Journalier"
             }
           ],
           "fieldParameters": [
@@ -45,6 +46,25 @@
               },
               "index": 0,
               "length": 1
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_utilities_hourly"
+                    }
+                  },
+                  "Property": "Infobulle meteo"
+                }
+              },
+              "queryRef": "fact_utilities_hourly.Infobulle meteo",
+              "nativeQueryRef": "Infobulle meteo",
+              "displayName": "Météo"
             }
           ]
         },
@@ -83,25 +103,6 @@
               "queryRef": "fact_utilities_hourly.Courbe humidite",
               "nativeQueryRef": "Courbe humidite",
               "displayName": "Humidité (%)"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Infobulle meteo"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Infobulle meteo",
-              "nativeQueryRef": "Infobulle meteo",
-              "displayName": "Météo"
             }
           ]
         }
@@ -228,13 +229,6 @@
         {
           "properties": {
             "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "secShow": {
               "expr": {
                 "Literal": {
                   "Value": "true"

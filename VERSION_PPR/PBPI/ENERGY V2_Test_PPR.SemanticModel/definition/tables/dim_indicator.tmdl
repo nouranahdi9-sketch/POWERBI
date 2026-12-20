@@ -39,8 +39,8 @@ table dim_indicator
 
 	column level
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: c8dc2292-c68b-5078-92df-a0c4cf3db7b5
 		summarizeBy: none
 		sourceColumn: level
@@ -103,8 +103,8 @@ table dim_indicator
 
 	column has_data
 		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
 		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: 2b9b04dd-3f74-5af0-a6cd-46f09a9c45d9
 		summarizeBy: none
 		sourceColumn: has_data
@@ -113,8 +113,8 @@ table dim_indicator
 
 	column display_order
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 049e5640-d042-58f9-a831-4941b1f9d14e
 		summarizeBy: none
 		sourceColumn: display_order
@@ -149,8 +149,8 @@ table dim_indicator
 
 	column depth = PATHLENGTH(dim_indicator[path])
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 1c3b8704-ba64-5876-8a54-852e28ee8dfa
 		summarizeBy: none
 
@@ -171,8 +171,8 @@ table dim_indicator
 			RETURN
 			    IF(dim_indicator[production_line] IN {"N1", "N2"} && LigneParent = "SITE", 1, 0)
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: cdbccb1b-00a7-5d85-a18e-92b4fe1c71b8
 		summarizeBy: none
 
@@ -250,3 +250,4 @@ table dim_indicator
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+
