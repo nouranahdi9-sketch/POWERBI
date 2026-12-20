@@ -346,11 +346,82 @@ table fact_utilities_hourly
 			        NOT ISFILTERED(dim_indicator[Indicateur]) || NbSel = 0,
 			            "Aucun indicateur sélectionné. Ouvrir la liste « Indicateurs » pour en cocher.",
 			        [Selection valide] = 0, [Info selection],
-			        COUNTROWS(Hauts) > 1, Noms,
-			        NbSel > COUNTROWS(Hauts), "Parent affiché : " & Noms,
-			        "Affiché : " & Noms
+			        // sinon : les pastilles (mesure Pastilles) remplacent le texte
+			        " "
 			    )
 		lineageTag: 8ab44596-d812-5cee-9bd8-0a88ac0fd1c5
+
+	measure Pastilles =
+			// Pastilles sous le titre de l'histogramme (maquette) : une pastille par indicateur affiche,
+			// rond de la meme couleur que sa ligne dans la courbe (couleurs du theme dans l'ordre des indicateurs coches).
+			// Image SVG : seule facon d'avoir des ronds de couleurs differentes sur une meme ligne.
+			VAR Sel =
+			    CALCULATETABLE(
+			        SUMMARIZE(dim_indicator, dim_indicator[indicator_code], dim_indicator[path], dim_indicator[display_order],
+			            dim_indicator[indicator_full_label], dim_indicator[energy]),
+			        ALLSELECTED(dim_indicator)
+			    )
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR Hauts =
+			    FILTER(
+			        Sel,
+			        VAR c = dim_indicator[indicator_code]
+			        VAR p = dim_indicator[path]
+			        RETURN
+			            ISEMPTY(FILTER(Sel, dim_indicator[indicator_code] <> c && PATHCONTAINS(p, dim_indicator[indicator_code])))
+			    )
+			VAR Prefixe =
+			    SWITCH(
+			        TRUE(),
+			        COUNTROWS(Hauts) > 1, "",
+			        COUNTROWS(Sel) > COUNTROWS(Hauts), "Parent affiché :",
+			        "Affiché :"
+			    )
+			VAR X0 = IF(Prefixe = "", 0, LEN(Prefixe) * 7 + 10)
+			VAR T1 =
+			    ADDCOLUMNS(
+			        Hauts,
+			        "@lab",
+			            SUBSTITUTE(
+			                SUBSTITUTE(
+			                    IF(Mix, SWITCH(dim_indicator[energy], "Biomasse", "Chaleur biomasse", dim_indicator[energy]) & " · ")
+			                        & dim_indicator[indicator_full_label],
+			                    "&", "&amp;"
+			                ),
+			                "<", "&lt;"
+			            ),
+			        "@rang",
+			            VAR o = dim_indicator[display_order]
+			            RETURN COUNTROWS(FILTER(Sel, dim_indicator[display_order] < o))
+			    )
+			VAR T2 = ADDCOLUMNS(T1, "@w", 38 + LEN([@lab]) * 7)
+			VAR T3 =
+			    ADDCOLUMNS(
+			        T2,
+			        "@x",
+			            VAR o = dim_indicator[display_order]
+			            RETURN X0 + SUMX(FILTER(T2, dim_indicator[display_order] < o), [@w] + 28)
+			    )
+			VAR Pastilles =
+			    CONCATENATEX(
+			        T3,
+			        VAR x = [@x]
+			        VAR c = SWITCH(MOD([@rang], 8), 0, "2A78D6", 1, "008300", 2, "E87BA4", 3, "EDA100", 4, "1BAF7A", 5, "EB6834", 6, "4A3AA7", "E34948")
+			        RETURN
+			            IF(x > X0, "<text x='" & (x - 18) & "' y='18' fill='%236B7280'>+</text>")
+			                & "<rect x='" & x & "' y='2' width='" & [@w] & "' height='24' rx='12' fill='%23EEF0F3'/>"
+			                & "<circle cx='" & (x + 14) & "' cy='14' r='5' fill='%23" & c & "'/>"
+			                & "<text x='" & (x + 26) & "' y='18' fill='%23111827'>" & [@lab] & "</text>",
+			        "",
+			        dim_indicator[display_order], ASC
+			    )
+			VAR Ok = ISFILTERED(dim_indicator[Indicateur]) && NOT ISEMPTY(Sel) && [Selection valide] = 1
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='28' viewBox='0 0 1200 28' font-family='Segoe UI, sans-serif' font-size='13'>"
+			        & IF(Ok, IF(Prefixe <> "", "<text x='0' y='18' fill='%23374151'>" & Prefixe & "</text>") & Pastilles)
+			        & "</svg>"
+		lineageTag: 51d9a895-cf71-553d-9941-c0c6b0a21e2e
+		dataCategory: ImageUrl
 
 	measure 'Couleur message' = IF([Selection valide] = 0, "#DC2626", "#374151")
 		lineageTag: d29a7350-4538-5aa5-97e7-b7f1b1e45a5d
