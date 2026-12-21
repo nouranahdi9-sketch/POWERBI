@@ -398,7 +398,7 @@ table fact_utilities_hourly
 			IF(
 			    [Selection valide] = 0,
 			    [Rappel],
-			    FORMAT([Debut periode], "dd/mm/yyyy") & "  →  " & FORMAT([Fin periode], "dd/mm/yyyy")
+			    "Du " & FORMAT([Debut periode], "dd/mm/yyyy") & " au " & FORMAT([Fin periode], "dd/mm/yyyy")
 			)
 		lineageTag: e6e9f71e-aaa5-5503-b3a1-6d2d7ba61cb7
 
