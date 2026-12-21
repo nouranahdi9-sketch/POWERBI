@@ -120,6 +120,13 @@
                   "Value": "0D"
                 }
               }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
             }
           },
           "selector": {
