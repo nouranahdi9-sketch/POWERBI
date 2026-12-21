@@ -1,8 +1,14 @@
 // =====================================================================
 // Tests des données de la page « Par période » - requêtes DAX
-// À coller une par une dans Power BI Desktop, vue « Requête DAX », puis Exécuter.
+// À coller en entier dans Power BI Desktop, vue « Requête DAX », puis Exécuter :
+// un onglet de résultat par requête (D1 à D6).
 // Aucune requête ne modifie le modèle.
 // =====================================================================
+
+// Dates de la requête D5 (à changer si besoin)
+DEFINE
+    VAR Debut = DATE(2026, 11, 1)
+    VAR Fin   = DATE(2026, 11, 30)
 
 
 // ---------------------------------------------------------------------
@@ -96,12 +102,9 @@ ORDER BY dim_indicator[indicator_code]
 
 // ---------------------------------------------------------------------
 // D5. Total par indicateur sur une période choisie
-//     Change les 2 dates, puis compare avec les cartes du rapport
-//     (bouton « Personnalisée » avec les mêmes dates, case tonne décochée).
+//     Les 2 dates sont en haut du fichier (Debut, Fin) : change-les, puis compare
+//     avec les cartes du rapport (bouton « Personnalisée », mêmes dates, case tonne décochée).
 // ---------------------------------------------------------------------
-DEFINE
-    VAR Debut = DATE(2026, 11, 1)
-    VAR Fin   = DATE(2026, 11, 30)
 EVALUATE
 SUMMARIZECOLUMNS(
     dim_indicator[production_line],
