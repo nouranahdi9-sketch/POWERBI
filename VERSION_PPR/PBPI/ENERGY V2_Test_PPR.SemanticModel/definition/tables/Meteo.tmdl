@@ -28,7 +28,7 @@ table Meteo
 				// Pastilles sous la courbe : courbes meteo a afficher
 				DATATABLE(
 				    "Meteo", STRING, "Ordre", INTEGER,
-				    {{"Température extérieure (T°)", 1}, {"Humidité de l'air (%)", 2}}
+				    {{"Température prévue (T°)", 1}, {"Humidité prévue (%)", 2}}
 				)
 
 	annotation PBI_Id = 4a1f2a01b6e55afb92f6f03c11fe71ea

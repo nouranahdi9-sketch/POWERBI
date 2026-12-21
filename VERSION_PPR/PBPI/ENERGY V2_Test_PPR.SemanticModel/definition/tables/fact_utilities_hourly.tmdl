@@ -518,8 +518,8 @@ table fact_utilities_hourly
 
 	measure 'Unite meteo' =
 			// Unite de la meteo choisie, ecrite en haut de l'axe de droite de la courbe (comme la maquette)
-			VAR TOn = NOT ISFILTERED(Meteo[Meteo]) || "Température extérieure (T°)" IN VALUES(Meteo[Meteo])
-			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo])
+			VAR TOn = NOT ISFILTERED(Meteo[Meteo]) || "Température prévue (T°)" IN VALUES(Meteo[Meteo])
+			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité prévue (%)" IN VALUES(Meteo[Meteo])
 			RETURN SWITCH(TRUE(), TOn && HOn, "T°C / HR %", HOn, "HR %", "T°C")
 		lineageTag: 47510ee0-a022-5107-a64f-88ce4a6fbc17
 
@@ -803,21 +803,21 @@ table fact_utilities_hourly
 
 	measure 'Courbe temperature' =
 			// Courbe en pointilles du graphique meteo, si la pastille « Temperature exterieure » est cochee
-			IF([Meteo jour dans periode] = 1 && ISFILTERED(Meteo[Meteo]) && "Température extérieure (T°)" IN VALUES(Meteo[Meteo]), [Temperature exterieure])
+			IF([Meteo jour dans periode] = 1 && ISFILTERED(Meteo[Meteo]) && "Température prévue (T°)" IN VALUES(Meteo[Meteo]), [Temperature exterieure])
 		formatString: 0.0
 		lineageTag: edc7dfd6-056f-530e-913b-7ca1d97f2055
 
 	measure 'Courbe humidite' =
 			// Courbe en pointilles du graphique meteo, si la pastille « Humidite de l'air » est cochee
 			// Les deux choisies (Ctrl) : temperature et humidite ensemble sur l'axe de droite
-			IF([Meteo jour dans periode] = 1 && ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo]), [Humidite air])
+			IF([Meteo jour dans periode] = 1 && ISFILTERED(Meteo[Meteo]) && "Humidité prévue (%)" IN VALUES(Meteo[Meteo]), [Humidite air])
 		formatString: 0
 		lineageTag: 402db8b3-ea69-5cca-9d64-b6caa9d4946d
 
 	measure 'Texte meteo' =
 			// « T° 12,3 °C · Humidite 80 % » selon les pastilles cochees ; vide si rien de coche
-			VAR TOn = ISFILTERED(Meteo[Meteo]) && "Température extérieure (T°)" IN VALUES(Meteo[Meteo])
-			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo])
+			VAR TOn = ISFILTERED(Meteo[Meteo]) && "Température prévue (T°)" IN VALUES(Meteo[Meteo])
+			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité prévue (%)" IN VALUES(Meteo[Meteo])
 			VAR T = [Temperature exterieure]
 			VAR Hu = [Humidite air]
 			RETURN
@@ -836,8 +836,8 @@ table fact_utilities_hourly
 
 	measure 'Titre meteo' =
 			// Titre du graphique meteo : consigne, ville, ou absence de donnees sur la periode
-			VAR TOn = ISFILTERED(Meteo[Meteo]) && "Température extérieure (T°)" IN VALUES(Meteo[Meteo])
-			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité de l'air (%)" IN VALUES(Meteo[Meteo])
+			VAR TOn = ISFILTERED(Meteo[Meteo]) && "Température prévue (T°)" IN VALUES(Meteo[Meteo])
+			VAR HOn = ISFILTERED(Meteo[Meteo]) && "Humidité prévue (%)" IN VALUES(Meteo[Meteo])
 			VAR Lignes = CALCULATETABLE(VALUES(dim_indicator[production_line]), ALLSELECTED(dim_indicator))
 			VAR Ville = CALCULATE(SELECTEDVALUE(fact_weather_daily[weather_site]), TREATAS(Lignes, fact_weather_daily[production_line]))
 			VAR Derniere = CALCULATE(MAX(fact_weather_daily[day_date]), TREATAS(Lignes, fact_weather_daily[production_line]))
@@ -853,7 +853,7 @@ table fact_utilities_hourly
 			RETURN
 			    SWITCH(
 			        TRUE(),
-			        NOT (TOn || HOn), "Météo : cocher « Température extérieure (T°) » ou « Humidité de l'air (%) »",
+			        NOT (TOn || HOn), "Météo : cocher « Température prévue (T°) » ou « Humidité prévue (%) »",
 			        ISBLANK(Ville), "Météo : non disponible pour cette sélection",
 			        NbJours = 0, "Météo " & Ville & " : pas de donnée sur la période (dernière donnée : " & FORMAT(Derniere, "dd/mm/yyyy") & ")",
 			        "Météo " & Ville
