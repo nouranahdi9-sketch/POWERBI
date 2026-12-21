@@ -62,25 +62,28 @@ RETURN
 
 
 // ---------------------------------------------------------------------
-// D3. Jours incomplets : moins (ou plus) d'heures que prévu
-//     (24 ; 23 fin mars ; 25 fin octobre). Le dernier jour chargé peut être incomplet.
+// D3. Jours incomplets ou vides, entre le premier et le dernier jour de chaque indicateur
+//     Heures attendues : 24 ; 23 fin mars ; 25 fin octobre.
+//     "Jour vide" = aucune heure chargée ce jour-là. Le dernier jour chargé peut être incomplet.
 // ---------------------------------------------------------------------
 EVALUATE
-VAR Jours =
-    SUMMARIZECOLUMNS(
-        dim_indicator[indicator_code],
-        dim_calendar[day_date],
-        "Heures presentes", COUNTROWS(fact_utilities_hourly)
+VAR Grille =
+    GENERATE(
+        FILTER(VALUES(dim_indicator[indicator_code]), CALCULATE(COUNTROWS(fact_utilities_hourly)) > 0),
+        VAR Premier = CALCULATE(MIN(fact_utilities_hourly[date_local]))
+        VAR Dernier = CALCULATE(MAX(fact_utilities_hourly[date_local]))
+        RETURN FILTER(ALL(dim_calendar[day_date]), dim_calendar[day_date] >= Premier && dim_calendar[day_date] <= Dernier)
+    )
+VAR Comptes =
+    ADDCOLUMNS(
+        Grille,
+        "Heures presentes", CALCULATE(COUNTROWS(fact_utilities_hourly)) + 0,
+        "Heures attendues", LOOKUPVALUE(dim_calendar[Heures du jour], dim_calendar[day_date], dim_calendar[day_date])
     )
 RETURN
-    FILTER(
-        ADDCOLUMNS(
-            Jours,
-            "Heures attendues",
-                VAR d = dim_calendar[day_date]
-                RETURN CALCULATE(MAX(dim_calendar[Heures du jour]), REMOVEFILTERS(dim_calendar), dim_calendar[day_date] = d)
-        ),
-        [Heures presentes] <> [Heures attendues]
+    ADDCOLUMNS(
+        FILTER(Comptes, [Heures presentes] <> [Heures attendues]),
+        "Type", IF([Heures presentes] = 0, "Jour vide", "Jour incomplet")
     )
 ORDER BY dim_indicator[indicator_code], dim_calendar[day_date]
 
