@@ -40,7 +40,7 @@ table fact_utilities_hourly
 			VAR u =
 			    IF(COUNTROWS(Brutes) = 1, MAXX(Brutes, [u]), IF(COUNTROWS(Familles) = 1, MAXX(Familles, [f])))
 			RETURN
-			    IF(ISBLANK(u), "", u & IF(ISFILTERED('Par tonne'[Par tonne]), "/t"))
+			    IF(ISBLANK(u), "", u & IF([Par tonne actif], "/t"))
 		lineageTag: a09288b7-1295-5098-84ea-32e055f776e3
 
 	measure 'Info selection' =
@@ -85,7 +85,7 @@ table fact_utilities_hourly
 			    )
 			RETURN
 			    IF(
-			        ISFILTERED('Par tonne'[Par tonne]),
+			        [Par tonne actif],
 			        AVERAGEX(
 			            Hauts,
 			            VAR l = dim_indicator[production_line]
@@ -95,7 +95,7 @@ table fact_utilities_hourly
 			                    CALCULATE(SUM(fact_tonnage_daily[malt_tonnes]), fact_tonnage_daily[production_line] = l)
 			                )
 			        ),
-			        CALCULATE(SUM(fact_utilities_hourly[value]), Hauts)
+			        CALCULATE([Somme valeur], Hauts)
 			    )
 		formatString: #,0
 		lineageTag: 7808f2dc-abff-5279-a8bf-9aa25470f7a7
@@ -227,7 +227,7 @@ table fact_utilities_hourly
 			    IF(
 			        ISBLANK(v),
 			        "",
-			        "- - -  Moyenne " & FORMAT(v, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
+			        "- - -  Moyenne " & FORMAT(v, [Format nombre]) & " " & [Unite affichee]
 			    )
 		lineageTag: 991f89d2-4cf9-5a78-9f69-4691c1814ed7
 
@@ -238,7 +238,7 @@ table fact_utilities_hourly
 			    IF(
 			        ISBLANK(v),
 			        "Moyenne",
-			        "Moyenne " & FORMAT(v, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
+			        "Moyenne " & FORMAT(v, [Format nombre]) & " " & [Unite affichee]
 			    )
 		lineageTag: 7ddbc2b7-7308-5dd6-9374-3bb6a1c1be94
 
@@ -252,14 +252,14 @@ table fact_utilities_hourly
 			VAR Manq = [Jours manquants]
 			VAR NbJours = COUNTROWS(FILTER(VALUES(dim_calendar[day_date]), dim_calendar[day_date] <= Dmax))
 			VAR Partiel = m = Fin && Dmax < EOMONTH(Dmax, 0)
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR ParTonne = [Par tonne actif]
 			VAR u = [Unite affichee]
-			VAR ParJour = IF(NOT ParTonne, DIVIDE(v, NbJours - Manq))
+			VAR ParJour = IF(NOT ParTonne && SELECTEDVALUE(dim_indicator[unit]) <> "COP", DIVIDE(v, NbJours - Manq))
 			RETURN
 			    IF(
 			        ISBLANK(v),
 			        IF(Dans12 && [Selection valide] = 1, "Aucune donnée · Données manquantes : " & Manq & " j"),
-			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			        FORMAT(v, [Format nombre]) & " " & u
 			            & IF(NOT ISBLANK(ParJour), " · " & FORMAT(ParJour, "#,0") & " " & u & " par jour")
 			            & IF(Partiel, " · mois partiel (" & NbJours & " j)")
 			            & IF(Manq > 0, " · Données manquantes : " & Manq & " j")
@@ -281,7 +281,7 @@ table fact_utilities_hourly
 			    IF(
 			        ISBLANK(vN1),
 			        IF(Dans12 && [Selection valide] = 1, "Aucune donnée · Données manquantes : " & ManqN1 & " j"),
-			        FORMAT(vN1, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
+			        FORMAT(vN1, [Format nombre]) & " " & [Unite affichee]
 			            & IF(NOT ISBLANK(Ecart), " (" & FORMAT(Ecart, "+0 %;-0 %;0 %") & ")")
 			            & IF(ManqN1 > 0, " · " & ManqN1 & " j manquants")
 			    )
@@ -314,7 +314,7 @@ table fact_utilities_hourly
 			RETURN IF(NOT ISBLANK(c) && c = SELECTEDVALUE('Couleur barre'[Couleur]), IF(ISBLANK(v), [Mois - Repere], v))
 		lineageTag: ec84158e-23cb-5ef9-ad8b-564be53fb72d
 
-		formatStringDefinition = IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+		formatStringDefinition = [Format nombre]
 
 	measure 'Mois - Repere' =
 			// Hauteur du repere jaune d'un mois sans donnee : 3 % de la plus haute barre des 24 mois (N et N-1)
@@ -433,14 +433,14 @@ table fact_utilities_hourly
 			// Valeur d'un indicateur pour un jour (ou une heure), sans exclusion parent / enfant.
 			// Jour incomplet = vide : la courbe est coupee, jamais ramenee a 0.
 			// Par tonne : kWh du jour / tonnes du jour de la ligne ; pas de sens a l'heure.
-			VAR v = SUM(fact_utilities_hourly[value])
+			VAR v = [Somme valeur]
 			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
 			VAR Attendu = SUMX(VALUES(dim_calendar[day_date]), CALCULATE(MAX(dim_calendar[Heures du jour])))
 			VAR Complet = Horaire || COUNTROWS(fact_utilities_hourly) >= Attendu
 			VAR l = SELECTEDVALUE(dim_indicator[production_line])
 			VAR t = CALCULATE(SUM(fact_tonnage_daily[malt_tonnes]), fact_tonnage_daily[production_line] = l)
 			RETURN
-			    IF(Complet, IF(ISFILTERED('Par tonne'[Par tonne]), IF(NOT Horaire, DIVIDE(v, t)), v))
+			    IF(Complet, IF([Par tonne actif], IF(NOT Horaire, DIVIDE(v, t)), v))
 		formatString: #,0
 		lineageTag: 8024643d-bbd7-5a72-88b2-d173131dccef
 
@@ -462,7 +462,7 @@ table fact_utilities_hourly
 		lineageTag: f2fb0886-bc83-52cb-ab32-2b535c0209ba
 
 		formatStringDefinition =
-				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+				[Format nombre]
 
 	measure 'Courbe 2' =
 			// Ligne n°2 de la courbe : le 2e indicateur coche (ordre de la liste). Pas de champ « Legende »,
@@ -473,7 +473,7 @@ table fact_utilities_hourly
 		lineageTag: cc310962-a590-5a6e-bfe1-e30675286326
 
 		formatStringDefinition =
-				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+				[Format nombre]
 
 	measure 'Courbe 3' =
 			// Ligne n°3 de la courbe : le 3e indicateur coche (ordre de la liste). Pas de champ « Legende »,
@@ -484,7 +484,7 @@ table fact_utilities_hourly
 		lineageTag: 05b22606-b204-5e4f-a448-eabbdf2a2f9f
 
 		formatStringDefinition =
-				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+				[Format nombre]
 
 	measure 'Courbe 4' =
 			// Ligne n°4 de la courbe : le 4e indicateur coche (ordre de la liste). Pas de champ « Legende »,
@@ -495,7 +495,7 @@ table fact_utilities_hourly
 		lineageTag: ba7d37c4-a3dd-5f92-a32c-cb64844699ec
 
 		formatStringDefinition =
-				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+				[Format nombre]
 
 	measure 'Courbe 5' =
 			// Ligne n°5 de la courbe : le 5e indicateur coche (ordre de la liste). Pas de champ « Legende »,
@@ -506,7 +506,7 @@ table fact_utilities_hourly
 		lineageTag: 2f1610f1-2c75-5f04-bf2d-09e7a829d8c5
 
 		formatStringDefinition =
-				IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+				[Format nombre]
 
 	measure 'Couleur indicateur' =
 			// Couleur de l'indicateur dans la courbe (1er bleu, 2e or, 3e vert, 4e rouge, 5e violet), pour le total des cartes
@@ -521,7 +521,7 @@ table fact_utilities_hourly
 			VAR F = [Fin periode]
 			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
 			VAR Jour = IF(Horaire, MAX(fact_utilities_hourly[date_local]), MAX(dim_calendar[day_date]))
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR ParTonne = [Par tonne actif]
 			VAR Liste =
 			    CONCATENATEX(
 			        VALUES(dim_indicator[display_order]),
@@ -529,7 +529,7 @@ table fact_utilities_hourly
 			        VAR v = CALCULATE([Courbe], dim_indicator[display_order] = o)
 			        VAR n = CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o)
 			        VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t")
-			        RETURN n & " : " & IF(ISBLANK(v), "Donnée manquante", FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u),
+			        RETURN n & " : " & IF(ISBLANK(v), "Donnée manquante", FORMAT(v, [Format nombre]) & " " & u),
 			        "   |   ",
 			        dim_indicator[display_order], ASC
 			    )
@@ -558,14 +558,14 @@ table fact_utilities_hourly
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			VAR ParTonne = [Par tonne actif]
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)") & IF(SELECTEDVALUE(dim_indicator[unit]) = "COP", " (moyenne)")
 			RETURN
 			    SWITCH(
 			        TRUE(),
 			        ISBLANK(o) || [Selection valide] <> 1, " ",
 			        ISBLANK(v), "Pas de donnée",
-			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			        FORMAT(v, [Format nombre]) & " " & u
 			    )
 		lineageTag: 8f5e6716-f7e1-5038-9957-0a9613240d06
 
@@ -589,14 +589,14 @@ table fact_utilities_hourly
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			VAR ParTonne = [Par tonne actif]
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)") & IF(SELECTEDVALUE(dim_indicator[unit]) = "COP", " (moyenne)")
 			RETURN
 			    SWITCH(
 			        TRUE(),
 			        ISBLANK(o) || [Selection valide] <> 1, " ",
 			        ISBLANK(v), "Pas de donnée",
-			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			        FORMAT(v, [Format nombre]) & " " & u
 			    )
 		lineageTag: a66f5784-ddf4-580d-a638-3e52f6635533
 
@@ -620,14 +620,14 @@ table fact_utilities_hourly
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			VAR ParTonne = [Par tonne actif]
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)") & IF(SELECTEDVALUE(dim_indicator[unit]) = "COP", " (moyenne)")
 			RETURN
 			    SWITCH(
 			        TRUE(),
 			        ISBLANK(o) || [Selection valide] <> 1, " ",
 			        ISBLANK(v), "Pas de donnée",
-			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			        FORMAT(v, [Format nombre]) & " " & u
 			    )
 		lineageTag: 2d2f90a5-7076-544d-98c8-d741784a9400
 
@@ -651,14 +651,14 @@ table fact_utilities_hourly
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			VAR ParTonne = [Par tonne actif]
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)") & IF(SELECTEDVALUE(dim_indicator[unit]) = "COP", " (moyenne)")
 			RETURN
 			    SWITCH(
 			        TRUE(),
 			        ISBLANK(o) || [Selection valide] <> 1, " ",
 			        ISBLANK(v), "Pas de donnée",
-			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			        FORMAT(v, [Format nombre]) & " " & u
 			    )
 		lineageTag: ad6eafe6-94ac-573e-9f1d-83e096a819f7
 
@@ -682,14 +682,14 @@ table fact_utilities_hourly
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
 			VAR v = IF(NOT ISBLANK(o), CALCULATE([Total periode], dim_indicator[display_order] = o))
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
-			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)")
+			VAR ParTonne = [Par tonne actif]
+			VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t (moyenne)") & IF(SELECTEDVALUE(dim_indicator[unit]) = "COP", " (moyenne)")
 			RETURN
 			    SWITCH(
 			        TRUE(),
 			        ISBLANK(o) || [Selection valide] <> 1, " ",
 			        ISBLANK(v), "Pas de donnée",
-			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			        FORMAT(v, [Format nombre]) & " " & u
 			    )
 		lineageTag: 957cd330-f731-552b-8a90-f64597d093f0
 
@@ -740,7 +740,7 @@ table fact_utilities_hourly
 			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
 			VAR Jour = IF(Horaire, MAX(fact_utilities_hourly[date_local]), MAX(dim_calendar[day_date]))
 			VAR v = [Courbe]
-			VAR ParTonne = ISFILTERED('Par tonne'[Par tonne])
+			VAR ParTonne = [Par tonne actif]
 			VAR u = SELECTEDVALUE(dim_indicator[unit]) & IF(ParTonne, "/t")
 			VAR NbSel = COUNTROWS(CALCULATETABLE(VALUES(dim_indicator[indicator_code]), ALLSELECTED(dim_indicator)))
 			VAR Veille =
@@ -755,7 +755,7 @@ table fact_utilities_hourly
 			        IF(
 			            ISBLANK(v),
 			            "Donnée manquante",
-			            FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
+			            FORMAT(v, [Format nombre]) & " " & u
 			                & IF(NOT ISBLANK(Variation), "   (" & FORMAT(Variation, "+0.0 %;-0.0 %;0 %") & " vs veille)")
 			        )
 			            & IF([Texte meteo] <> "", "   ·   " & [Texte meteo])
@@ -884,12 +884,31 @@ table fact_utilities_hourly
 			    )
 		lineageTag: d52ca83b-0db8-5a36-bb7a-6be6450ee215
 
+	measure 'Par tonne actif' =
+			// « Ramener a la tonne » coche, sauf pour le COP (ce n'est ni des kWh ni des m³)
+			ISFILTERED('Par tonne'[Par tonne]) && SELECTEDVALUE(dim_indicator[unit]) <> "COP"
+		lineageTag: 80c3929f-1f8e-45e0-beff-b9d3d189e2e9
+
+	measure 'Format nombre' =
+			// COP : 2 decimales ; par tonne : 1 decimale ; sinon entier
+			IF(SELECTEDVALUE(dim_indicator[unit]) = "COP", "#,0.00", IF([Par tonne actif], "#,0.0", "#,0"))
+		lineageTag: 64432f50-945e-4775-ab61-74969409b04c
+
+	measure 'Somme valeur' =
+			// Valeur des heures en contexte : somme, sauf le COP = moyenne des heures (specs : « Pour un ratio ou le COP : la moyenne »)
+			IF(
+			    SELECTEDVALUE(dim_indicator[unit]) = "COP",
+			    AVERAGE(fact_utilities_hourly[value]),
+			    SUM(fact_utilities_hourly[value])
+			)
+		lineageTag: c8ad49e5-0d58-4211-ae1e-4b929ac257b1
+
 	measure 'Total periode' =
 			// Carte au-dessus de la courbe : total de l'indicateur sur la periode (jours manquants ignores).
 			// Par tonne : kWh de la periode / tonnes de la periode de sa ligne (une moyenne).
 			VAR D = [Debut periode]
 			VAR F = [Fin periode]
-			VAR v = CALCULATE(SUM(fact_utilities_hourly[value]), KEEPFILTERS(dim_calendar[day_date] >= D && dim_calendar[day_date] <= F))
+			VAR v = CALCULATE([Somme valeur], KEEPFILTERS(dim_calendar[day_date] >= D && dim_calendar[day_date] <= F))
 			VAR l = SELECTEDVALUE(dim_indicator[production_line])
 			VAR t =
 			    CALCULATE(
@@ -898,14 +917,19 @@ table fact_utilities_hourly
 			        fact_tonnage_daily[production_line] = l
 			    )
 			RETURN
-			    IF([Selection valide] = 1, IF(ISFILTERED('Par tonne'[Par tonne]), DIVIDE(v, t), v))
+			    IF([Selection valide] = 1, IF([Par tonne actif], DIVIDE(v, t), v))
 		lineageTag: ba89f72a-4e11-5ec8-a4cf-40f84e5293e3
 
 		formatStringDefinition =
 				// Format avec l'unite de l'indicateur ; par tonne : « kWh/t (moyenne) »
 				VAR u = SELECTEDVALUE(dim_indicator[unit])
 				RETURN
-				    IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0 """ & u & "/t (moyenne)""", "#,0 """ & u & """")
+				    SWITCH(
+				        TRUE(),
+				        u = "COP", "#,0.00 ""COP (moyenne)""",
+				        [Par tonne actif], "#,0.0 """ & u & "/t (moyenne)""",
+				        "#,0 """ & u & """"
+				    )
 
 	column indicator_code
 		dataType: string
