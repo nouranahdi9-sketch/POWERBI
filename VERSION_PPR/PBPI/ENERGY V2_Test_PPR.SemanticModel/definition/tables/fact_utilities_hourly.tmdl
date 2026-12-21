@@ -151,23 +151,31 @@ table fact_utilities_hourly
 		lineageTag: 6ac405e1-f1ca-55c4-be2b-eceb0a7a7494
 
 	measure 'Mois - Couleur courante' =
-			// Bleu : mois complet. Jaune : au moins un jour manquant. Vide sans barre (sinon tous les mois s'affichent).
-			IF(
-			    ISBLANK([Mois - Annee courante]),
-			    BLANK(),
-			    IF([Jours manquants] > 0, "#F59E0B", "#1D4ED8")
-			)
+			// Bleu : mois complet. Jaune : au moins un jour manquant, ou aucune donnee (le mois reste sur l'axe).
+			// Vide hors des 12 derniers mois (sinon tous les mois s'affichent).
+			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Actif = [Selection valide] = 1 && m > Fin - 12 && m <= Fin
+			RETURN
+			    IF(
+			        NOT Actif,
+			        BLANK(),
+			        IF(ISBLANK([Mois - Annee courante]) || [Jours manquants] > 0, "#F59E0B", "#1D4ED8")
+			    )
 		lineageTag: bad5b626-eb28-553a-91dc-998df0812208
 
 	measure 'Mois - Couleur precedente' =
-			// Bleu clair : mois complet. Jaune clair : au moins un jour manquant (annee precedente).
+			// Bleu clair : mois complet. Jaune clair : au moins un jour manquant, ou aucune donnee (annee precedente).
 			VAR m = SELECTEDVALUE(dim_calendar[Mois index])
+			VAR Fin = [Dernier mois]
+			VAR Actif = [Selection valide] = 1 && m > Fin - 12 && m <= Fin
 			RETURN
 			    IF(
-			        ISBLANK([Mois - Annee precedente]),
+			        NOT Actif,
 			        BLANK(),
 			        IF(
-			            CALCULATE([Jours manquants], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m - 12) > 0,
+			            ISBLANK([Mois - Annee precedente])
+			                || CALCULATE([Jours manquants], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = m - 12) > 0,
 			            "#FDE68A",
 			            "#C7D2FE"
 			        )
@@ -250,7 +258,7 @@ table fact_utilities_hourly
 			RETURN
 			    IF(
 			        ISBLANK(v),
-			        BLANK(),
+			        IF(Dans12 && [Selection valide] = 1, "Aucune donnée · Données manquantes : " & Manq & " j"),
 			        FORMAT(v, IF(ParTonne, "#,0.0", "#,0")) & " " & u
 			            & IF(NOT ISBLANK(ParJour), " · " & FORMAT(ParJour, "#,0") & " " & u & " par jour")
 			            & IF(Partiel, " · mois partiel (" & NbJours & " j)")
@@ -272,7 +280,7 @@ table fact_utilities_hourly
 			RETURN
 			    IF(
 			        ISBLANK(vN1),
-			        BLANK(),
+			        IF(Dans12 && [Selection valide] = 1, "Aucune donnée · Données manquantes : " & ManqN1 & " j"),
 			        FORMAT(vN1, IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")) & " " & [Unite affichee]
 			            & IF(NOT ISBLANK(Ecart), " (" & FORMAT(Ecart, "+0 %;-0 %;0 %") & ")")
 			            & IF(ManqN1 > 0, " · " & ManqN1 & " j manquants")
@@ -299,11 +307,33 @@ table fact_utilities_hourly
 		lineageTag: 9870da90-2919-5d34-93b9-a69a35693e08
 
 	measure 'Mois - Barre' =
-			// Valeur de la barre, rangee dans son cas de legende ('Couleur barre') : la barre prend la couleur fixe de ce cas
+			// Valeur de la barre, rangee dans son cas de legende ('Couleur barre') : la barre prend la couleur fixe de ce cas.
+			// Mois sans aucune donnee : petit repere jaune (hauteur [Mois - Repere]), jamais une valeur 0.
 			VAR c = [Mois - Couleur]
-			RETURN IF(NOT ISBLANK(c) && c = SELECTEDVALUE('Couleur barre'[Couleur]), [Mois - Valeur])
-		formatString: #,0
+			VAR v = [Mois - Valeur]
+			RETURN IF(NOT ISBLANK(c) && c = SELECTEDVALUE('Couleur barre'[Couleur]), IF(ISBLANK(v), [Mois - Repere], v))
 		lineageTag: ec84158e-23cb-5ef9-ad8b-564be53fb72d
+
+		formatStringDefinition =
+				// Repere d'un mois sans donnee : le texte « Donnees manquantes » a la place du nombre
+				IF(
+				    ISBLANK([Mois - Valeur]) && NOT ISBLANK([Mois - Couleur]),
+				    """Données manquantes""",
+				    IF(ISFILTERED('Par tonne'[Par tonne]), "#,0.0", "#,0")
+				)
+
+	measure 'Mois - Repere' =
+			// Hauteur du repere jaune d'un mois sans donnee : 3 % de la plus haute barre des 24 mois (N et N-1)
+			VAR Fin = [Dernier mois]
+			VAR Mx =
+			    MAXX(
+			        GENERATESERIES(Fin - 23, Fin, 1),
+			        VAR i = [Value]
+			        RETURN CALCULATE([Valeur mois], REMOVEFILTERS(dim_calendar), dim_calendar[Mois index] = i)
+			    )
+			RETURN IF(ISBLANK(Mx) || Mx <= 0, 1, Mx * 0.03)
+		formatString: #,0
+		lineageTag: 3c1f6a52-8d47-4b0e-9a6e-2f5d7c9e1b84
 
 	measure 'Infobulle barre' =
 			// Infobulle de la barre survolee
