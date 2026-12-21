@@ -508,6 +508,97 @@ table fact_utilities_hourly
 		formatStringDefinition =
 				[Format nombre]
 
+	measure 'Point courbe' =
+			// Valeur de la courbe seulement sur son dernier jour (ou sa derniere heure) qui a une valeur (specs 3.3 : point sur la derniere valeur)
+			VAR D = [Debut periode]
+			VAR F = [Fin periode]
+			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
+			VAR Jours =
+			    CALCULATETABLE(
+			        VALUES(dim_calendar[day_date]),
+			        REMOVEFILTERS(dim_calendar),
+			        REMOVEFILTERS(fact_utilities_hourly[hour_local]),
+			        dim_calendar[day_date] >= D,
+			        dim_calendar[day_date] <= F
+			    )
+			VAR DerJour =
+			    MAXX(
+			        FILTER(
+			            Jours,
+			            VAR d = dim_calendar[day_date]
+			            RETURN
+			                NOT ISBLANK(
+			                    CALCULATE(
+			                        [Valeur jour indicateur],
+			                        REMOVEFILTERS(dim_calendar),
+			                        REMOVEFILTERS(fact_utilities_hourly[hour_local]),
+			                        dim_calendar[day_date] = d
+			                    )
+			                )
+			        ),
+			        dim_calendar[day_date]
+			    )
+			VAR DerHeure =
+			    CALCULATE(
+			        MAX(fact_utilities_hourly[hour_local]),
+			        REMOVEFILTERS(dim_calendar),
+			        REMOVEFILTERS(fact_utilities_hourly[hour_local]),
+			        dim_calendar[day_date] >= D,
+			        dim_calendar[day_date] <= F
+			    )
+			RETURN
+			    IF(
+			        Horaire,
+			        IF(SELECTEDVALUE(fact_utilities_hourly[hour_local]) = DerHeure, [Courbe]),
+			        IF(SELECTEDVALUE(dim_calendar[day_date]) = DerJour, [Courbe])
+			    )
+		lineageTag: df42ad5a-e29f-4357-8346-bcf67c488c10
+
+	measure 'Point 1' =
+			// Point sur la derniere valeur de la courbe n°1
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Point courbe], dim_indicator[display_order] = o))
+		lineageTag: c32b3ca8-4853-4741-8592-596a89460a7e
+
+		formatStringDefinition = [Format nombre]
+
+	measure 'Point 2' =
+			// Point sur la derniere valeur de la courbe n°2
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Point courbe], dim_indicator[display_order] = o))
+		lineageTag: fb274897-0ab8-4774-804c-0c8247101ee8
+
+		formatStringDefinition = [Format nombre]
+
+	measure 'Point 3' =
+			// Point sur la derniere valeur de la courbe n°3
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Point courbe], dim_indicator[display_order] = o))
+		lineageTag: 58418797-a4cd-4b6e-b7cd-34ed20e66ff9
+
+		formatStringDefinition = [Format nombre]
+
+	measure 'Point 4' =
+			// Point sur la derniere valeur de la courbe n°4
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Point courbe], dim_indicator[display_order] = o))
+		lineageTag: 5b42dddf-b123-4d48-aef4-92d43428e6e1
+
+		formatStringDefinition = [Format nombre]
+
+	measure 'Point 5' =
+			// Point sur la derniere valeur de la courbe n°5
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Point courbe], dim_indicator[display_order] = o))
+		lineageTag: 527982f4-26ae-46bd-9d65-8353d794bd5f
+
+		formatStringDefinition = [Format nombre]
+
 	measure 'Couleur indicateur' =
 			// Couleur de l'indicateur dans la courbe (1er bleu, 2e or, 3e vert, 4e rouge, 5e violet), pour le total des cartes
 			VAR o = SELECTEDVALUE(dim_indicator[display_order])
