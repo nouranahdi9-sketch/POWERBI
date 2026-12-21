@@ -31,25 +31,6 @@
               "displayName": "Indicateur 1"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Carte 1 detail"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Carte 1 detail",
-              "nativeQueryRef": "Carte 1 detail",
-              "displayName": "Définition, calcul, source"
-            }
-          ]
         }
       }
     },

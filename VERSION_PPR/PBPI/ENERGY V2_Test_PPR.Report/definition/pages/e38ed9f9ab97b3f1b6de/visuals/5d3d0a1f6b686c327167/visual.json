@@ -85,21 +85,6 @@
               "queryRef": "fact_utilities_hourly.Infobulle barre",
               "nativeQueryRef": "Infobulle barre",
               "displayName": "Détail"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_utilities_hourly"
-                    }
-                  },
-                  "Property": "Detail mesures"
-                }
-              },
-              "queryRef": "fact_utilities_hourly.Detail mesures",
-              "nativeQueryRef": "Detail mesures",
-              "displayName": "Définition, calcul, source"
             }
           ]
         },
