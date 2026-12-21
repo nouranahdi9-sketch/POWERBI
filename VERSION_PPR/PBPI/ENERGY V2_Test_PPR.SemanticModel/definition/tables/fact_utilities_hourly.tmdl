@@ -314,13 +314,7 @@ table fact_utilities_hourly
 			RETURN IF(NOT ISBLANK(c) && c = SELECTEDVALUE('Couleur barre'[Couleur]), IF(ISBLANK(v), [Mois - Repere], v))
 		lineageTag: ec84158e-23cb-5ef9-ad8b-564be53fb72d
 
-		formatStringDefinition =
-				// Repere d'un mois sans donnee : le texte « Donnees manquantes » a la place du nombre
-				IF(
-				    ISBLANK([Mois - Valeur]) && NOT ISBLANK([Mois - Couleur]),
-				    """Données manquantes""",
-				    [Format nombre]
-				)
+		formatStringDefinition = [Format nombre]
 
 	measure 'Mois - Repere' =
 			// Hauteur du repere jaune d'un mois sans donnee : 3 % de la plus haute barre des 24 mois (N et N-1)
