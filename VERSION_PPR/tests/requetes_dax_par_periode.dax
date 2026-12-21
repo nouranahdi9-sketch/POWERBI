@@ -1,0 +1,126 @@
+// =====================================================================
+// Tests des données de la page « Par période » - requêtes DAX
+// À coller une par une dans Power BI Desktop, vue « Requête DAX », puis Exécuter.
+// Aucune requête ne modifie le modèle.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// D1. Total par mesure et par mois (mesures lues directement chez le DE)
+//     A comparer avec le test S1 du notebook (mêmes colonnes).
+// ---------------------------------------------------------------------
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_indicator[source_prd_line],
+    dim_indicator[measure_name],
+    dim_indicator[indicator_code],
+    dim_calendar[year_month],
+    FILTER(ALL(dim_indicator[calculation]), dim_indicator[calculation] = "mesure"),
+    "Total", SUM(fact_utilities_hourly[value]),
+    "Nb heures", COUNTROWS(fact_utilities_hourly)
+)
+ORDER BY dim_indicator[source_prd_line], dim_indicator[measure_name], dim_calendar[year_month]
+
+
+// ---------------------------------------------------------------------
+// D2. Totaux : un parent = la somme de ses enfants directs, par mois.
+//     Résultat attendu : aucune ligne.
+// ---------------------------------------------------------------------
+EVALUATE
+VAR Parents =
+    SUMMARIZECOLUMNS(
+        dim_indicator[indicator_code],
+        dim_calendar[year_month],
+        FILTER(ALL(dim_indicator[calculation]), dim_indicator[calculation] = "somme des enfants"),
+        "Parent", SUM(fact_utilities_hourly[value])
+    )
+VAR Comparaison =
+    ADDCOLUMNS(
+        Parents,
+        "Enfants",
+            VAR c = dim_indicator[indicator_code]
+            VAR m = dim_calendar[year_month]
+            RETURN
+                CALCULATE(
+                    SUM(fact_utilities_hourly[value]),
+                    REMOVEFILTERS(dim_indicator),
+                    dim_indicator[parent_code] = c,
+                    dim_calendar[year_month] = m
+                )
+    )
+RETURN
+    FILTER(
+        ADDCOLUMNS(Comparaison, "Ecart", ROUND([Parent] - [Enfants], 3)),
+        [Ecart] <> 0
+    )
+
+
+// ---------------------------------------------------------------------
+// D3. Jours incomplets : moins (ou plus) d'heures que prévu
+//     (24 ; 23 fin mars ; 25 fin octobre). Le dernier jour chargé peut être incomplet.
+// ---------------------------------------------------------------------
+EVALUATE
+VAR Jours =
+    SUMMARIZECOLUMNS(
+        dim_indicator[indicator_code],
+        dim_calendar[day_date],
+        "Heures presentes", COUNTROWS(fact_utilities_hourly)
+    )
+RETURN
+    FILTER(
+        ADDCOLUMNS(
+            Jours,
+            "Heures attendues",
+                VAR d = dim_calendar[day_date]
+                RETURN CALCULATE(MAX(dim_calendar[Heures du jour]), REMOVEFILTERS(dim_calendar), dim_calendar[day_date] = d)
+        ),
+        [Heures presentes] <> [Heures attendues]
+    )
+ORDER BY dim_indicator[indicator_code], dim_calendar[day_date]
+
+
+// ---------------------------------------------------------------------
+// D4. Premier et dernier jour chargés par indicateur
+//     A comparer avec le test S4 du notebook.
+// ---------------------------------------------------------------------
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_indicator[indicator_code],
+    dim_indicator[indicator_full_label],
+    "Premier jour", MIN(fact_utilities_hourly[date_local]),
+    "Dernier jour", MAX(fact_utilities_hourly[date_local]),
+    "Nb heures", COUNTROWS(fact_utilities_hourly)
+)
+ORDER BY dim_indicator[indicator_code]
+
+
+// ---------------------------------------------------------------------
+// D5. Total par indicateur sur une période choisie
+//     Change les 2 dates, puis compare avec les cartes du rapport
+//     (bouton « Personnalisée » avec les mêmes dates, case tonne décochée).
+// ---------------------------------------------------------------------
+DEFINE
+    VAR Debut = DATE(2026, 11, 1)
+    VAR Fin   = DATE(2026, 11, 30)
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_indicator[production_line],
+    dim_indicator[indicator_full_label],
+    dim_indicator[unit],
+    KEEPFILTERS(DATESBETWEEN(dim_calendar[day_date], Debut, Fin)),
+    "Total periode", SUM(fact_utilities_hourly[value])
+)
+ORDER BY dim_indicator[production_line], dim_indicator[indicator_full_label]
+
+
+// ---------------------------------------------------------------------
+// D6. Tonnage de malt par ligne et par mois (sert au « par tonne »)
+// ---------------------------------------------------------------------
+EVALUATE
+SUMMARIZECOLUMNS(
+    fact_tonnage_daily[production_line],
+    dim_calendar[year_month],
+    "Tonnes", SUM(fact_tonnage_daily[malt_tonnes]),
+    "Nb batchs", SUM(fact_tonnage_daily[nb_batches])
+)
+ORDER BY fact_tonnage_daily[production_line], dim_calendar[year_month]
