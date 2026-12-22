@@ -383,12 +383,9 @@ table fact_utilities_hourly
 			// Debut de la periode de la courbe.
 			// Pastille « Personnalisee » : les dates du segment « Dates ». Sinon (Jour, Semaine, Mois, Annee) :
 			// la periode qui contient le dernier jour de donnees.
-			// « Periode affichee » (a la place des fleches et du bouton Aujourd'hui) : en cours (0), precedente (1)... ;
-			// en personnalise, decale de la duree choisie.
 			VAR Dmax = [Dernier jour]
 			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
-			VAR k = SELECTEDVALUE(Decalage[Decalage], 0)
-			VAR Duree = MAX('Dates choisies'[Date]) - MIN('Dates choisies'[Date]) + 1
+			VAR k = 0
 			VAR Auto =
 			    SWITCH(
 			        Fen,
@@ -398,7 +395,7 @@ table fact_utilities_hourly
 			        EDATE(DATE(YEAR(Dmax), MONTH(Dmax), 1), -k)
 			    )
 			RETURN
-			    IF(Fen = "Personnalisée", MIN('Dates choisies'[Date]) - k * Duree, Auto)
+			    IF(Fen = "Personnalisée", MIN('Dates choisies'[Date]), Auto)
 		formatString: dd/mm/yyyy
 		lineageTag: 9fc55769-90bd-54aa-9217-d38d66afd52c
 
@@ -407,8 +404,6 @@ table fact_utilities_hourly
 			VAR Dmax = [Dernier jour]
 			VAR Debut = [Debut periode]
 			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
-			VAR k = SELECTEDVALUE(Decalage[Decalage], 0)
-			VAR Duree = MAX('Dates choisies'[Date]) - MIN('Dates choisies'[Date]) + 1
 			VAR Auto =
 			    SWITCH(
 			        Fen,
@@ -418,7 +413,7 @@ table fact_utilities_hourly
 			        EOMONTH(Debut, 0)
 			    )
 			RETURN
-			    IF(Fen = "Personnalisée", MAX('Dates choisies'[Date]) - k * Duree, MIN(Auto, Dmax))
+			    IF(Fen = "Personnalisée", MAX('Dates choisies'[Date]), MIN(Auto, Dmax))
 		formatString: dd/mm/yyyy
 		lineageTag: 5055ba3c-14ed-5818-b384-7ce211acee0e
 
