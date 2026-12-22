@@ -613,12 +613,16 @@ table fact_utilities_hourly
 			VAR Horaire = ISINSCOPE(fact_utilities_hourly[hour_local])
 			VAR Jour = IF(Horaire, MAX(fact_utilities_hourly[date_local]), MAX(dim_calendar[day_date]))
 			VAR ParTonne = [Par tonne actif]
+			// Energie en prefixe quand la selection melange plusieurs energies (specs 3.1)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
 			VAR Liste =
 			    CONCATENATEX(
 			        VALUES(dim_indicator[display_order]),
 			        VAR o = dim_indicator[display_order]
 			        VAR v = CALCULATE([Courbe], dim_indicator[display_order] = o)
-			        VAR n = CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o)
+			        VAR e = CALCULATE(SELECTEDVALUE(dim_indicator[energy]), dim_indicator[display_order] = o)
+			        VAR n = IF(Mix, SWITCH(e, "Biomasse", "Chaleur biomasse", e) & " · ")
+			            & CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o)
 			        VAR u = CALCULATE(SELECTEDVALUE(dim_indicator[unit]), dim_indicator[display_order] = o) & IF(ParTonne, "/t")
 			        RETURN n & " : " & IF(ISBLANK(v), "Donnée manquante", FORMAT(v, [Format nombre]) & " " & u),
 			        "   |   ",
@@ -664,7 +668,11 @@ table fact_utilities_hourly
 			// Titre de la carte n°1 : nom du 1e indicateur coche (couleur de sa ligne dans la courbe)
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
-			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+			// Energie en prefixe quand la selection melange plusieurs energies (specs 3.1, meme regle que le rappel de l'histogramme)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR e = CALCULATE(SELECTEDVALUE(dim_indicator[energy]), dim_indicator[display_order] = o)
+			VAR Prefixe = IF(Mix, SWITCH(e, "Biomasse", "Chaleur biomasse", e) & " · ")
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, Prefixe & CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
 		lineageTag: a5f49805-1b2c-5b8d-a443-7eaf0b954636
 
 	measure 'Carte 1 fond' =
@@ -695,7 +703,11 @@ table fact_utilities_hourly
 			// Titre de la carte n°2 : nom du 2e indicateur coche (couleur de sa ligne dans la courbe)
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
-			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+			// Energie en prefixe quand la selection melange plusieurs energies (specs 3.1, meme regle que le rappel de l'histogramme)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR e = CALCULATE(SELECTEDVALUE(dim_indicator[energy]), dim_indicator[display_order] = o)
+			VAR Prefixe = IF(Mix, SWITCH(e, "Biomasse", "Chaleur biomasse", e) & " · ")
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, Prefixe & CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
 		lineageTag: 076210c6-88a5-5905-b2d5-029789361106
 
 	measure 'Carte 2 fond' =
@@ -726,7 +738,11 @@ table fact_utilities_hourly
 			// Titre de la carte n°3 : nom du 3e indicateur coche (couleur de sa ligne dans la courbe)
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
-			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+			// Energie en prefixe quand la selection melange plusieurs energies (specs 3.1, meme regle que le rappel de l'histogramme)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR e = CALCULATE(SELECTEDVALUE(dim_indicator[energy]), dim_indicator[display_order] = o)
+			VAR Prefixe = IF(Mix, SWITCH(e, "Biomasse", "Chaleur biomasse", e) & " · ")
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, Prefixe & CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
 		lineageTag: 5f6a79c1-2dc1-5069-9d83-80b78d5715a6
 
 	measure 'Carte 3 fond' =
@@ -757,7 +773,11 @@ table fact_utilities_hourly
 			// Titre de la carte n°4 : nom du 4e indicateur coche (couleur de sa ligne dans la courbe)
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
-			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+			// Energie en prefixe quand la selection melange plusieurs energies (specs 3.1, meme regle que le rappel de l'histogramme)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR e = CALCULATE(SELECTEDVALUE(dim_indicator[energy]), dim_indicator[display_order] = o)
+			VAR Prefixe = IF(Mix, SWITCH(e, "Biomasse", "Chaleur biomasse", e) & " · ")
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, Prefixe & CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
 		lineageTag: 13ac914c-3ad6-5cff-a561-d39e7d3ea89c
 
 	measure 'Carte 4 fond' =
@@ -788,7 +808,11 @@ table fact_utilities_hourly
 			// Titre de la carte n°5 : nom du 5e indicateur coche (couleur de sa ligne dans la courbe)
 			VAR Ordres = VALUES(dim_indicator[display_order])
 			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
-			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
+			// Energie en prefixe quand la selection melange plusieurs energies (specs 3.1, meme regle que le rappel de l'histogramme)
+			VAR Mix = COUNTROWS(CALCULATETABLE(DISTINCT(dim_indicator[energy]), ALLSELECTED(dim_indicator))) > 1
+			VAR e = CALCULATE(SELECTEDVALUE(dim_indicator[energy]), dim_indicator[display_order] = o)
+			VAR Prefixe = IF(Mix, SWITCH(e, "Biomasse", "Chaleur biomasse", e) & " · ")
+			RETURN IF(NOT ISBLANK(o) && [Selection valide] = 1, Prefixe & CALCULATE(SELECTEDVALUE(dim_indicator[indicator_full_label]), dim_indicator[display_order] = o), " ")
 		lineageTag: a3b0fa2f-fb3e-587b-a6c2-d4bc21299d55
 
 	measure 'Carte 5 fond' =
