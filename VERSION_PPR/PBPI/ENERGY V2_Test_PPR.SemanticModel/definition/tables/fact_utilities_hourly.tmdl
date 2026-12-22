@@ -383,9 +383,12 @@ table fact_utilities_hourly
 			// Debut de la periode de la courbe.
 			// Pastille « Personnalisee » : les dates du segment « Dates ». Sinon (Jour, Semaine, Mois, Annee) :
 			// la periode qui contient le dernier jour de donnees.
+			// « Periode affichee » (a la place des fleches et du bouton Aujourd'hui) : en cours (0), precedente (1)... ;
+			// en personnalise, decale de la duree choisie.
 			VAR Dmax = [Dernier jour]
 			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
-			VAR k = 0
+			VAR k = SELECTEDVALUE(Decalage[Decalage], 0)
+			VAR Duree = MAX('Dates choisies'[Date]) - MIN('Dates choisies'[Date]) + 1
 			VAR Auto =
 			    SWITCH(
 			        Fen,
@@ -395,7 +398,7 @@ table fact_utilities_hourly
 			        EDATE(DATE(YEAR(Dmax), MONTH(Dmax), 1), -k)
 			    )
 			RETURN
-			    IF(Fen = "Personnalisée", MIN('Dates choisies'[Date]), Auto)
+			    IF(Fen = "Personnalisée", MIN('Dates choisies'[Date]) - k * Duree, Auto)
 		formatString: dd/mm/yyyy
 		lineageTag: 9fc55769-90bd-54aa-9217-d38d66afd52c
 
@@ -404,6 +407,8 @@ table fact_utilities_hourly
 			VAR Dmax = [Dernier jour]
 			VAR Debut = [Debut periode]
 			VAR Fen = SELECTEDVALUE(Fenetre[Fenetre], "Mois")
+			VAR k = SELECTEDVALUE(Decalage[Decalage], 0)
+			VAR Duree = MAX('Dates choisies'[Date]) - MIN('Dates choisies'[Date]) + 1
 			VAR Auto =
 			    SWITCH(
 			        Fen,
@@ -413,7 +418,7 @@ table fact_utilities_hourly
 			        EOMONTH(Debut, 0)
 			    )
 			RETURN
-			    IF(Fen = "Personnalisée", MAX('Dates choisies'[Date]), MIN(Auto, Dmax))
+			    IF(Fen = "Personnalisée", MAX('Dates choisies'[Date]) - k * Duree, MIN(Auto, Dmax))
 		formatString: dd/mm/yyyy
 		lineageTag: 5055ba3c-14ed-5818-b384-7ce211acee0e
 
@@ -976,8 +981,8 @@ table fact_utilities_hourly
 		lineageTag: d52ca83b-0db8-5a36-bb7a-6be6450ee215
 
 	measure 'Par tonne actif' =
-			// « Ramener a la tonne » coche, sauf pour le COP (ce n'est ni des kWh ni des m³)
-			ISFILTERED('Par tonne'[Par tonne]) && SELECTEDVALUE(dim_indicator[unit]) <> "COP"
+			// « Ramener a la tonne » coche, sauf pour le COP et le tonnage (specs 3.1 : case desactivee pour le tonnage et le COP)
+			ISFILTERED('Par tonne'[Par tonne]) && NOT (SELECTEDVALUE(dim_indicator[unit]) IN {"COP", "t"})
 		lineageTag: 80c3929f-1f8e-45e0-beff-b9d3d189e2e9
 
 	measure 'Format nombre' =
@@ -993,6 +998,83 @@ table fact_utilities_hourly
 			    SUM(fact_utilities_hourly[value])
 			)
 		lineageTag: c8ad49e5-0d58-4211-ae1e-4b929ac257b1
+
+	measure 'Detail mesures' =
+			// Infobulle (specs 2) : pour chaque indicateur coche, definition, calcul et source
+			VAR T =
+			    SUMMARIZE(
+			        dim_indicator,
+			        dim_indicator[indicator_code], dim_indicator[indicator_full_label], dim_indicator[calculation],
+			        dim_indicator[measure_label], dim_indicator[measure_name], dim_indicator[source_prd_line],
+			        dim_indicator[display_order]
+			    )
+			RETURN
+			    IF(
+			        [Selection valide] = 1,
+			        CONCATENATEX(
+			            T,
+			            VAR c = dim_indicator[indicator_code]
+			            VAR src = dim_indicator[source_prd_line]
+			            VAR Enfants =
+			                CONCATENATEX(
+			                    FILTER(ALL(dim_indicator[indicator_name], dim_indicator[parent_code], dim_indicator[display_order]), dim_indicator[parent_code] = c),
+			                    dim_indicator[indicator_name], " + ", dim_indicator[display_order], ASC
+			                )
+			            RETURN
+			                dim_indicator[indicator_full_label] & " : "
+			                    & SWITCH(
+			                        dim_indicator[calculation],
+			                        "mesure",
+			                            IF(
+			                                src = "TONNAGE",
+			                                "tonnes de malt des batchs terminés (jour de fin de déchargement touraille) · source : Maltimize",
+			                                COALESCE(dim_indicator[measure_label], "mesure du compteur") & " · source : DE, utilities_hourly "
+			                                    & src & " / " & dim_indicator[measure_name]
+			                            ),
+			                        "somme des enfants", "somme de : " & Enfants & " (manquant si un enfant manque)",
+			                        "ratio", "chaleur produite par la PAC ÷ électricité de la PAC",
+			                        "pas de compteur"
+			                    ),
+			            "   |   ",
+			            dim_indicator[display_order], ASC
+			        )
+			    )
+		lineageTag: 0d4e98c2-1be4-44b5-b31c-0c4108392dce
+
+	measure 'Carte 1 detail' =
+			// Infobulle de la carte n°1 : definition, calcul et source de son indicateur
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 1, MAXX(TOPN(1, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Detail mesures], dim_indicator[display_order] = o))
+		lineageTag: e8957fdb-3838-48ae-ba8a-051a997d6d4b
+
+	measure 'Carte 2 detail' =
+			// Infobulle de la carte n°2 : definition, calcul et source de son indicateur
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 2, MAXX(TOPN(2, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Detail mesures], dim_indicator[display_order] = o))
+		lineageTag: 29e30c85-0c6c-4ad2-8f80-86093066dfc0
+
+	measure 'Carte 3 detail' =
+			// Infobulle de la carte n°3 : definition, calcul et source de son indicateur
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 3, MAXX(TOPN(3, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Detail mesures], dim_indicator[display_order] = o))
+		lineageTag: 05392aa8-aa95-41ee-88f8-062f910c1496
+
+	measure 'Carte 4 detail' =
+			// Infobulle de la carte n°4 : definition, calcul et source de son indicateur
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 4, MAXX(TOPN(4, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Detail mesures], dim_indicator[display_order] = o))
+		lineageTag: 97b029fa-264b-4666-a5e1-31aca618d92a
+
+	measure 'Carte 5 detail' =
+			// Infobulle de la carte n°5 : definition, calcul et source de son indicateur
+			VAR Ordres = VALUES(dim_indicator[display_order])
+			VAR o = IF(COUNTROWS(Ordres) >= 5, MAXX(TOPN(5, Ordres, dim_indicator[display_order], ASC), dim_indicator[display_order]))
+			RETURN IF(NOT ISBLANK(o), CALCULATE([Detail mesures], dim_indicator[display_order] = o))
+		lineageTag: 1d3f6953-c686-436e-a755-e9ee18375376
 
 	measure 'Total periode' =
 			// Carte au-dessus de la courbe : total de l'indicateur sur la periode (jours manquants ignores).
