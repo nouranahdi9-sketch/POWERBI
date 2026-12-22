@@ -5,7 +5,7 @@ table Ligne
 		dataType: string
 		lineageTag: 2f8993fc-e9e4-5553-9fa3-fe97fc1da515
 		summarizeBy: none
-		sourceColumn: [Ligne]
+		sourceColumn: Ligne
 		sortByColumn: ordre
 
 		changedProperty = SortByColumn
@@ -18,7 +18,7 @@ table Ligne
 		formatString: 0
 		lineageTag: 563615fd-37bc-5f12-9fd9-849064922d54
 		summarizeBy: none
-		sourceColumn: [ordre]
+		sourceColumn: ordre
 
 		annotation SummarizationSetBy = Automatic
 
@@ -27,23 +27,22 @@ table Ligne
 		isHidden
 		lineageTag: a707884b-1e8d-5d73-976f-b74029167acd
 		summarizeBy: none
-		sourceColumn: [production_line]
+		sourceColumn: production_line
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Ligne = calculated
+	partition Ligne = m
 		mode: import
 		source =
-				DATATABLE(
-				    "Ligne", STRING, "ordre", INTEGER, "production_line", STRING,
-				    {
-				        {"Tout", 0, "N1"},
-				        {"Tout", 0, "N2"},
-				        {"Tout", 0, "SITE"},
-				        {"Nogent 1", 1, "N1"},
-				        {"Nogent 2", 2, "N2"}
-				    }
-				)
+				let
+				    // Valeurs du filtre « Ligne de production », ecrites par le notebook dim_indicator (plus de liste en dur)
+				    Source = Databricks.Catalogs("adb-6120597545375074.14.azuredatabricks.net", "/sql/1.0/warehouses/02983fe27612f7ca", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", MetricViewBiCompatibilityMode=null]),
+				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
+				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
+				    dim_ligne_Table = energy_Schema{[Name="dim_ligne",Kind="Table"]}[Data],
+				    #"Colonnes conservees" = Table.SelectColumns(dim_ligne_Table, {"Ligne", "ordre", "production_line"})
+				in
+				    #"Colonnes conservees"
 
 	annotation PBI_Id = 931bc9f3f4cd5780b86bc3507f2440b8
 

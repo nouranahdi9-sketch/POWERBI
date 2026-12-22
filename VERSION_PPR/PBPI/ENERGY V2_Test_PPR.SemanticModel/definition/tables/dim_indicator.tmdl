@@ -174,11 +174,11 @@ table dim_indicator
 		annotation SummarizationSetBy = Automatic
 
 	column 'Noeud de ligne' =
-			// 1 pour le premier noeud d'une ligne sous un noeud SITE (ex. Production > Nogent 1)
+			// 1 pour le premier noeud d'une ligne sous un noeud d'une autre ligne (ex. Production > Nogent 1)
 			VAR LigneParent =
 			    LOOKUPVALUE(dim_indicator[production_line], dim_indicator[indicator_code], dim_indicator[parent_code])
 			RETURN
-			    IF(dim_indicator[production_line] IN {"N1", "N2"} && LigneParent = "SITE", 1, 0)
+			    IF(NOT ISBLANK(LigneParent) && LigneParent <> dim_indicator[production_line], 1, 0)
 		dataType: int64
 		isHidden
 		formatString: 0
