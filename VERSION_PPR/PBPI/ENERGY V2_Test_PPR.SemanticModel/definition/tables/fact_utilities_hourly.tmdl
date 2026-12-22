@@ -1025,7 +1025,7 @@ table fact_utilities_hourly
 			        dim_indicator,
 			        dim_indicator[indicator_code], dim_indicator[indicator_full_label], dim_indicator[calculation],
 			        dim_indicator[measure_label], dim_indicator[measure_name], dim_indicator[source_prd_line],
-			        dim_indicator[display_order]
+			        dim_indicator[display_order], dim_indicator[tags]
 			    )
 			RETURN
 			    IF(
@@ -1049,6 +1049,8 @@ table fact_utilities_hourly
 			                                "tonnes de malt des batchs terminés (jour de fin de déchargement touraille) · source : Maltimize",
 			                                COALESCE(dim_indicator[measure_label], "mesure du compteur") & " · source : DE, utilities_hourly "
 			                                    & src & " / " & dim_indicator[measure_name]
+			                                    // tags AVEVA du DE (specs 3.1 : tag technique en infobulle)
+			                                    & IF(NOT ISBLANK(dim_indicator[tags]), " · tags : " & SUBSTITUTE(dim_indicator[tags], ",", ", "))
 			                            ),
 			                        "somme des enfants", "somme de : " & Enfants & " (manquant si un enfant manque)",
 			                        "ratio", "chaleur produite par la PAC ÷ électricité de la PAC",

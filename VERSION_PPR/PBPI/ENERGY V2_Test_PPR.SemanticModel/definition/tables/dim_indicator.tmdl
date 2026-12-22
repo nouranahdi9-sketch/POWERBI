@@ -92,6 +92,15 @@ table dim_indicator
 
 		annotation SummarizationSetBy = Automatic
 
+	column tags
+		dataType: string
+		isHidden
+		lineageTag: 270bbe82-aece-40c4-98f8-5314ec0433a4
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = Automatic
+
 	column calculation
 		dataType: string
 		isHidden
@@ -243,7 +252,7 @@ table dim_indicator
 				    mal_maite_bi_preprd_Database = Source{[Name="mal_maite_bi_preprd",Kind="Database"]}[Data],
 				    energy_Schema = mal_maite_bi_preprd_Database{[Name="energy",Kind="Schema"]}[Data],
 				    dim_indicator_Table = energy_Schema{[Name="dim_indicator",Kind="Table"]}[Data],
-				    #"Colonnes conservees" = Table.SelectColumns(dim_indicator_Table, {"indicator_code", "indicator_label", "measure_label", "parent_code", "level", "production_line", "energy", "unit", "source_prd_line", "measure_name", "calculation", "has_data", "display_order", "indicator_name", "indicator_full_label"})
+				    #"Colonnes conservees" = Table.SelectColumns(dim_indicator_Table, {"indicator_code", "indicator_label", "measure_label", "parent_code", "level", "production_line", "energy", "unit", "source_prd_line", "measure_name", "calculation", "has_data", "display_order", "indicator_name", "indicator_full_label", "tags"})
 				in
 				    #"Colonnes conservees"
 
