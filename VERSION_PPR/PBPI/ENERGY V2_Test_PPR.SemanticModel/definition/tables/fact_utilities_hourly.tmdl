@@ -1047,7 +1047,7 @@ table fact_utilities_hourly
 			                            IF(
 			                                src = "TONNAGE",
 			                                "tonnes de malt des batchs terminés (jour de fin de déchargement touraille) · source : Maltimize",
-			                                COALESCE(dim_indicator[measure_label], "mesure du compteur") & " · source : DE, utilities_hourly "
+			                                COALESCE(dim_indicator[measure_label], "mesure du compteur") & " · source : utilities_hourly "
 			                                    & src & " / " & dim_indicator[measure_name]
 			                                    // tags AVEVA du DE (specs 3.1 : tag technique en infobulle).
 			                                    // Espace invisible (UNICHAR 8203) apres « _ » et « . » : l'infobulle peut passer a la ligne
