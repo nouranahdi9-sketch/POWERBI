@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "e38ed9f9ab97b3f1b6de",
-  "displayName": "Par période",
+  "displayName": "PAR PERIODE",
   "displayOption": "FitToWidth",
   "height": 1030,
   "width": 1280,
